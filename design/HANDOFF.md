@@ -267,3 +267,8 @@ Compra, carrinho, login, backend, busca por localização, formulários, conteú
 - **GSAP:** conferir os termos vigentes.
 - **Marca, logotipo, fotos de latas, fotos de atletas e eventos, vídeos e músicas:** pertencem a seus titulares. O aviso de projeto conceitual **não autoriza** o uso de material de terceiros. Matheus precisa decidir e registrar a origem de cada material antes de qualquer publicação. Em especial, **fotos de atletas e de eventos** envolvem direito de imagem e podem envolver terceiros.
 - Não sugerir, em nenhum texto ou postagem, que a marca, atletas ou eventos aprovaram o projeto. Nas postagens (Instagram e LinkedIn), manter a identificação de projeto independente.
+
+## Ajustes da refatoração imersiva (F1/F2, 10/12/2026)
+- **Substitui a navegação do §protótipo:** "Produtos", "Explorar latas", CTA da hero e "Abrir catálogo" apontam para `/produtos` (antes `/#produtos`). A home passa a ser narrativa (ver `docs/plano-refatoracao-monster.md`).
+- **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Linhas → Favoritos → catálogo (temporário até a F11) → Universo → Fim.
+- **Lata da hero:** versão em alta (`HD_IMAGES`, gerada por IA a partir do packshot, aprovada) em vez do packshot de varejo; cards e catálogo seguem com o packshot.

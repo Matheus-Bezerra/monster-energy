@@ -64,7 +64,8 @@ export function Manifesto() {
   return (
     <section
       ref={root}
-      id="manifesto"
+      id="original"
+      data-nav="inicio"
       aria-labelledby="manifesto-title"
       data-atmo={encodeTheme(BASE_THEME)}
       style={themeStyle(BASE_THEME)}

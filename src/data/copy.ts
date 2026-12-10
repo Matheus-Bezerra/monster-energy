@@ -26,14 +26,14 @@ export const NAV = {
   label: "Principal",
   items: [
     { id: "inicio", label: "Início", href: "/#inicio" },
-    { id: "produtos", label: "Produtos", href: "/#produtos" },
+    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "linhas", label: "Linhas", href: "/#linhas" },
     { id: "universo", label: "Universo", href: "/#universo" },
   ],
   official: "Oficial ↗",
   cursor: "Ver",
   cta: "Explorar latas",
-  ctaHref: "/#produtos",
+  ctaHref: "/produtos",
   dock: { label: "Navegação rápida", openMenu: "Abrir menu", favorites: "Favoritos dos fãs" },
   menu: {
     label: "Menu",
@@ -42,7 +42,7 @@ export const NAV = {
       { label: "Início", href: "/#inicio" },
       { label: "Favoritos", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas", lines: true },
-      { label: "Produtos", href: "/#produtos" },
+      { label: "Produtos", href: "/produtos" },
       { label: "Universo", href: "/#universo" },
     ],
   },
@@ -53,7 +53,7 @@ export const HERO = {
   titleLabel: "Entre no universo Monster.",
   eyebrow: "Monster Energy · Original Green",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
-  ctaPrimary: { label: "Explorar produtos", href: "#produtos" },
+  ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
   hint: "Toque na lata",
   side: ["Original Green · 473 ml", "Role ↓"],
@@ -143,7 +143,7 @@ export const UNIVERSE = {
 
 export const END = {
   title: "Encontre seu próximo favorito.",
-  cta: { label: "Abrir catálogo", href: "#produtos" },
+  cta: { label: "Abrir catálogo", href: "/produtos" },
   surprise: "Me surpreenda ✦",
 } as const;
 
@@ -154,7 +154,7 @@ export const FOOTER = {
       { label: "Início", href: "/#inicio" },
       { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas" },
-      { label: "Produtos", href: "/#produtos" },
+      { label: "Produtos", href: "/produtos" },
       { label: "Universo Monster", href: "/#universo" },
     ],
   },

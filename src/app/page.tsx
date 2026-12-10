@@ -18,7 +18,6 @@ export default function Home() {
     <>
       <Hero product={heroProduct} />
       <Manifesto />
-      <FavoritesShowcase products={favorites()} />
       <LinesIntro />
       {LINE_ORDER.map((id, i) => (
         <LineBand
@@ -29,6 +28,7 @@ export default function Home() {
           products={productsOfLine(id)}
         />
       ))}
+      <FavoritesShowcase products={favorites()} />
       <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
       <UniverseGrid />
       <EndMarquee products={PRODUCTS} />
