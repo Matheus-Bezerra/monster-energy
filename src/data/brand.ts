@@ -10,9 +10,9 @@ import type { ProductImage } from "./types";
 export const BRAND_LOGO: ProductImage | null = null;
 
 /**
- * M de garra da abertura da hero. PROVISÓRIO: desenhado à mão como referência visual do M
- * da lata (o site oficial bloqueia download e não há versão aberta). Substituir pelo SVG
- * oficial quando Matheus enviar o arquivo. Três traços, da esquerda para a direita.
+ * M de garra da abertura da hero. Desenho próprio (polígonos feitos à mão, inspirados no M da
+ * lata, sem arquivo oficial). Aprovado por Matheus como definitivo em 10/12/2026; só trocar se ele
+ * enviar o SVG oficial. Três traços, da esquerda para a direita.
  */
 export const CLAW_M = {
   viewBox: "0 0 300 360",
