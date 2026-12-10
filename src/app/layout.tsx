@@ -10,6 +10,7 @@ import { MobileDock } from "@/components/MobileDock";
 import { MenuProvider, MobileMenu } from "@/components/MobileMenu";
 import { Notice } from "@/components/Notice";
 import { NAV, SITE } from "@/data/copy";
+import { INTRO_BOOT_SCRIPT } from "@/data/story";
 import "./globals.css";
 
 const anton = Anton({
@@ -61,7 +62,14 @@ export default function RootLayout({
   modal: ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+      </head>
       <body>
         <CanDefs />
         <a

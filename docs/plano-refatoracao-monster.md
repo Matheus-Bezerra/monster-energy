@@ -181,7 +181,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F0 Preparação | — | 🔵 |
 | F1 Fundação de cenas | F0 | 🔵 |
 | F2 Assets em alta | F0 (paralela a F1) | 🔵 |
-| F3 Abertura | F1, F4 | ⬜ |
+| F3 Abertura | F1, F4 | 🔵 |
 | F4 Hero nova | F1, F2 (Original Green) | 🔵 |
 | F5 CanStage + capítulo Original | F4 | ⬜ |
 | F6 Raio-X | F5 | ⬜ |
@@ -230,6 +230,8 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** sequência ~2,5 s (mobile ~1,8 s), "Pular" + Esc, roda 1× por sessão, não roda com movimento reduzido; rolagem liberada assim que termina ou é pulada.
 - **Arquivos:** `src/components/Intro.tsx` (novo) ou dentro de `Hero.tsx`, `src/data/story.ts`.
 - **Pronto quando:** LCP não piora vs. F0; recarregar na mesma sessão não repete; foco e teclado ok.
+
+- **Feito (10/12/2026):** `Intro.tsx` (overlay `fixed` abaixo do aviso/cabeçalho: riscos verdes desenhados em código por `clip-path`, preto recolhe em diagonal e libera a entrada da hero; ~2,2 s no desktop, ~1,6 s no celular). Ligada por script inline no `<head>` (`INTRO_BOOT_SCRIPT` em `story.ts`) que põe `data-intro` em `<html>` antes do primeiro paint: 1× por sessão (`sessionStorage`), nunca com movimento reduzido, `?intro` força o replay. Sem JS a camada não aparece; com JS quebrado some sozinha em 7 s (CSS). "Pular abertura" (botão ≥ 44 px) e Esc encerram na hora, destravam a rolagem e levam o foco ao `#conteudo`. A hero espera o evento `monster:intro-reveal` (ou `-end`) para rodar a entrada. `html { scrollbar-gutter: stable }` evita salto ao travar a rolagem. **Medição (build local, throttling real):** perf 83 · LCP 2,0 s · CLS 0,009 · A11y 100 (iguais à F4; o CLS 0,6 do modo simulado é o mesmo artefato do emulador, em layout real de 390 px o CLS é 0,007). Não testado: Safari iOS/Chrome Android (F15).
 
 ### F4 · Hero nova
 - **Objetivo:** Original Green protagonista.

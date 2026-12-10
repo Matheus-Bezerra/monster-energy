@@ -65,6 +65,10 @@ export const HERO = {
   productId: "original-green",
 } as const;
 
+export const INTRO_COPY = {
+  skip: "Pular abertura",
+} as const;
+
 export const MANIFESTO = {
   eyebrow: "O universo",
   words: ["Pista.", "Onda.", "Palco.", "Rua."],

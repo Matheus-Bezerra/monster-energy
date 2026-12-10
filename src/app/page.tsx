@@ -1,6 +1,7 @@
 import { EndMarquee } from "@/components/EndMarquee";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
 import { LineBand } from "@/components/LineBand";
 import { LinesIntro } from "@/components/LinesIntro";
 import { Manifesto } from "@/components/Manifesto";
@@ -16,6 +17,7 @@ export default function Home() {
   const heroProduct = getProduct(HERO.productId) ?? PRODUCTS[0]!;
   return (
     <>
+      <Intro />
       <Hero product={heroProduct} />
       <Manifesto />
       <LinesIntro />

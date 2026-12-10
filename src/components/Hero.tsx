@@ -6,6 +6,7 @@ import { HD_IMAGES } from "@/data/hd-images.generated";
 import { BASE_THEME } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { INTRO } from "@/data/story";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
 import { encodeTheme, themeStyle } from "@/lib/theme";
 import { ButtonLink } from "./Button";
@@ -82,6 +83,18 @@ export function Hero({ product }: { product: Product }) {
               { y: 26, opacity: 0, stagger: 0.07, duration: 0.9 },
               "-=1",
             );
+
+          // Com a abertura ativa, a entrada espera o overlay se abrir (ou ser pulado)
+          if (document.documentElement.hasAttribute(INTRO.attr)) {
+            tl.pause(0);
+            const go = () => {
+              window.removeEventListener(INTRO.revealEvent, go);
+              window.removeEventListener(INTRO.endEvent, go);
+              tl.play();
+            };
+            window.addEventListener(INTRO.revealEvent, go);
+            window.addEventListener(INTRO.endEvent, go);
+          }
 
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");

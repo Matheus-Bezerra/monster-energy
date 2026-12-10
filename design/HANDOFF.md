@@ -273,3 +273,4 @@ Compra, carrinho, login, backend, busca por localização, formulários, conteú
 - **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Linhas → Favoritos → catálogo (temporário até a F11) → Universo → Fim.
 - **Lata da hero:** versão em alta (`HD_IMAGES`, gerada por IA a partir do packshot, aprovada) em vez do packshot de varejo; cards e catálogo seguem com o packshot.
 - **Hero (F4):** substitui a abertura do protótipo. Palavra gigante "MONSTER" (decorativa) atrás da lata, camadas de parallax (riscos, faíscas, gotas desenhadas em código), brilho que passa na lata (máscara com a própria foto) e lata que entra só com transform (sem `opacity:0`, por causa do LCP). Título, CTAs, cursor e surpresa mantidos.
+- **Abertura (F3):** nova (o protótipo não tinha). Overlay de ~2,2 s com riscos verdes sobre preto que se recolhe e revela a hero; 1× por sessão, "Pular abertura"/Esc, desligada com movimento reduzido.
