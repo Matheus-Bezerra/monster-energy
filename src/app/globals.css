@@ -91,7 +91,8 @@
   --on: #060806;
   --gutter: var(--spacing-gutter);
   --section-y: var(--spacing-section);
-  --notice-h: 44px;
+  /* espaço superior reservado ao cabeçalho flutuante (usado nos espaçamentos de topo) */
+  --top-h: 44px;
   --fan-sp: 15vw;
   color-scheme: dark;
 }
@@ -100,7 +101,7 @@
   :root {
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);
-    --notice-h: 26px;
+    --top-h: 26px;
     --fan-sp: min(8vw, 100px);
   }
 }
@@ -185,5 +186,56 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hero · palavra gigante e brilho na lata (F4) */
+@layer components {
+  .hero-ghost {
+    color: color-mix(in srgb, var(--fg) 5%, transparent);
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  /* Brilho: faixa clara que passa só sobre os pixels da lata (máscara = a própria foto). */
+  .hero-shine {
+    -webkit-mask-image: var(--can-mask, none);
+    mask-image: var(--can-mask, none);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}
+
+/* Abertura (F3): só aparece com <html data-intro="1"> (definido por script inline). */
+html {
+  scrollbar-gutter: stable;
+}
+.intro-ui {
+  display: none;
+}
+html[data-intro="1"] .intro-ui {
+  display: block;
+  /* Rede de segurança: se o JS falhar, a camada some sozinha. */
+  animation: intro-failsafe 0.01s linear 7s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* CanStage (F5): com o stage ativo, a lata estática do capítulo fica oculta (o stage a conduz). */
+html[data-can-stage] [data-can-anchor="original"] > *,
+html[data-can-stage] [data-can-anchor="raio-x"] > * {
+  visibility: hidden;
+}
+
+/* Barra de progresso do pin: só existe com movimento ligado (sem pin não há o que medir). */
+@media (prefers-reduced-motion: no-preference) {
+  .pin-progress {
+    display: block;
   }
 }

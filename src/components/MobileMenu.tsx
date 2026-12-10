@@ -69,7 +69,7 @@ export function MobileMenu() {
       aria-modal="true"
       aria-label={NAV.menu.label}
       inert={!open}
-      className={`fixed inset-x-0 top-(--notice-h) bottom-0 z-45 flex flex-col justify-end bg-bg px-[22px] pt-[90px] pb-[calc(22px+env(safe-area-inset-bottom))] text-fg transition-[clip-path,visibility] duration-550 ease-curtain dk:hidden ${
+      className={`fixed inset-x-0 top-0 bottom-0 z-45 flex flex-col justify-end bg-bg px-[22px] pt-[90px] pb-[calc(22px+env(safe-area-inset-bottom))] text-fg transition-[clip-path,visibility] duration-550 ease-curtain dk:hidden ${
         open
           ? "visible [clip-path:inset(0)]"
           : "invisible [transition-delay:0s,550ms] [clip-path:inset(100%_0_0_0)]"

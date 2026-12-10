@@ -1,10 +1,11 @@
 # Monster Energy Brasil · experiência conceitual
 
 Redesign conceitual independente (portfólio de Matheus Bezerra). Sem vínculo ou aprovação da Monster Energy.
-O aviso de conceito deve ficar sempre visível (faixa no topo e rodapé).
+O aviso de conceito fica sempre no rodapé. A faixa fixa do topo foi removida por decisão de Matheus (10/12/2026).
 
 ## Fonte de verdade
-- design/HANDOFF.md (decisões, tokens, dados, movimento, pendências, direitos)
+- docs/plano-refatoracao-monster.md (refatoração imersiva: jornada, decisões, checklist de fatias). Prevalece sobre o HANDOFF.
+- design/HANDOFF.md (dados, direitos, pendências; referência ajustável, não especificação: atualizar junto quando uma fatia mudar algo)
 - design/index.html (referência do protótipo v1; não copiar a "casca de protótipo")
 
 ## Stack
@@ -18,6 +19,8 @@ React Bits só com motivo claro e depois de perguntar.
 - Imagens: só as fotos oficiais das latas, baixadas por scripts/download-images.mjs das páginas oficiais dos produtos
   (1 pedido por vez, sem contornar bloqueio, sem adivinhar URL), com origem em public/img/CREDITS.md. Não alterar as fotos.
   Atletas, eventos, vídeos, música e logo gráfico: placeholders, não baixar sem eu pedir.
+  Exceção aprovada (10/12/2026): Original Green em alta gerada por IA (ChatGPT) a partir do packshot oficial, para a hero
+  e a lata-guia. Registrada em CREDITS.md como "gerada por IA". Outras imagens por IA só com aprovação explícita.
 - Lata = <CanIllustration>. Usa product.image quando existir; senão, SVG provisório sem logo ou rótulo real.
 - Permissão de uso das fotos ainda a verificar: manter robots noindex e o aviso de conceito.
 - Tema por seção via variáveis CSS (--bg, --bg2, --fg, --accent, --on).

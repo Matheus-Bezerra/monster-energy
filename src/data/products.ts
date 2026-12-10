@@ -11,7 +11,7 @@ import type { Product, Theme } from "./types";
  * - `theme`: revisado a partir das latas reais e aprovado por Matheus (10/12/2026), exceto
  *   Original Green, 269ML e Ice Tea Pêssego (sem foto). `can`: cores da ilustração provisória.
  * - `description` / `facts`: só o que foi conferido na página oficial.
- *   TODO: importar descrição e dados dos 14 produtos sem texto (nunca inventar).
+ *   TODO: importar descrição e dados dos 12 produtos sem texto (nunca inventar).
  * - `image`: preenchido por scripts/download-images.mjs.
  */
 
@@ -100,6 +100,18 @@ const CATALOG: Product[] = [
     officialSlug: "monster-energy-ultra-watermelon",
     can: { body: "#ff5f7e", ink: "#ffffff" },
     theme: T("#22060a", "#9e1a26", "#fff1f1", "#ff7a80", "#22060a"),
+    description: "Segundo a página oficial: sabor refrescante de melancia, sem açúcar, com a energia Monster.",
+    facts: [
+      { label: "Calorias", value: "10 kcal" },
+      { label: "Cafeína", value: "147 mg" },
+      { label: "Açúcares totais", value: "0 g" },
+      { label: "Volume", value: null },
+    ],
+    // TODO: confirmar volume e porção de referência (não constam no texto conferido).
+    factsNote:
+      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026). Volume e porção de referência não informados: confirmar antes de publicar.",
+    ingredients: "Não exibidos na página oficial consultada.",
+    verifiedAt: "2026-12-10",
   },
   {
     id: "ultra-peachy-keen",
@@ -145,6 +157,19 @@ const CATALOG: Product[] = [
     officialSlug: "monster-energy-juice-mango-loco",
     can: { body: "#14a5c2", ink: "#ffb000", ink2: "#ff4f8b" },
     theme: T("#021a26", "#036f9c", "#effaff", "#fcb606", "#021a26"),
+    description:
+      "Segundo a página oficial: suco de manga e mix de frutas cítricas naturais com Monster Energy, inspirado no Dia de Los Muertos mexicano.",
+    facts: [
+      { label: "Calorias", value: "237 kcal" },
+      { label: "Cafeína", value: "147 mg" },
+      { label: "Açúcares totais", value: "57 g" },
+      { label: "Volume", value: null },
+    ],
+    // TODO: confirmar volume e porção de referência (não constam no texto conferido).
+    factsNote:
+      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026). Volume e porção de referência não informados: confirmar antes de publicar.",
+    ingredients: "Não exibidos na página oficial consultada.",
+    verifiedAt: "2026-12-10",
   },
   {
     id: "khaotic",

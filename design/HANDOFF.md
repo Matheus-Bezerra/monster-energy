@@ -1,6 +1,8 @@
 # Monster Energy Brasil · Experiência digital conceitual · Handoff para o Claude Code
 
 **Natureza:** redesign conceitual independente, não solicitado, sem vínculo ou aprovação da Monster Energy. Projeto de estudo e portfólio de Matheus Bezerra.
+> **Refatoração imersiva (10/12/2026):** a home está sendo refeita conforme `docs/plano-refatoracao-monster.md`, que **prevalece sobre este documento** onde divergirem. Este handoff passa a ser referência ajustável, não especificação. Seções já substituídas pelo plano: **§7** (estrutura da página), **§9** (interações e movimento da home), **§10** (responsivo da home) e **§12** (componentes e rotas da home: catálogo completo vai para `/produtos`). Continuam valendo: regras de conteúdo e dados (§2, §3, §8), direitos (§16) e pendências (§14). Ao mudar algo numa fatia, atualize aqui também, marcando o que foi substituído.
+
 **Status:** protótipo navegável **versão 1 (10/12/2026)**. Ainda não passou pela revisão de Matheus. Os itens da seção 2 marcados "a confirmar" precisam de resposta antes (ou durante) a implementação.
 
 ## 1. Como ler este pacote
@@ -18,7 +20,7 @@
 | Linhas | Monster Energy, Monster Ultra, Juice Monster e Dragon Tea. Dragon Tea tem presença visual e navegação próprias e seus produtos aparecem no catálogo. |
 | Favoritos dos fãs | É uma **seleção de produtos**, não uma linha. |
 | Identidade | Parte da Original Green (fundo escuro, verde, alto contraste, tipografia forte) e muda de cor, luz, textura e atmosfera conforme a lata e a linha. |
-| Aviso | "Projeto conceitual independente para estudo e portfólio. Não possui vínculo ou aprovação da Monster Energy." visível no rodapé (e, na implementação, também numa faixa discreta no topo). |
+| Aviso | "Projeto conceitual independente para estudo e portfólio. Não possui vínculo ou aprovação da Monster Energy." visível no rodapé. ~~Faixa discreta no topo~~ removida por decisão de Matheus (10/12/2026). |
 | Conteúdo | Não inventar rótulos, sabores, ingredientes, dados nutricionais, promessas de efeito, parcerias, pessoas, eventos ou notícias. |
 
 ### A confirmar por Matheus
@@ -110,6 +112,8 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 
 ## 7. Estrutura da página
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 | # | Seção (id) | Conteúdo | Fonte |
 |---|---|---|---|
 | — | Cabeçalho | Início · Produtos · Linhas · Universo · Oficial ↗ + botão "Explorar latas". No mobile: dock inferior (menu · Explorar latas · Favoritos) e menu em tela cheia. | proposta |
@@ -158,6 +162,8 @@ Para incluir um produto novo basta uma entrada. Nenhum componente deve ter nome,
 
 ## 9. Interações e movimento
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 Biblioteca do protótipo: GSAP 3.12.5 + ScrollTrigger + Flip. Na implementação: pacote `gsap` e `@gsap/react` (`useGSAP`), com limpeza por contexto. **Confirmar os termos de licença vigentes do GSAP em gsap.com antes de publicar.**
 
 ### Demonstrado no protótipo
@@ -188,6 +194,8 @@ Vale tanto para `prefers-reduced-motion: reduce` quanto para o botão da barra d
 
 ## 10. Responsivo
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 O protótipo muda de layout em **760 px** (largura do dispositivo simulado).
 
 | Faixa | Mudanças |
@@ -208,11 +216,13 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 
 ## 12. Implementação sugerida
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 - **Stack:** Next.js (App Router), React, TypeScript estrito, Tailwind CSS v4 (tokens em `@theme`), GSAP + ScrollTrigger + Flip com `@gsap/react`. Fontes com `next/font/google`. Deploy na Vercel.
 - **React Bits:** não é necessário para a v1. Só considerar para um efeito pontual (por exemplo texto ou fundo animado) se houver motivo claro, **perguntar antes de adicionar**, e conferir a licença do componente.
 - **Rotas (proposta):** `/` (home completa), `/produtos` (catálogo), `/produtos/[linha]/[slug]` (página do produto, com SEO e compartilhamento) e a rota interceptada (`@modal`) para abrir o mesmo conteúdo como painel quando o usuário vem da home ou do catálogo. Filtro do catálogo em `?linha=`.
 - **Atmosfera:** um provedor de tema por seção que aplica as cinco variáveis do universo e anima a troca com GSAP; o cabeçalho lê a seção ativa (IntersectionObserver).
-- **Componentes:** Notice, Header, MobileDock, MobileMenu, Hero, Manifesto, FavoritesShowcase, LinesIntro, LineBand, CatalogFilters, ProductCard, ProductGrid, ProductDetail, UniverseGrid, EndMarquee, Footer, CanIllustration (placeholder em SVG, trocável por imagem oficial via `product.image`), CursorDot.
+- **Componentes:** Header (pílula flutuante; a faixa Notice foi removida), MobileDock, MobileMenu, Hero, Manifesto, FavoritesShowcase, LinesIntro, LineBand, CatalogFilters, ProductCard, ProductGrid, ProductDetail, UniverseGrid, EndMarquee, Footer, CanIllustration (placeholder em SVG, trocável por imagem oficial via `product.image`), CursorDot.
 - **Latas:** `CanIllustration` é o ponto único de troca. Quando houver fotos liberadas, `product.image` passa a ter prioridade e a ilustração sai.
 - **Dados:** `src/data/` (produtos, linhas, universo, textos provisórios), tipados. Pendências marcadas com `TODO` nos dados.
 - **Performance:** a abertura deve carregar rápido no 4G. As latas em SVG são leves, mas o protótipo repete muitos SVGs com gradientes; na versão final, usar `<symbol>`/`<use>` ou imagens otimizadas, e carregar o catálogo e o Universo de forma preguiçosa. Metas: Lighthouse mobile 90+ em Performance e 95+ nos demais; LCP < 2,5 s e CLS < 0,1.
@@ -257,3 +267,15 @@ Compra, carrinho, login, backend, busca por localização, formulários, conteú
 - **GSAP:** conferir os termos vigentes.
 - **Marca, logotipo, fotos de latas, fotos de atletas e eventos, vídeos e músicas:** pertencem a seus titulares. O aviso de projeto conceitual **não autoriza** o uso de material de terceiros. Matheus precisa decidir e registrar a origem de cada material antes de qualquer publicação. Em especial, **fotos de atletas e de eventos** envolvem direito de imagem e podem envolver terceiros.
 - Não sugerir, em nenhum texto ou postagem, que a marca, atletas ou eventos aprovaram o projeto. Nas postagens (Instagram e LinkedIn), manter a identificação de projeto independente.
+
+## Ajustes da refatoração imersiva (F1/F2, 10/12/2026)
+- **Substitui a navegação do §protótipo:** "Produtos", "Explorar latas", CTA da hero e "Abrir catálogo" apontam para `/produtos` (antes `/#produtos`). A home passa a ser narrativa (ver `docs/plano-refatoracao-monster.md`).
+- **F5 (10/12/2026):** `Manifesto` virou o capítulo Original (`#original`): lata à esquerda (âncora `original`) e palavras empilhadas à direita (desktop); lata no terço superior (mobile). Pin de 170 % (desktop) e 150 % (mobile), flash verde antes da troca de tema (substitui a descrição de §6/#manifesto). `CanStage` (lata fixa única) conduz a lata da hero até o capítulo e a faz sair para cima no fim; sem JS ou com movimento reduzido, cada âncora mostra a própria lata.
+- **F6 (10/12/2026):** nova cena `#raio-x` (`Xray`) entre o capítulo e as linhas: dados conferidos com linhas-guia até a lata, fundo escuro com acento da lata; o CanStage leva a lata do capítulo ao Raio-X e só sai no fim dele.
+- **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Raio-X → Linhas → Favoritos → catálogo (temporário até a F11) → Universo → Fim.
+- **Lata da hero:** versão em alta (`HD_IMAGES`, gerada por IA a partir do packshot, aprovada) em vez do packshot de varejo; cards e catálogo seguem com o packshot.
+- **Hero (F4):** substitui a abertura do protótipo. Palavra gigante "MONSTER" (decorativa) atrás da lata, camadas de parallax (riscos, faíscas, gotas desenhadas em código), brilho que passa na lata (máscara com a própria foto) e lata que entra só com transform (sem `opacity:0`, por causa do LCP). Título, CTAs, cursor e surpresa mantidos.
+- **Abertura (F3):** nova (o protótipo não tinha). Overlay de ~2,2 s com riscos verdes sobre preto que se recolhe e revela a hero; 1× por sessão, "Pular abertura"/Esc, desligada com movimento reduzido.
+- **Hero com seletor (F4a–F4d, substitui a "lata única" da F4):** 4 latas (uma por linha: Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão) escolhidas por hover, clique, teclado ou swipe; a anterior sai em órbita e a nova entra pelo lado oposto; tema, cabeçalho e bloco de informações acompanham. Só dados reais (nome oficial, frase da linha, até 2 fatos conferidos). O estado vive em `src/lib/selection.ts` (`selectedId`).
+- **Contrato com a rolagem:** `CanAnchor` expõe `data-can-product` (lata que ocupa a âncora); o CanStage (F5) conduz a lata escolhida da hero ao capítulo. O Raio-X usa `xrayProductFor(id)`: a escolhida se tiver dados conferidos, senão a Original Green. O explorador de linhas (F7) abre na linha da escolhida e o fechamento (F13) a coloca no centro do leque.
+- **Aviso de conceito:** só no rodapé (a faixa do topo foi removida por decisão de Matheus em 10/12/2026). Cabeçalho vira pílula de vidro flutuante.

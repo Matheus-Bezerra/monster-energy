@@ -26,14 +26,14 @@ export const NAV = {
   label: "Principal",
   items: [
     { id: "inicio", label: "Início", href: "/#inicio" },
-    { id: "produtos", label: "Produtos", href: "/#produtos" },
+    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "linhas", label: "Linhas", href: "/#linhas" },
     { id: "universo", label: "Universo", href: "/#universo" },
   ],
   official: "Oficial ↗",
   cursor: "Ver",
   cta: "Explorar latas",
-  ctaHref: "/#produtos",
+  ctaHref: "/produtos",
   dock: { label: "Navegação rápida", openMenu: "Abrir menu", favorites: "Favoritos dos fãs" },
   menu: {
     label: "Menu",
@@ -42,7 +42,7 @@ export const NAV = {
       { label: "Início", href: "/#inicio" },
       { label: "Favoritos", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas", lines: true },
-      { label: "Produtos", href: "/#produtos" },
+      { label: "Produtos", href: "/produtos" },
       { label: "Universo", href: "/#universo" },
     ],
   },
@@ -50,23 +50,47 @@ export const NAV = {
 
 export const HERO = {
   title: ["Entre no", "universo", "Monster."],
+  /** Palavra gigante decorativa atrás da lata (2 linhas no celular, 1 no desktop). */
+  ghost: ["MON", "STER"],
   titleLabel: "Entre no universo Monster.",
-  eyebrow: "Monster Energy · Original Green",
+  eyebrow: "Catálogo Brasil",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
-  ctaPrimary: { label: "Explorar produtos", href: "#produtos" },
+  ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
   hint: "Toque na lata",
-  side: ["Original Green · 473 ml", "Role ↓"],
+  side: ["Role ↓"],
   canLabel: "Ative para uma surpresa.",
   pops: ["Pssst!", "Crack!", "Bora!"],
-  /** Produto da abertura. */
-  productId: "original-green",
+  /** Seletor de latas (F4b). */
+  picker: {
+    label: "Escolha a lata",
+    group: "Latas da primeira tela",
+    index: (i: number, total: number) =>
+      `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
+    detail: "Ver lata",
+    live: (name: string) => `Lata selecionada: ${name}.`,
+    chip: (name: string) => `Escolher ${name}`,
+    factsSource: "Segundo a página oficial",
+  },
+} as const;
+
+export const INTRO_COPY = {
+  skip: "Pular abertura",
 } as const;
 
 export const MANIFESTO = {
   eyebrow: "O universo",
   words: ["Pista.", "Onda.", "Palco.", "Rua."],
   sub: "Esporte, música e cultura de rua: o território onde a marca vive.",
+} as const;
+
+export const XRAY = {
+  eyebrow: "Raio-X",
+  title: "Os números da lata",
+  /** Nota de fonte: só o que a página oficial exibe. */
+  source: (date: string) => `Segundo a página oficial do produto, consultada em ${date}.`,
+  /** Lista de dados conferidos, para leitores de tela. */
+  listLabel: (name: string) => `Dados conferidos de ${name}`,
 } as const;
 
 export const FAVORITES = {
@@ -143,7 +167,7 @@ export const UNIVERSE = {
 
 export const END = {
   title: "Encontre seu próximo favorito.",
-  cta: { label: "Abrir catálogo", href: "#produtos" },
+  cta: { label: "Abrir catálogo", href: "/produtos" },
   surprise: "Me surpreenda ✦",
 } as const;
 
@@ -154,7 +178,7 @@ export const FOOTER = {
       { label: "Início", href: "/#inicio" },
       { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas" },
-      { label: "Produtos", href: "/#produtos" },
+      { label: "Produtos", href: "/produtos" },
       { label: "Universo Monster", href: "/#universo" },
     ],
   },

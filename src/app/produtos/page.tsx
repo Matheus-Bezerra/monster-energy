@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /** Catálogo em página própria. Filtro em `?linha=` (lido no cliente). */
 export default function ProdutosPage() {
   return (
-    <div className="pt-(--notice-h)">
+    <div className="pt-(--top-h)">
       <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} headingLevel={1} />
     </div>
   );

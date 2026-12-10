@@ -27,6 +27,17 @@ O arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 | Monster Energy Juice Rio Punch | https://www.drogariaspacheco.com.br/energetico-monster-energy-rio-punch-473ml/p | packshot da loja www.drogariaspacheco.com.br (“Energético Monster Energy Rio Punch 473ml”) · https://drogariaspacheco.vteximg.com.br/arquivos/ids/1709231/901946.jpg?v=639002023803500000 | 2026-12-10 | 1200×1200 (recorte 426×1071) · fundo sólido · recorte + fundo branco removido |
 | Monster Energy Dragon Ice Tea Limão | https://www.drogariaspacheco.com.br/energetico-monster-dragon-ice-tea-lemon-473ml/p | packshot da loja www.drogariaspacheco.com.br (“Energético Monster Dragon Ice Tea Lemon 473ml”) · https://drogariaspacheco.vteximg.com.br/arquivos/ids/630281/Energetico-Monster-Dragon-Ice-Tea-Lemon-473ml-Pacheco-714143.jpg?v=637293312515130000 | 2026-12-10 | 1000×1000 (recorte 400×934) · fundo sólido · recorte + fundo branco removido |
 
+## Imagens geradas por IA (aprovadas por Matheus)
+
+| Produto | Origem | Data | Dimensões / status |
+|---|---|---|---|
+| Monster Energy Original Green (alta resolução) | **Gerada por IA** (ChatGPT) a partir do packshot acima (www.drogal.com.br), pedindo reprodução fiel do rótulo, sem texto novo. Uso: hero e lata-guia da refatoração. Exceção à regra "só fotos oficiais", aprovada em 10/12/2026. | 2026-12-10 | 1024×1536, PNG com fundo transparente (lata ~1480 px de altura) · **importada em 10/12/2026** (F2): original em `original-green-hd.png` (intacto); servidas versões recortadas 591×1440, 443×1080 e 296×720 px (`original-green-hd-{296,443,591}.{webp,avif}`), via `scripts/import-hd.mjs`. Só recorte da margem transparente e compressão. |
+
+## Pendências de imagem
+
+- Dragon Ice Tea Limão e Pêssego em alta e 1 lata em alta por linha (Ultra, Juice): a enviar por Matheus.
+- Dragon Ice Tea Pêssego e 269ML: sem foto (ilustração provisória em SVG).
+
 ## Outros materiais
 
 (nenhum)
