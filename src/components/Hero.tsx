@@ -170,7 +170,6 @@ export function Hero({ products }: { products: Product[] }) {
         { scale: 0.3, opacity: 0.9 },
         { scale: 1.5, opacity: 0, duration: 1.1, ease: "power2.out" },
       );
-      gsap.fromTo(".hero-glow", { scale: 0.8 }, { scale: 1, duration: 1.2, ease: "expo.out" });
       gsap.fromTo(
         ".hero-pick-info > *",
         { y: 16, opacity: 0 },
@@ -323,7 +322,7 @@ export function Hero({ products }: { products: Product[] }) {
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
             .to(".hero-ghost", { yPercent: 14, scale: 1.06 }, 0)
             .to(".hero-glow", { scale: 1.5, opacity: 0.85 }, 0)
-            .to(".hero-meta, .hero-pick, .hero-side, .hero-hint", { opacity: 0, y: -40 }, 0);
+            .to(".hero-meta, .hero-pick, .hero-side, .hero-hint", { autoAlpha: 0, y: -40 }, 0);
 
           return () => {
             motionOn.current = false;
@@ -455,7 +454,7 @@ export function Hero({ products }: { products: Product[] }) {
           <div className="hero-can-float h-full">
             <div ref={tiltRef} className="relative h-full -rotate-7 [transform-style:preserve-3d]">
               <div className="hero-orbit-cur relative h-full">
-                <CanAnchor id="hero" className="h-full">
+                <CanAnchor id="hero" productId={product.id} className="h-full">
                   <CanIllustration
                     product={product}
                     stamp
@@ -563,15 +562,17 @@ export function Hero({ products }: { products: Product[] }) {
           </p>
           <p className="font-mono text-[11px] tracking-label text-accent uppercase">{line.name}</p>
           {facts.length > 0 && (
-            <dl className="hidden gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase dk:grid">
-              {facts.map((f) => (
-                <div key={f.label} className="flex gap-2">
-                  <dt className="text-fg/60">{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-              <p className="mt-1 text-[10px] text-fg/50 normal-case">{HERO.picker.factsSource}</p>
-            </dl>
+            <div className="hidden gap-1 dk:grid">
+              <dl className="grid gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex gap-2">
+                    <dt className="text-fg/60">{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="font-mono text-[10px] text-fg/50">{HERO.picker.factsSource}</p>
+            </div>
           )}
           <Link
             href={productHref(product)}
