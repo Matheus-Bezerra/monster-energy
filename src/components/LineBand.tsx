@@ -10,6 +10,7 @@ import { encodeTheme, themeStyle } from "@/lib/theme";
 import { buttonClass } from "./Button";
 import { CanIllustration } from "./CanIllustration";
 import { CatalogFilterLink } from "./CatalogFilters";
+import { LineMotif } from "./LineMotif";
 
 /**
  * Universo de uma linha em tela cheia: motivo gráfico, leque de latas,
@@ -88,7 +89,7 @@ export function LineBand({
       }}
       className="relative grid min-h-svh grid-cols-1 content-start items-center gap-2 overflow-clip px-5 pt-[90px] pb-[110px] text-fg dk:grid-cols-[1fr_1.1fr] dk:content-center dk:gap-[3vw] dk:px-(--gutter) dk:pt-[110px] dk:pb-[70px]"
     >
-      <Motif line={line} />
+      <LineMotif line={line} />
       <div className="grain" aria-hidden="true" />
 
       <div className="band-txt relative z-2 grid content-center gap-5">
@@ -174,67 +175,5 @@ export function LineBand({
         })}
       </ul>
     </section>
-  );
-}
-
-function Motif({ line }: { line: Line }) {
-  const { kind, colors = [], glyph } = line.motif;
-  const base = "band-deco pointer-events-none absolute -inset-y-[10%] inset-x-0";
-  if (kind === "slashes")
-    return (
-      <div
-        aria-hidden="true"
-        className={`${base} bg-[repeating-linear-gradient(115deg,transparent_0_60px,color-mix(in_srgb,var(--accent)_10%,transparent)_60px_63px)] [mask-image:linear-gradient(90deg,transparent,#000_60%)]`}
-      />
-    );
-  if (kind === "rings")
-    return (
-      <div
-        aria-hidden="true"
-        className={`${base} bg-[repeating-radial-gradient(circle_at_75%_55%,transparent_0_46px,color-mix(in_srgb,var(--fg)_12%,transparent)_46px_47px)]`}
-      />
-    );
-  if (kind === "blobs") {
-    const spots = [
-      "w-[44vw] h-[44vw] -left-[8%] top-[10%]",
-      "w-[36vw] h-[36vw] -right-[6%] top-[40%]",
-      "w-[30vw] h-[30vw] left-[40%] bottom-0",
-    ];
-    return (
-      <div aria-hidden="true" className={base}>
-        {spots.map((s, i) => (
-          <i
-            key={s}
-            className={`absolute rounded-full opacity-75 blur-[50px] ${s}`}
-            style={{ background: colors[i] }}
-          />
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div aria-hidden="true" className={base}>
-      <span
-        className="absolute top-1/2 -right-[2%] -translate-y-1/2 font-serif text-[52vw] leading-none"
-        style={{ color: "color-mix(in srgb, var(--accent) 9%, transparent)" }}
-      >
-        {glyph}
-      </span>
-      <svg
-        viewBox="0 0 1200 200"
-        preserveAspectRatio="none"
-        className="absolute bottom-[2%] left-0 h-[24%] w-full opacity-22"
-      >
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path
-            key={i}
-            d={`M0 ${40 + i * 30} q75 -26 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0`}
-            fill="none"
-            stroke={colors[0] ?? "currentColor"}
-            strokeWidth="1.5"
-          />
-        ))}
-      </svg>
-    </div>
   );
 }

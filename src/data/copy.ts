@@ -109,6 +109,10 @@ export const LINES_COPY = {
     `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} · Linha`,
   cta: (n: number) => `Ver as ${n} latas`,
   fanItem: (full: string) => `Ver ${full}`,
+  /** Explorador (F7). */
+  tabsLabel: "Linhas",
+  chipsLabel: (name: string) => `Latas da linha ${name}`,
+  seeCan: (full: string) => `Ver ${full}`,
 } as const;
 
 export const CATALOG = {

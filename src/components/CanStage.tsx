@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { CHAPTER, XRAY } from "@/data/story";
+import { CHAPTER, LINES_EXPLORER, XRAY } from "@/data/story";
 import type { Product } from "@/data/types";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -31,8 +31,8 @@ export function CanStage({ products }: { products: readonly Product[] }) {
 
   useGSAP(
     () => {
-      sceneMedia({
-        motion: () => {
+      // `lines`: no desktop o explorador de linhas (F7) recebe a lata; no celular ela some no fim do Raio-X.
+      const build = (lines: boolean) => {
           const stage = root.current;
           const can = canRef.current;
           const hero = document.getElementById("inicio");
@@ -41,6 +41,8 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           const chapterAnchor = chapter?.querySelector<HTMLElement>('[data-can-anchor="original"]');
           const xray = document.getElementById("raio-x");
           const xrayAnchor = xray?.querySelector<HTMLElement>('[data-can-anchor="raio-x"]');
+          const explorer = document.getElementById("linhas-explorer");
+          const explorerAnchor = explorer?.querySelector<HTMLElement>('[data-can-anchor="linhas"]');
           if (!stage || !can || !hero || !chapter || !heroFrame || !chapterAnchor || !xray || !xrayAnchor) return;
 
           // A lata do capítulo é conduzida pelo stage enquanto o movimento estiver ligado.
@@ -64,6 +66,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           };
           const chapterPose = (): Pose => poseIn(chapter, chapterAnchor);
           const xrayPose = (): Pose => poseIn(xray, xrayAnchor);
+          const explorerPose = (): Pose | null => (explorer && explorerAnchor ? poseIn(explorer, explorerAnchor) : null);
           const desktop = () => window.matchMedia(MQ.desktop).matches;
           const pinPx = (pct: { d: number; m: number }) => (desktop() ? pct.d : pct.m) / 100 * window.innerHeight;
 
@@ -137,7 +140,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           // Fase D · Raio-X fixado: a lata sobe e desce devagar e, no fim, sai para cima (F7 a recebe).
           const exit = 0.8;
           const bob = desktop() ? -22 : -8;
-          gsap
+          const stageExit = gsap
             .timeline({
               defaults: { immediateRender: false },
               scrollTrigger: sceneTrigger({
@@ -160,15 +163,43 @@ export function CanStage({ products }: { products: readonly Product[] }) {
                 duration: 1 - exit,
               },
               exit,
-            )
-            .fromTo(stage, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.94);
+            );
+          if (!lines || !explorer || !explorerAnchor) {
+            stageExit.fromTo(stage, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.94);
+          } else {
+            // Fase E · o explorador de linhas entra: a lata cai da saída do Raio-X até a âncora dele.
+            // No fim (pin do explorador começa) o stage some e a lata do explorador assume.
+            const land = (): Pose => explorerPose() ?? xrayPose();
+            gsap
+              .timeline({
+                defaults: { immediateRender: false },
+                scrollTrigger: sceneTrigger({
+                  trigger: explorer,
+                  start: "top bottom",
+                  end: "top top",
+                  scrub: 0.6,
+                }),
+              })
+              .fromTo(
+                can,
+                {
+                  x: () => cx(xrayPose()),
+                  y: () => cy(xrayPose()) - window.innerHeight * 0.9,
+                  scale: () => xrayPose().scale * 0.7,
+                  rotation: 25,
+                },
+                { ...at(land), rotation: LINES_EXPLORER.tilt, ease: "power2.out", duration: 1 },
+                0,
+              )
+              .set(stage, { autoAlpha: 0 }, 1);
+          }
 
           return () => {
             document.documentElement.removeAttribute("data-can-stage");
             gsap.set(heroFrame, { clearProps: "visibility,opacity" });
           };
-        },
-      });
+      };
+      sceneMedia({ desktop: () => build(true), mobile: () => build(false) });
       ScrollTrigger.refresh();
     },
     { scope: root },

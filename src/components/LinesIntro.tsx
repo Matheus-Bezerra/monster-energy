@@ -34,7 +34,6 @@ export function LinesIntro() {
   return (
     <section
       ref={root}
-      id="linhas"
       aria-labelledby="linhas-title"
       data-atmo={encodeTheme(BASE_THEME)}
       data-nav="linhas"

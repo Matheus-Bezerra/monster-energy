@@ -189,7 +189,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F4d Hero com seletor · contrato com a rolagem | F4c | 🔵 |
 | F5 CanStage + capítulo Original (lê `selectedId`) | F4d | 🔵 |
 | F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | 🔵 |
-| F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | ⬜ |
+| F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | 🔵 |
 | F8 Explorador de linhas (mobile) | F7 | ⬜ |
 | F9 Momento Dragon Tea | F1 (F2 ideal) | ⬜ |
 | F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | ⬜ |
@@ -276,6 +276,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** abas, troca de lata com direção, atmosfera e motivo interpolados, chips de produtos, link para `/produtos?linha=`; pin com snap (conforme P3).
 - **Arquivos:** `src/components/LinesExplorer.tsx` (novo, reaproveitando motivos de `LineBand.tsx`), `src/data/lines.ts`.
 - **Pronto quando:** teclado (setas nas abas) e rolagem levam ao mesmo estado; Ultra legível (AA).
+- **Feito (10/12/2026):** `LinesExplorer.tsx` (`#linhas-explorer`, pin de 300 % com snap em 4 posições; `LINES_EXPLORER` em `story.ts`). Posições em ordem **cíclica a partir da linha da lata escolhida na hero**; abas na ordem fixa. Estado único `index`: a rolagem o define no pin, a aba/setas/Home/End rolam até o ponto de snap; sem pin (movimento reduzido) a aba troca direto. Troca por CSS (`data-pos`: lata, motivo e palavra-fantasma deslizam), tema por `applyTheme`, texto em stagger (GSAP). Chips trocam a lata em destaque da linha; CTA `/produtos?linha=`. `Motif` extraído para `LineMotif.tsx`. **CanStage:** a Fase D no desktop não some mais (lata sai por cima) e a nova Fase E a faz pousar na âncora `linhas`; `data-can-landed` em `<html>` libera a lata do explorador. No celular segue `LinesIntro` + 4 `LineBand` (F8 os substitui); wrapper `<div id="linhas">` na `page.tsx`; no desktop `#linha-*` é tratado por clique/hash (scroll até a posição). Testado no dev (1470×802): pouso, snap, teclado, aba, `#linha-ultra`, sem ids duplicados, console limpo. **Não testado:** movimento reduzido no navegador, 1024/768, mobile real, Safari/Android, Lighthouse. Sem JS no desktop só a primeira linha aparece (abas viram links para `/produtos?linha=`).
 
 ### F8 · Explorador de linhas (mobile)
 - **Objetivo:** mesma cena sem pin.
