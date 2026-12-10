@@ -17,22 +17,6 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const progRef = useRef<HTMLDivElement>(null);
 
-  // A faixa de aviso pode quebrar em mais linhas: mede a altura real e
-  // atualiza --notice-h (usada pelo menu, painel e espaçamentos).
-  useEffect(() => {
-    const notice = document.querySelector<HTMLElement>("[data-notice]");
-    if (!notice) return;
-    const root = document.documentElement;
-    const ro = new ResizeObserver(() =>
-      root.style.setProperty("--notice-h", `${Math.ceil(notice.offsetHeight)}px`),
-    );
-    ro.observe(notice);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty("--notice-h");
-    };
-  }, []);
-
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
@@ -58,8 +42,8 @@ export function Header() {
   return (
     <header
       data-chrome="header"
-      className={`relative flex items-center gap-7 px-(--gutter) py-3.5 text-fg transition-[background-color,backdrop-filter] duration-400 dk:py-4 ${
-        solid ? "bg-bg/72 backdrop-blur-[14px]" : ""
+      className={`relative mx-3 mt-3 flex items-center gap-7 overflow-hidden rounded-pill border bg-bg/35 px-5 py-1.5 text-fg backdrop-blur-[14px] transition-[background-color,border-color] duration-400 dk:mx-(--gutter) dk:mt-4 dk:px-7 dk:py-2 ${
+        solid ? "border-fg/18 bg-bg/78" : "border-fg/10"
       }`}
     >
       <div

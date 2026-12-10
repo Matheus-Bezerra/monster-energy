@@ -8,7 +8,6 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileDock } from "@/components/MobileDock";
 import { MenuProvider, MobileMenu } from "@/components/MobileMenu";
-import { Notice } from "@/components/Notice";
 import { NAV, SITE } from "@/data/copy";
 import { INTRO_BOOT_SCRIPT } from "@/data/story";
 import "./globals.css";
@@ -81,7 +80,6 @@ export default function RootLayout({
         <AtmosphereProvider>
           <MenuProvider>
             <div className="fixed inset-x-0 top-0 z-40">
-              <Notice />
               <Header />
             </div>
             <MobileDock />

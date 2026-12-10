@@ -146,7 +146,7 @@ export function ProductSheet({ children }: { children: ReactNode }) {
       aria-modal="true"
       aria-labelledby={productId ? sheetTitleId(productId) : undefined}
       data-atmo={encodeTheme(theme)}
-      className="fixed inset-x-0 top-(--notice-h) bottom-0 z-50"
+      className="fixed inset-x-0 top-0 bottom-0 z-50"
     >
       <div
         aria-hidden="true"

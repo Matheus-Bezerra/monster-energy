@@ -1,7 +1,7 @@
 # Monster Energy Brasil · experiência conceitual
 
 Redesign conceitual independente (portfólio de Matheus Bezerra). Sem vínculo ou aprovação da Monster Energy.
-O aviso de conceito deve ficar sempre visível (faixa no topo e rodapé).
+O aviso de conceito fica sempre no rodapé. A faixa fixa do topo foi removida por decisão de Matheus (10/12/2026).
 
 ## Fonte de verdade
 - docs/plano-refatoracao-monster.md (refatoração imersiva: jornada, decisões, checklist de fatias). Prevalece sobre o HANDOFF.

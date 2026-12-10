@@ -91,7 +91,8 @@
   --on: #060806;
   --gutter: var(--spacing-gutter);
   --section-y: var(--spacing-section);
-  --notice-h: 44px;
+  /* espaço superior reservado ao cabeçalho flutuante (usado nos espaçamentos de topo) */
+  --top-h: 44px;
   --fan-sp: 15vw;
   color-scheme: dark;
 }
@@ -100,7 +101,7 @@
   :root {
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);
-    --notice-h: 26px;
+    --top-h: 26px;
     --fan-sp: min(8vw, 100px);
   }
 }

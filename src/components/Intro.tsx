@@ -109,7 +109,7 @@ export function Intro() {
         ref={skipRef}
         type="button"
         onClick={() => skipFn.current()}
-        className="intro-ui fixed top-[calc(var(--notice-h)+84px)] right-(--gutter) z-45 min-h-11 cursor-pointer rounded-pill border border-fg/40 bg-bg/70 px-5 font-mono text-[11px] tracking-label text-fg uppercase backdrop-blur-sm"
+        className="intro-ui fixed top-[calc(var(--top-h)+84px)] right-(--gutter) z-45 min-h-11 cursor-pointer rounded-pill border border-fg/40 bg-bg/70 px-5 font-mono text-[11px] tracking-label text-fg uppercase backdrop-blur-sm"
       >
         {INTRO_COPY.skip}
       </button>

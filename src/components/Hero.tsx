@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { HERO } from "@/data/copy";
 import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { applyTheme, gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { INTRO } from "@/data/story";
 import { productHref } from "@/lib/products";
 import { selectProduct, useSelectedId } from "@/lib/selection";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
 import { encodeTheme, themeStyle } from "@/lib/theme";
+
+const ORBIT_ARC = Math.PI * 0.8;
 import { ButtonLink } from "./Button";
 import { CanAnchor } from "./CanAnchor";
 import { CanIllustration } from "./CanIllustration";
@@ -54,11 +56,23 @@ const DROPS: readonly { l: number; t: number; s: number; layer: LayerName }[] = 
  */
 export function Hero({ products }: { products: Product[] }) {
   const selectedId = useSelectedId();
+  // `view` = lata exibida; `prev` = lata que ainda está saindo em órbita.
+  const [view, setView] = useState<{ id: string; prev: string | null; dir: 1 | -1 }>({
+    id: selectedId,
+    prev: null,
+    dir: 1,
+  });
+  if (view.id !== selectedId) {
+    const from = products.findIndex((p) => p.id === view.id);
+    const to = products.findIndex((p) => p.id === selectedId);
+    setView({ id: selectedId, prev: prefersReducedMotion() ? null : view.id, dir: to >= from ? 1 : -1 });
+  }
   const index = Math.max(
     0,
-    products.findIndex((p) => p.id === selectedId),
+    products.findIndex((p) => p.id === view.id),
   );
   const product = products[index]!;
+  const prevProduct = products.find((p) => p.id === view.prev);
   const line = LINES[product.line];
   const facts = (product.facts ?? []).filter((f) => f.value).slice(0, 2);
   const root = useRef<HTMLElement>(null);
@@ -66,6 +80,12 @@ export function Hero({ products }: { products: Product[] }) {
   const tiltRef = useRef<HTMLDivElement>(null);
   const fxRef = useRef<HTMLDivElement>(null);
   const motionOn = useRef(false);
+  const firstRun = useRef(true);
+  const busy = useRef(false);
+  const pending = useRef<string | null>(null);
+  const hoverTimer = useRef<number>(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const maskSrc = (HD_IMAGES[product.id] ?? product.image)?.src.split("?")[0];
   const maskRef = useRef(maskSrc);
 
@@ -77,6 +97,118 @@ export function Hero({ products }: { products: Product[] }) {
       shine.style.setProperty("--can-mask", `url(${maskSrc})`);
     }
   }, [maskSrc]);
+
+  // Tema da hero acompanha a lata (fora do contexto do GSAP para não ser revertido).
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (firstRun.current) {
+      firstRun.current = false;
+      if (product.id !== products[0]?.id) applyTheme(el, product.theme, 0);
+      return;
+    }
+    applyTheme(el, product.theme, 0.9);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view.id]);
+
+  // Troca de lata: a anterior sai em órbita, a nova entra pelo lado oposto.
+  useGSAP(
+    () => {
+      const el = root.current;
+      const outgoing = view.prev;
+      if (!el || !outgoing || !motionOn.current) {
+        busy.current = false;
+        return;
+      }
+      const cur = el.querySelector<HTMLElement>(".hero-orbit-cur");
+      const old = el.querySelector<HTMLElement>(".hero-orbit-prev");
+      if (!cur || !old) {
+        busy.current = false;
+        return;
+      }
+      busy.current = true;
+      const dir = view.dir;
+      const radius = window.innerWidth * (window.innerWidth > 760 ? 0.24 : 0.46);
+      const clamp = (v: number) => Math.min(1, Math.max(0, v));
+      const place = (node: HTMLElement, theta: number, alpha: number) => {
+        const depth = Math.cos(theta);
+        gsap.set(node, {
+          x: radius * Math.sin(theta),
+          y: (1 - depth) * -radius * 0.05,
+          scale: 0.62 + 0.38 * ((depth + 1) / 2),
+          rotation: theta * 7,
+          opacity: alpha,
+          zIndex: depth > 0 ? 2 : 0,
+        });
+      };
+      const orbit = { p: 0 };
+      const render = () => {
+        const p = orbit.p;
+        place(cur, -dir * ORBIT_ARC * (1 - p), clamp(p * 2.4));
+        place(old, dir * ORBIT_ARC * p, 1 - clamp((p - 0.4) / 0.6));
+      };
+      render();
+      gsap.to(orbit, {
+        p: 1,
+        duration: 1.15,
+        ease: "power2.inOut",
+        onUpdate: render,
+        onComplete: () => {
+          gsap.set([cur, old], { clearProps: "all" });
+          busy.current = false;
+          setView((v) => (v.prev ? { ...v, prev: null } : v));
+          const next = pending.current;
+          pending.current = null;
+          if (next && next !== view.id) {
+            busy.current = true;
+            selectProduct(next);
+          }
+        },
+      });
+      gsap.fromTo(
+        ".hero-shock",
+        { scale: 0.3, opacity: 0.9 },
+        { scale: 1.5, opacity: 0, duration: 1.1, ease: "power2.out" },
+      );
+      gsap.fromTo(".hero-glow", { scale: 0.8 }, { scale: 1, duration: 1.2, ease: "expo.out" });
+      gsap.fromTo(
+        ".hero-pick-info > *",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: "power3.out", delay: 0.25 },
+      );
+    },
+    { scope: root, dependencies: [view.id] },
+  );
+
+  /** Pede uma troca; durante a órbita guarda só o último pedido. */
+  const requestSelect = (id: string) => {
+    if (id === view.id) {
+      pending.current = null;
+      return;
+    }
+    if (busy.current) {
+      pending.current = id;
+      return;
+    }
+    if (motionOn.current) busy.current = true;
+    selectProduct(id);
+  };
+  const step = (delta: number) => {
+    const n = products.length;
+    requestSelect(products[(index + delta + n) % n]!.id);
+  };
+  const onPickKeys = (e: KeyboardEvent<HTMLUListElement>) => {
+    let target: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") target = (index + 1) % products.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      target = (index - 1 + products.length) % products.length;
+    else if (e.key === "Home") target = 0;
+    else if (e.key === "End") target = products.length - 1;
+    if (target === null) return;
+    e.preventDefault();
+    requestSelect(products[target]!.id);
+    e.currentTarget.querySelectorAll<HTMLElement>("a")[target]?.focus();
+  };
 
   useGSAP(
     () => {
@@ -206,6 +338,10 @@ export function Hero({ products }: { products: Product[] }) {
   );
 
   const burst = () => {
+    if (swiped.current) {
+      swiped.current = false;
+      return;
+    }
     if (!motionOn.current || !canRef.current || !root.current || !fxRef.current) return;
     playBurst(root.current, canRef.current, tiltRef.current, fxRef.current);
   };
@@ -216,7 +352,7 @@ export function Hero({ products }: { products: Product[] }) {
       id="inicio"
       data-atmo={encodeTheme(product.theme)}
       data-nav="inicio"
-      style={themeStyle(product.theme)}
+      style={themeStyle(products[0]!.theme)}
       className="relative h-svh min-h-[600px] overflow-clip bg-bg text-fg dk:min-h-[540px]"
     >
       <div
@@ -232,7 +368,7 @@ export function Hero({ products }: { products: Product[] }) {
       {/* Palavra gigante (decorativa) */}
       <div
         aria-hidden="true"
-        className="hero-ghost pointer-events-none absolute inset-x-0 top-[calc(var(--notice-h)+52px)] text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:top-1/2 dk:-translate-y-[52%] dk:text-[25vw] dk:leading-none"
+        className="hero-ghost pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+52px)] text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:top-1/2 dk:-translate-y-[52%] dk:text-[25vw] dk:leading-none"
       >
         {HERO.ghost.map((part) => (
           <span key={part} className="block dk:inline">
@@ -271,7 +407,7 @@ export function Hero({ products }: { products: Product[] }) {
         className="hero-shock pointer-events-none absolute top-[55%] left-1/2 z-1 aspect-square w-[90vw] -translate-1/2 rounded-full border-2 border-accent opacity-0 dk:top-[51%] dk:w-[46vw]"
       />
 
-      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--notice-h)+104px)] z-1 text-center font-display text-[length:13vw] leading-(--leading-tight-display) uppercase dk:inset-x-auto dk:top-[26%] dk:left-(--gutter) dk:text-left dk:text-[length:min(7.8vw,14svh)]">
+      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+104px)] z-1 text-center font-display text-[length:13vw] leading-(--leading-tight-display) uppercase dk:inset-x-auto dk:top-[26%] dk:left-(--gutter) dk:text-left dk:text-[length:min(7.8vw,14svh)]">
         {HERO.title.map((line, i) => (
           <span key={line} className="hero-ln block overflow-hidden px-[.06em] py-[.02em]">
             <span className={`inline-block ${i === HERO.title.length - 1 ? "text-outline" : ""}`}>
@@ -289,28 +425,63 @@ export function Hero({ products }: { products: Product[] }) {
         data-cursor
         aria-label={`${product.image?.alt ?? `Lata ilustrativa de ${product.full}`}. ${HERO.canLabel}`}
         onClick={burst}
+        onPointerDown={(e) => {
+          if (e.pointerType === "touch") swipe.current = { x: e.clientX, y: e.clientY };
+          swiped.current = false;
+        }}
+        onPointerUp={(e) => {
+          const s = swipe.current;
+          swipe.current = null;
+          if (!s) return;
+          const dx = e.clientX - s.x;
+          const dy = e.clientY - s.y;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            swiped.current = true;
+            step(dx < 0 ? 1 : -1);
+          }
+        }}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             burst();
           }
         }}
-        className="absolute top-[50%] left-1/2 z-2 h-[40svh] -translate-1/2 cursor-pointer dk:top-[51%] dk:h-[76svh]"
+        className="absolute top-[50%] left-1/2 z-2 h-[40svh] -translate-1/2 cursor-pointer touch-pan-y dk:top-[51%] dk:h-[76svh]"
       >
         <div className="hero-can-in h-full">
           <div className="hero-can-float h-full">
             <div ref={tiltRef} className="relative h-full -rotate-7 [transform-style:preserve-3d]">
-              <CanAnchor id="hero" className="h-full">
-                <CanIllustration
-                  product={product}
-                  stamp
-                  decorative
-                  priority={product.id === products[0]?.id}
-                  hd
-                  sizes="(min-width: 761px) 32vh, 22vh"
-                  className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
-                />
-              </CanAnchor>
+              <div className="hero-orbit-cur relative h-full">
+                <CanAnchor id="hero" className="h-full">
+                  <CanIllustration
+                    product={product}
+                    stamp
+                    decorative
+                    priority={product.id === products[0]?.id}
+                    hd
+                    sizes="(min-width: 761px) 32vh, 22vh"
+                    className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
+                  />
+                </CanAnchor>
+              </div>
+              {prevProduct && (
+                <div
+                  aria-hidden="true"
+                  className="hero-orbit-prev pointer-events-none absolute top-0 left-1/2 h-full -translate-x-1/2"
+                >
+                  <CanIllustration
+                    product={prevProduct}
+                    stamp
+                    decorative
+                    hd
+                    sizes="(min-width: 761px) 32vh, 22vh"
+                    className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
+                  />
+                </div>
+              )}
               <div
                 aria-hidden="true"
                 className="hero-shine pointer-events-none absolute inset-0 overflow-hidden opacity-0"
@@ -344,7 +515,7 @@ export function Hero({ products }: { products: Product[] }) {
 
       <div className="hero-pick absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:right-(--gutter) dk:bottom-auto dk:top-[36%] dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
         <nav aria-label={HERO.picker.group}>
-          <ul className="flex gap-2.5">
+          <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
             {products.map((p, i) => {
               const active = i === index;
               return (
@@ -357,8 +528,15 @@ export function Hero({ products }: { products: Product[] }) {
                     onClick={(e: MouseEvent<HTMLAnchorElement>) => {
                       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                       e.preventDefault();
-                      selectProduct(p.id);
+                      window.clearTimeout(hoverTimer.current);
+                      requestSelect(p.id);
                     }}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "mouse") return;
+                      window.clearTimeout(hoverTimer.current);
+                      hoverTimer.current = window.setTimeout(() => requestSelect(p.id), 70);
+                    }}
+                    onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
                     className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                       active
                         ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
@@ -376,7 +554,7 @@ export function Hero({ products }: { products: Product[] }) {
           </ul>
         </nav>
 
-        <div className="grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
+        <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
           <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
             {HERO.picker.label} · {HERO.picker.index(index, products.length)}
           </p>

@@ -42,7 +42,7 @@ async function ProductContent({ params }: { params: Params }) {
       data-atmo={encodeTheme(p.theme)}
       data-nav="produtos"
       style={themeStyle(p.theme)}
-      className="min-h-svh bg-bg pt-[calc(var(--notice-h)+64px)] text-fg dk:h-svh dk:min-h-[640px] dk:pt-(--notice-h)"
+      className="min-h-svh bg-bg pt-[calc(var(--top-h)+64px)] text-fg dk:h-svh dk:min-h-[640px] dk:pt-(--top-h)"
     >
       <ProductDetail product={p} inModal={false} titleId="produto-title" />
     </section>
