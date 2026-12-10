@@ -65,7 +65,11 @@ export function Hero({ products }: { products: Product[] }) {
   if (view.id !== selectedId) {
     const from = products.findIndex((p) => p.id === view.id);
     const to = products.findIndex((p) => p.id === selectedId);
-    setView({ id: selectedId, prev: prefersReducedMotion() ? null : view.id, dir: to >= from ? 1 : -1 });
+    setView({
+      id: selectedId,
+      prev: prefersReducedMotion() ? null : view.id,
+      dir: to >= from ? 1 : -1,
+    });
   }
   const index = Math.max(
     0,
@@ -220,8 +224,16 @@ export function Hero({ products }: { products: Product[] }) {
           // Entrada (a lata sobe só com transform: nunca fica em opacity 0, por causa do LCP)
           const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
           tl.from(".hero-ln > span", { yPercent: 115, duration: 1.2, stagger: 0.09 })
-            .from(".hero-can-in", { yPercent: -130, rotate: -30, duration: 1.3, ease: "back.out(1.3)" }, 0.2)
-            .from(".hero-ghost > span", { yPercent: 30, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.1)
+            .from(
+              ".hero-can-in",
+              { yPercent: -130, rotate: -30, duration: 1.3, ease: "back.out(1.3)" },
+              0.2,
+            )
+            .from(
+              ".hero-ghost > span",
+              { yPercent: 30, opacity: 0, duration: 1.6, stagger: 0.12 },
+              0.1,
+            )
             .fromTo(
               ".hero-shock",
               { scale: 0.2, opacity: 1 },
@@ -232,8 +244,8 @@ export function Hero({ products }: { products: Product[] }) {
             .from(".hero-layer", { opacity: 0, duration: 1.4, stagger: 0.15 }, "<")
             .from(
               ".hero-meta > *, .hero-pick, .hero-side, .hero-hint",
-              { y: 26, opacity: 0, stagger: 0.07, duration: 0.9 },
-              "-=1",
+              { y: 26, opacity: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" },
+              0.4,
             );
 
           // Com a abertura ativa, a entrada espera o overlay se abrir (ou ser pulado)
@@ -256,15 +268,30 @@ export function Hero({ products }: { products: Product[] }) {
             gsap.set(shine, { opacity: 1 });
           }
           const sweep = gsap.timeline({ repeat: -1, repeatDelay: 4.5, delay: 1.6, paused: true });
-          sweep.fromTo(bar, { xPercent: -160 }, { xPercent: 260, duration: 1.4, ease: "power2.inOut" });
+          sweep.fromTo(
+            bar,
+            { xPercent: -160 },
+            { xPercent: 260, duration: 1.4, ease: "power2.inOut" },
+          );
 
           // Movimento contínuo (pausa fora da tela)
           const ambient = gsap.timeline({ paused: true });
-          ambient.to(".hero-can-float", { y: -14, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" }, 0);
+          ambient.to(
+            ".hero-can-float",
+            { y: -14, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" },
+            0,
+          );
           gsap.utils.toArray<HTMLElement>(".hero-spark").forEach((sp, i) => {
             ambient.to(
               sp,
-              { y: i % 2 ? -18 : 18, opacity: 0.35, duration: 2 + (i % 4) * 0.5, yoyo: true, repeat: -1, ease: "sine.inOut" },
+              {
+                y: i % 2 ? -18 : 18,
+                opacity: 0.35,
+                duration: 2 + (i % 4) * 0.5,
+                yoyo: true,
+                repeat: -1,
+                ease: "sine.inOut",
+              },
               0,
             );
           });
@@ -288,8 +315,14 @@ export function Hero({ products }: { products: Product[] }) {
           const tr = gsap.quickTo(tiltRef.current, "rotationY", { duration: 0.8, ease: "power3" });
           const layerMoves = LAYERS.map(({ name, depth }) => ({
             depth,
-            x: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "x", { duration: 1.1, ease: "power3" }),
-            y: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "y", { duration: 1.1, ease: "power3" }),
+            x: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "x", {
+              duration: 1.1,
+              ease: "power3",
+            }),
+            y: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "y", {
+              duration: 1.1,
+              ease: "power3",
+            }),
           }));
           const ghostX = gsap.quickTo(".hero-ghost", "x", { duration: 1.4, ease: "power3" });
           const onMove = (e: PointerEvent) => {
@@ -320,18 +353,17 @@ export function Hero({ products }: { products: Product[] }) {
             .to(".hero-ln:nth-child(2)", { xPercent: 12 }, 0)
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
             .to(".hero-ghost", { yPercent: 14, scale: 1.06 }, 0)
-            // Estados de partida explícitos + immediateRender:false: a entrada anima estes mesmos
-            // elementos (opacity 0 → 1). Sem isso, o tween de rolagem gravava o estado "meio da
-            // entrada" como início e, ao voltar ao topo (página restaurada rolada, abertura),
-            // seletor, dica e brilho ficavam invisíveis.
+            // A entrada anima os itens (`.hero-pick` etc.) e o brilho (`.hero-glow`); o fade da rolagem
+            // anima elementos próprios (`.hero-ui`, `.hero-glow-in`). Dois tweens no mesmo elemento
+            // faziam o ScrollTrigger reverter para o estado inicial da entrada (opacity 0).
             .fromTo(
-              ".hero-glow",
+              ".hero-glow-in",
               { scale: 1, opacity: 0.5 },
               { scale: 1.5, opacity: 0.85, immediateRender: false },
               0,
             )
             .fromTo(
-              ".hero-meta, .hero-pick, .hero-side, .hero-hint",
+              ".hero-ui",
               { autoAlpha: 1, y: 0 },
               { autoAlpha: 0, y: -40, immediateRender: false },
               0,
@@ -367,10 +399,13 @@ export function Hero({ products }: { products: Product[] }) {
       style={themeStyle(products[0]!.theme)}
       className="relative h-svh min-h-[600px] overflow-clip bg-bg text-fg dk:min-h-[540px]"
     >
+      {/* Brilho: `.hero-glow` recebe a entrada; `.hero-glow-in` recebe o fade da rolagem (um elemento por animação). */}
       <div
         aria-hidden="true"
-        className="hero-glow absolute top-[52%] left-1/2 aspect-square w-[78vw] -translate-1/2 bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_50%,transparent)_0%,transparent_60%)] opacity-50 blur-[10px]"
-      />
+        className="hero-glow absolute top-[52%] left-1/2 aspect-square w-[78vw] -translate-1/2"
+      >
+        <div className="hero-glow-in size-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_50%,transparent)_0%,transparent_60%)] opacity-50 blur-[10px]" />
+      </div>
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[repeating-linear-gradient(115deg,transparent_0_46px,color-mix(in_srgb,var(--accent)_13%,transparent)_46px_48px)] [mask-image:radial-gradient(ellipse_at_50%_60%,#000_0,transparent_62%)]"
@@ -506,107 +541,113 @@ export function Hero({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)]"
-      >
-        {HERO.hint}
-      </p>
-
-      <div className="hero-meta absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
-        <Eyebrow>{HERO.eyebrow}</Eyebrow>
-        <p className="max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
-          {HERO.lead}
+      {/* Camada de interface: a entrada anima cada item; o fade da rolagem anima só este invólucro. */}
+      <div className="hero-ui pointer-events-none absolute inset-0 z-3">
+        <p
+          aria-hidden="true"
+          className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)]"
+        >
+          {HERO.hint}
         </p>
-        <div className="flex flex-wrap gap-2.5">
-          <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
-          <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
-            {HERO.ctaSecondary.label}
-          </ButtonLink>
-        </div>
-      </div>
 
-      <div className="hero-pick absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:right-(--gutter) dk:bottom-auto dk:top-[36%] dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
-        <nav aria-label={HERO.picker.group}>
-          <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
-            {products.map((p, i) => {
-              const active = i === index;
-              return (
-                <li key={p.id}>
-                  <Link
-                    href={productHref(p)}
-                    aria-current={active ? "true" : undefined}
-                    aria-label={HERO.picker.chip(p.full)}
-                    data-cursor
-                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                      e.preventDefault();
-                      window.clearTimeout(hoverTimer.current);
-                      requestSelect(p.id);
-                    }}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "mouse") return;
-                      window.clearTimeout(hoverTimer.current);
-                      hoverTimer.current = window.setTimeout(() => requestSelect(p.id), 70);
-                    }}
-                    onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
-                    className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                      active
-                        ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
-                        : "opacity-70 hover:opacity-100"
-                    }`}
-                    style={{ background: p.theme.bg2 }}
-                  >
-                    <span className="absolute top-[4%] left-1/2 block h-[118px] -translate-x-1/2 rotate-[22deg]">
-                      <CanIllustration product={p} decorative sizes="40px" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
-          <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
-            {HERO.picker.label} · {HERO.picker.index(index, products.length)}
+        <div className="hero-meta pointer-events-auto absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
+          <Eyebrow>{HERO.eyebrow}</Eyebrow>
+          <p className="max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
+            {HERO.lead}
           </p>
-          <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
-            {product.short}
-          </p>
-          <p className="font-mono text-[11px] tracking-label text-accent uppercase">{line.name}</p>
-          {facts.length > 0 && (
-            <div className="hidden gap-1 dk:grid">
-              <dl className="grid gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase">
-                {facts.map((f) => (
-                  <div key={f.label} className="flex gap-2">
-                    <dt className="text-fg/60">{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="font-mono text-[10px] text-fg/50">{HERO.picker.factsSource}</p>
-            </div>
-          )}
-          <Link
-            href={productHref(product)}
-            className="hidden min-h-11 items-center gap-2 font-mono text-[12px] tracking-label text-accent uppercase underline-offset-4 hover:underline focus-visible:underline dk:inline-flex"
-          >
-            {HERO.picker.detail} →
-          </Link>
+          <div className="flex flex-wrap gap-2.5">
+            <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
+            <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
+              {HERO.ctaSecondary.label}
+            </ButtonLink>
+          </div>
         </div>
-        <p className="sr-only" aria-live="polite">
-          {HERO.picker.live(product.full)}
-        </p>
-      </div>
 
-      <div
-        aria-hidden="true"
-        className="hero-side absolute right-(--gutter) bottom-[42px] z-3 hidden gap-2 text-right font-mono text-[11px] leading-normal tracking-label uppercase opacity-70 dk:grid"
-      >
-        {HERO.side.map((s) => (
-          <span key={s}>{s}</span>
-        ))}
+        <div className="hero-pick pointer-events-auto absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:top-[36%] dk:right-(--gutter) dk:bottom-auto dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
+          <nav aria-label={HERO.picker.group}>
+            <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
+              {products.map((p, i) => {
+                const active = i === index;
+                return (
+                  <li key={p.id}>
+                    <Link
+                      href={productHref(p)}
+                      aria-current={active ? "true" : undefined}
+                      aria-label={HERO.picker.chip(p.full)}
+                      data-cursor
+                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                          return;
+                        e.preventDefault();
+                        window.clearTimeout(hoverTimer.current);
+                        requestSelect(p.id);
+                      }}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return;
+                        window.clearTimeout(hoverTimer.current);
+                        hoverTimer.current = window.setTimeout(() => requestSelect(p.id), 70);
+                      }}
+                      onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+                      className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                        active
+                          ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
+                          : "opacity-70 hover:opacity-100"
+                      }`}
+                      style={{ background: p.theme.bg2 }}
+                    >
+                      <span className="absolute top-[4%] left-1/2 block h-[118px] -translate-x-1/2 rotate-[22deg]">
+                        <CanIllustration product={p} decorative sizes="40px" />
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
+            <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
+              {HERO.picker.label} · {HERO.picker.index(index, products.length)}
+            </p>
+            <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
+              {product.short}
+            </p>
+            <p className="font-mono text-[11px] tracking-label text-accent uppercase">
+              {line.name}
+            </p>
+            {facts.length > 0 && (
+              <div className="hidden gap-1 dk:grid">
+                <dl className="grid gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase">
+                  {facts.map((f) => (
+                    <div key={f.label} className="flex gap-2">
+                      <dt className="text-fg/60">{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="font-mono text-[10px] text-fg/50">{HERO.picker.factsSource}</p>
+              </div>
+            )}
+            <Link
+              href={productHref(product)}
+              className="hidden min-h-11 items-center gap-2 font-mono text-[12px] tracking-label text-accent uppercase underline-offset-4 hover:underline focus-visible:underline dk:inline-flex"
+            >
+              {HERO.picker.detail} →
+            </Link>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            {HERO.picker.live(product.full)}
+          </p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="hero-side absolute right-(--gutter) bottom-[42px] z-3 hidden gap-2 text-right font-mono text-[11px] leading-normal tracking-label uppercase opacity-70 dk:grid"
+        >
+          {HERO.side.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
       </div>
 
       <div ref={fxRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-70" />
