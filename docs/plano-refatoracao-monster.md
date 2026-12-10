@@ -179,8 +179,8 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | Fatia | Depende de | Estado |
 |---|---|---|
 | F0 Preparação | — | 🔵 |
-| F1 Fundação de cenas | F0 | ⬜ |
-| F2 Assets em alta | F0 (paralela a F1) | ⬜ |
+| F1 Fundação de cenas | F0 | 🔵 |
+| F2 Assets em alta | F0 (paralela a F1) | 🔵 |
 | F3 Abertura | F1, F4 | ⬜ |
 | F4 Hero nova | F1, F2 (Original Green) | ⬜ |
 | F5 CanStage + capítulo Original | F4 | ⬜ |
@@ -216,12 +216,14 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** utilitários para cena (`gsap.matchMedia` com motion/desktop/mobile, fallback reduzido, marcadores de debug por `?debug`), componente de âncora de lata, `src/data/story.ts` com textos/ids das cenas, nova ordem da home com cenas vazias e ids estáveis; navegação atualizada (`NAV` em `copy.ts`, `/#produtos` → `/produtos`).
 - **Arquivos:** `src/lib/gsap.ts`, `src/lib/scene.ts` (novo), `src/components/CanAnchor.tsx` (novo), `src/data/story.ts` (novo), `src/data/copy.ts`, `src/app/page.tsx`, `src/hooks/useActiveSection.ts`.
 - **Pronto quando:** home navegável com a nova estrutura (conteúdo existente remanejado), sem regressão de tema no cabeçalho, build ok.
+- **Feito (10/12/2026):** `story.ts` (cenas, ids, `built`), `lib/scene.ts` (`sceneMedia`, `sceneTrigger`, `?debug`), `CanAnchor`, ordem Hero → Original → Linhas → Favoritos → catálogo (temporário) → Universo → Fim, ids `original`/`linhas`, nav e CTAs para `/produtos`. **Desvio:** sem seções vazias para cenas futuras (virariam trechos em branco); elas entram na home em cada fatia. O catálogo na home mantém o id `produtos` até a F11.
 
 ### F2 · Assets em alta
 - **Objetivo:** lata nítida na hero e no Dragon Tea.
 - **Resultado:** fluxo de importação manual (arquivos enviados por Matheus) gerando AVIF/WebP em 640/960/1440 px com alpha; registro em `public/img/CREDITS.md`; `product-images.generated.ts` atualizado. Sem alterar as fotos além de recorte/redimensionamento/compressão.
 - **Arquivos:** `scripts/download-images.mjs` ou script de importação existente, `public/img/products/`, `CREDITS.md`.
 - **Pronto quando:** Original Green ≥ 1400 px de altura servida na hero; pendências de Pêssego e 269ML anotadas.
+- **Feito (10/12/2026):** `pnpm images:hd` (`scripts/import-hd.mjs`) gerou `original-green-hd-{296,443,591}` (591×1440, WebP/AVIF) e `src/data/hd-images.generated.ts`; `CanIllustration` ganhou `hd`, usado na hero; os cards seguem com o packshot. `download-images.mjs` agora preserva a seção de IA do `CREDITS.md`. Lighthouse mobile depois das duas fatias: perf 74 · LCP 4,1 s · CLS 0,248 (base: 38 · 5,9 s · 0,236); CLS segue pendente para F3/F4.
 
 ### F3 · Abertura
 - **Objetivo:** introdução curta que vira a hero.

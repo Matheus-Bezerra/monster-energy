@@ -31,7 +31,12 @@ O arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 
 | Produto | Origem | Data | Dimensões / status |
 |---|---|---|---|
-| Monster Energy Original Green (alta resolução) | **Gerada por IA** (ChatGPT) a partir do packshot acima (www.drogal.com.br), pedindo reprodução fiel do rótulo, sem texto novo. Uso: hero e lata-guia da refatoração. Exceção à regra "só fotos oficiais", aprovada em 10/12/2026. | 2026-12-10 | 1024×1536, PNG com fundo transparente (lata ~1480 px de altura) · **ainda não importada** (fatia F2 do plano) |
+| Monster Energy Original Green (alta resolução) | **Gerada por IA** (ChatGPT) a partir do packshot acima (www.drogal.com.br), pedindo reprodução fiel do rótulo, sem texto novo. Uso: hero e lata-guia da refatoração. Exceção à regra "só fotos oficiais", aprovada em 10/12/2026. | 2026-12-10 | 1024×1536, PNG com fundo transparente (lata ~1480 px de altura) · **importada em 10/12/2026** (F2): original em `original-green-hd.png` (intacto); servidas versões recortadas 591×1440, 443×1080 e 296×720 px (`original-green-hd-{296,443,591}.{webp,avif}`), via `scripts/import-hd.mjs`. Só recorte da margem transparente e compressão. |
+
+## Pendências de imagem
+
+- Dragon Ice Tea Limão e Pêssego em alta e 1 lata em alta por linha (Ultra, Juice): a enviar por Matheus.
+- Dragon Ice Tea Pêssego e 269ML: sem foto (ilustração provisória em SVG).
 
 ## Outros materiais
 

@@ -279,8 +279,12 @@ Tratamento: recorte da margem, redimensionamento e compressão. Nas fotos marcad
 ${rows}
 `;
   const existing = existsSync(CREDITS) ? await readFile(CREDITS, "utf8") : "";
-  const tail = existing.includes("\n## Outros materiais")
-    ? existing.slice(existing.indexOf("\n## Outros materiais"))
+  // Preserva as seções manuais (imagens por IA e outros materiais).
+  const cuts = ["\n## Imagens geradas por IA", "\n## Outros materiais"]
+    .map((h) => existing.indexOf(h))
+    .filter((i) => i >= 0);
+  const tail = cuts.length
+    ? existing.slice(Math.min(...cuts))
     : "\n## Outros materiais\n\n(nenhum)\n";
   await writeFile(CREDITS, credits + tail);
 }

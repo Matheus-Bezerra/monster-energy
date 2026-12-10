@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 
@@ -20,6 +21,8 @@ type Props = {
   decorative?: boolean;
   /** Só a lata da abertura (LCP). */
   priority?: boolean;
+  /** Usa a versão em alta (HD_IMAGES) quando existir; senão, a foto do card. */
+  hd?: boolean;
   sizes?: string;
   className?: string;
 };
@@ -31,11 +34,13 @@ export function CanIllustration({
   stamp = false,
   decorative = false,
   priority = false,
+  hd = false,
   sizes = "(min-width: 761px) 20vw, 40vw",
   className = "",
 }: Props) {
-  if (product.image) {
-    const { src, width, height, alt, widths } = product.image;
+  const image = (hd && HD_IMAGES[product.id]) || product.image;
+  if (image) {
+    const { src, width, height, alt, widths } = image;
     const q = widths?.length ? `?w=${widths.join(",")}` : "";
     return (
       <Image
