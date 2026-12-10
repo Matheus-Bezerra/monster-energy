@@ -1,12 +1,14 @@
-import { CanIllustration } from "@/components/CanIllustration";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
+import { LineBand } from "@/components/LineBand";
+import { LinesIntro } from "@/components/LinesIntro";
 import { Manifesto } from "@/components/Manifesto";
+import { ProductGrid } from "@/components/ProductGrid";
 import { HERO } from "@/data/copy";
-import { LINES } from "@/data/lines";
+import { FAVORITE_IDS } from "@/data/favorites";
+import { LINES, LINE_ORDER } from "@/data/lines";
 import { PRODUCTS } from "@/data/products";
-import { favorites, getProduct } from "@/lib/products";
-import { encodeTheme, themeStyle } from "@/lib/theme";
+import { favorites, getProduct, productsOfLine } from "@/lib/products";
 
 export default function Home() {
   const heroProduct = getProduct(HERO.productId) ?? PRODUCTS[0]!;
@@ -15,22 +17,17 @@ export default function Home() {
       <Hero product={heroProduct} />
       <Manifesto />
       <FavoritesShowcase products={favorites()} />
-      {/* Temporário: substituído por Linhas e Catálogo na fase 5. */}
-      <section
-        id="produtos"
-        data-atmo={encodeTheme(LINES.ultra.theme)}
-        data-nav="produtos"
-        style={themeStyle(LINES.ultra.theme)}
-        className="relative min-h-svh bg-bg px-(--gutter) pt-32 text-fg"
-      >
-        <div className="flex flex-wrap gap-4">
-          {PRODUCTS.map((p) => (
-            <div key={p.id} className="h-64">
-              <CanIllustration product={p} stamp />
-            </div>
-          ))}
-        </div>
-      </section>
+      <LinesIntro />
+      {LINE_ORDER.map((id, i) => (
+        <LineBand
+          key={id}
+          line={LINES[id]}
+          index={i}
+          total={LINE_ORDER.length}
+          products={productsOfLine(id)}
+        />
+      ))}
+      <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
     </>
   );
 }

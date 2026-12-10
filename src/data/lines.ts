@@ -15,6 +15,7 @@ export const LINES: Record<LineId, Line> = {
     mood: "O ponto de partida: preto, verde e alto contraste.",
     theme: { bg: "#060806", bg2: "#173a0b", fg: "#eef3ea", accent: "#8BEA1F", on: "#060806" },
     swatch: "#8BEA1F",
+    motif: { kind: "slashes" },
   },
   ultra: {
     id: "ultra",
@@ -23,6 +24,7 @@ export const LINES: Record<LineId, Line> = {
     mood: "Luz, superfícies claras e linhas finas, guiadas pelas latas da linha.",
     theme: { bg: "#dde2e6", bg2: "#ffffff", fg: "#0b0d11", accent: "#0b0d11", on: "#ffffff" },
     swatch: "#cfd5db",
+    motif: { kind: "rings" },
   },
   juice: {
     id: "juice",
@@ -31,6 +33,7 @@ export const LINES: Record<LineId, Line> = {
     mood: "Cor saturada, formas orgânicas e ritmo de festa.",
     theme: { bg: "#1c0630", bg2: "#ff3d7f", fg: "#fff6ec", accent: "#ffc21a", on: "#1c0630" },
     swatch: "#ffc21a",
+    motif: { kind: "blobs", colors: ["#ff3d7f", "#19c3d9", "#ffc21a"] },
   },
   dragon: {
     id: "dragon",
@@ -40,6 +43,8 @@ export const LINES: Record<LineId, Line> = {
     moodSource: "resumo das páginas oficiais",
     theme: { bg: "#06170f", bg2: "#1d5236", fg: "#f3efe2", accent: "#e6d36a", on: "#06170f" },
     swatch: "#e6d36a",
+    // 茶 = "chá"; referência às tradições do chá citadas nas páginas oficiais.
+    motif: { kind: "glyph", glyph: "茶", colors: ["#e6d36a"] },
   },
 };
 

@@ -92,6 +92,7 @@
   --gutter: var(--spacing-gutter);
   --section-y: var(--spacing-section);
   --notice-h: 44px;
+  --fan-sp: 15vw;
   color-scheme: dark;
 }
 
@@ -100,6 +101,7 @@
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);
     --notice-h: 26px;
+    --fan-sp: min(8vw, 100px);
   }
 }
 

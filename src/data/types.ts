@@ -60,6 +60,8 @@ export interface Line {
   theme: Theme;
   /** Cor da bolinha nos filtros (o acento do Ultra é preto). */
   swatch: string;
+  /** Motivo gráfico do universo (HANDOFF §5). */
+  motif: { kind: "slashes" | "rings" | "blobs" | "glyph"; colors?: string[]; glyph?: string };
 }
 
 export type UniverseCategory = "surf" | "radical" | "video" | "atletas" | "musica";

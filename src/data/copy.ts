@@ -95,7 +95,7 @@ export const CATALOG = {
   eyebrow: "Catálogo Brasil",
   title: ["Todas", "as latas"],
   lead: "Nomes conforme o catálogo oficial brasileiro.",
-  leadPending: "Imagens provisórias até a liberação das fotos oficiais.",
+  leadPending: "Latas sem foto aparecem com ilustração provisória.",
   filtersLabel: "Filtrar por linha",
   all: "Todos",
   favorites: "★ Favoritos dos fãs",
