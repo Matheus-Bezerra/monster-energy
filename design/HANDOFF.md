@@ -1,6 +1,8 @@
 # Monster Energy Brasil · Experiência digital conceitual · Handoff para o Claude Code
 
 **Natureza:** redesign conceitual independente, não solicitado, sem vínculo ou aprovação da Monster Energy. Projeto de estudo e portfólio de Matheus Bezerra.
+> **Refatoração imersiva (10/12/2026):** a home está sendo refeita conforme `docs/plano-refatoracao-monster.md`, que **prevalece sobre este documento** onde divergirem. Este handoff passa a ser referência ajustável, não especificação. Seções já substituídas pelo plano: **§7** (estrutura da página), **§9** (interações e movimento da home), **§10** (responsivo da home) e **§12** (componentes e rotas da home: catálogo completo vai para `/produtos`). Continuam valendo: regras de conteúdo e dados (§2, §3, §8), direitos (§16) e pendências (§14). Ao mudar algo numa fatia, atualize aqui também, marcando o que foi substituído.
+
 **Status:** protótipo navegável **versão 1 (10/12/2026)**. Ainda não passou pela revisão de Matheus. Os itens da seção 2 marcados "a confirmar" precisam de resposta antes (ou durante) a implementação.
 
 ## 1. Como ler este pacote
@@ -110,6 +112,8 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 
 ## 7. Estrutura da página
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 | # | Seção (id) | Conteúdo | Fonte |
 |---|---|---|---|
 | — | Cabeçalho | Início · Produtos · Linhas · Universo · Oficial ↗ + botão "Explorar latas". No mobile: dock inferior (menu · Explorar latas · Favoritos) e menu em tela cheia. | proposta |
@@ -158,6 +162,8 @@ Para incluir um produto novo basta uma entrada. Nenhum componente deve ter nome,
 
 ## 9. Interações e movimento
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 Biblioteca do protótipo: GSAP 3.12.5 + ScrollTrigger + Flip. Na implementação: pacote `gsap` e `@gsap/react` (`useGSAP`), com limpeza por contexto. **Confirmar os termos de licença vigentes do GSAP em gsap.com antes de publicar.**
 
 ### Demonstrado no protótipo
@@ -188,6 +194,8 @@ Vale tanto para `prefers-reduced-motion: reduce` quanto para o botão da barra d
 
 ## 10. Responsivo
 
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
+
 O protótipo muda de layout em **760 px** (largura do dispositivo simulado).
 
 | Faixa | Mudanças |
@@ -207,6 +215,8 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - Falta no protótipo e deve ser feito: link "Pular para o conteúdo", hierarquia de títulos revisada (a home usa vários `h2`/`h3` decorativos), auditoria de contraste, ordem de foco no leque e na esteira, `aria-current` mais robusto, texto alternativo final quando houver fotos reais.
 
 ## 12. Implementação sugerida
+
+> Substituída na home por `docs/plano-refatoracao-monster.md` (§5, §6 e §9 do plano). Mantida como histórico da v1.
 
 - **Stack:** Next.js (App Router), React, TypeScript estrito, Tailwind CSS v4 (tokens em `@theme`), GSAP + ScrollTrigger + Flip com `@gsap/react`. Fontes com `next/font/google`. Deploy na Vercel.
 - **React Bits:** não é necessário para a v1. Só considerar para um efeito pontual (por exemplo texto ou fundo animado) se houver motivo claro, **perguntar antes de adicionar**, e conferir a licença do componente.

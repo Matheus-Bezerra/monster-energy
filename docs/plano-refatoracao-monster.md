@@ -1,0 +1,303 @@
+# Plano de refatoração · Monster Energy Brasil (experiência imersiva)
+
+> Fonte de contexto para as próximas sessões. Leia isto + `CLAUDE.md` + `design/HANDOFF.md` antes de cada fatia.
+> Criado em 10/12/2026. Atualize o checklist (seção 9) ao fim de cada fatia.
+
+**Hierarquia das fontes (decisão de Matheus, 10/12/2026):**
+1. Este plano é a fonte principal da refatoração. Onde ele divergir do `design/HANDOFF.md` ou do protótipo `design/index.html`, **vale este plano**.
+2. O HANDOFF e o protótipo são **referência, não especificação**: não precisam ser seguidos fielmente. Se uma fatia mudar estrutura, movimento, tokens, textos provisórios ou componentes, **atualize também o `design/HANDOFF.md`** (marcando o que foi substituído e por quê) para os dois documentos não se contradizerem.
+3. Continuam obrigatórias as regras de conteúdo e direitos (`CLAUDE.md` e HANDOFF §2, §8, §16): não inventar dados, fotos só oficiais e sem alteração, aviso de conceito, noindex.
+
+## 1. Objetivo e direção criativa
+
+Transformar a home de uma sequência de seções/cards numa **história contada pela lata**. A Original Green abre a página, atravessa as primeiras cenas (desloca, gira, muda de escala), entrega a vez às outras linhas e volta no fechamento. Cada troca de lata ou linha muda a atmosfera (fundo, luz, textura, tipografia-fantasma, acento).
+
+Princípios:
+- **A lata é o fio condutor**, não um enfeite: ela liga uma seção à outra.
+- **Uma ideia por cena.** Texto curto, legível, nunca por cima do rótulo.
+- **Movimento com propósito**: só transform, opacity e clip-path; scrub suave; nada de sequestro de rolagem longo no celular.
+- **Funciona sem animação**: sem JS ou com movimento reduzido, cada seção mostra sua própria lata estática e todo o conteúdo.
+- **Pensado para vídeo vertical** (Reels): cenas que funcionam em 9:16 e trocas de cor marcantes.
+- Regras do `CLAUDE.md` continuam valendo (dados em `src/data/`, nada inventado, aviso de conceito sempre visível, noindex, AA, sem `any`).
+
+## 2. Referências do vídeo
+
+**Arquivo:** `WhatsApp Video 2026-12-10 at 11.22.24.mp4` (raiz, ignorado pelo git; não subir).
+**O que é:** gravação de tela de dois Reels do Instagram (perfil jp.queirozz_) mostrando **redesigns conceituais** feitos por um criador (não são sites oficiais): um para a Growth Supplements (0–33 s) e outro para a Oakberry (44–66 s). Entre eles, trechos do perfil e do Reel de resposta.
+
+**Limitações da análise (não presumir além disto):**
+- Os sites foram filmados de um monitor, em ângulo, no escuro, com o vídeo final em 384×848 px; textos pequenos são ilegíveis.
+- Os Reels são editados (cortes e provável aceleração): não dá para medir duração, easing nem afirmar se cada movimento é ligado à rolagem (scrub) ou disparado por tempo.
+- Não aparecem hover, cursor, cliques, versão mobile nem o comportamento com teclado.
+- Análise feita por quadros extraídos (1 por segundo e trechos a 3 por segundo).
+
+### 2.1 Site A · Growth Supplements (conceito)
+Observado:
+- **Hero com troca de produto e de cor do mundo inteiro**: L-Glutamina (azul) → Whey (vermelho) → Creatina (verde). Fundo, brilho e título mudam juntos, com um flash de luz na troca. Título enorme à esquerda, produto ao centro, lista curta de benefícios à direita, miniaturas dos produtos na base.
+- **Produto viaja para a próxima seção**: o pote sai do hero, gira levemente, desce e "pousa" à esquerda da seção seguinte ("Suplemento sério, direto da fábrica…") com o texto entrando à direita. É o momento mais forte do vídeo.
+- **Quebra de ritmo escuro → claro**: seção branca "Escolha pelo seu objetivo" com cards de categoria em bento.
+- **"Leia o que vai no seu shake"**: fundo preto, embalagem ao centro (troca de cor), números grandes anotados ao lado (5,2 g, 80 %, 1 kg…) como um raio-X do rótulo.
+- Grade de catálogo com cards coloridos por produto; faixa vermelha em letreiro (marquee) inclinada; seção vermelha "Somos todos atletas" com cartões de atleta e contador 01/03/05; carrossel "Os favoritos da casa"; trio "Os três da casa" com partículas voando; rodapé com chamada final e letra gigante.
+
+Vale adaptar: troca de atmosfera total por produto; produto que **pousa** na seção seguinte; raio-X com dados; quebra escuro/claro; marquee como separador; trio final.
+Não copiar: layout de e-commerce, bento de categorias, cards de atleta (não temos mídia nem direitos).
+
+### 2.2 Site B · Oakberry (conceito)
+Observado:
+- **Wordmark gigante atrás do produto** (OAKBERRY ocupa a largura), copo ao centro, frutas flutuando em volta e em profundidades diferentes.
+- O copo **sai do hero inclinado** e reaparece ao lado de "Existe açaí e existe Oakberry".
+- **Separador gráfico próprio da marca** (faixa de triângulos/zigue-zague) entre seções, trocando roxo ↔ claro.
+- Cardápio em cards coloridos; destaque de produto com copo dentro de uma forma roxa; "novo copo" com frutas; "Pra acompanhar"/"Toppings" com ingredientes soltos e palavra gigante; lista de atributos ao lado do copo; **selo circular com texto girando**; trio final "Oakberry em casa"; rodapé com wordmark gigante.
+
+Vale adaptar: palavra gigante atrás da lata; elementos flutuando em camadas (parallax); separador gráfico próprio; selo circular girando; wordmark no rodapé (já temos `FooterWordmark`).
+Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferidos), estética de cardápio.
+
+### 2.3 Síntese para a Monster
+| Ideia | Fonte | Tradução Monster |
+|---|---|---|
+| Produto que atravessa e pousa | A e B | `CanStage`: a Original Green viaja do hero ao capítulo seguinte e ao explorador de linhas |
+| Atmosfera inteira troca com o produto | A | Já existe (`applyTheme`); ampliar para fundo, motivo, palavra-fantasma e luz |
+| Palavra gigante atrás | B | "MONSTER"/nome da linha em Anton, contorno e preenchimento |
+| Raio-X com números | A | Só dados conferidos (Original Green e Dragon Tea) com linhas-guia até a lata |
+| Separador próprio | B | Borda rasgada/riscada em clip-path e faixa marquee inclinada |
+| Camadas flutuando | B | Riscos, gotas de condensação e faíscas desenhadas em código (sem ingredientes) |
+| Quebra escuro → claro | A | Ultra (já é a linha clara) |
+| Trio final | A e B | Fechamento com leque das 4 linhas |
+
+## 3. Diagnóstico do estado atual (main, 92ff5cd)
+
+**Stack:** Next.js 16.5.1 (App Router, `cacheComponents`, `partialPrefetching`), React 19.3, TS estrito, Tailwind 4.3 (`@theme`, variante `dk` ≥ 761 px), GSAP 3.15 + ScrollTrigger + Flip + `@gsap/react`, fontes Anton/Archivo/JetBrains Mono via `next/font`.
+
+**Home atual (`src/app/page.tsx`):** Hero → Manifesto (pin, fundo vira verde) → FavoritesShowcase (6 latas, tablist) → LinesIntro → 4× LineBand (leque + motivo + parallax) → ProductGrid (17 cards, Flip) → UniverseGrid → EndMarquee. Detalhe em `/produtos/[linha]/[slug]` + painel `@modal`. `/produtos` já existe.
+
+**Bom e reaproveitável:**
+- Sistema de tema por variáveis (`src/lib/theme.ts`, `applyTheme` em `src/lib/gsap.ts`, `AtmosphereProvider`, `useActiveSection` com `data-atmo`).
+- `MQ` + `gsap.matchMedia()` já separando movimento/reduzido e desktop/mobile.
+- `CanIllustration` como ponto único de lata (foto ou SVG).
+- Dados tipados e honestos (`src/data/*`), textos em `copy.ts`.
+- Hero: entrada, flutuação, cursor, surpresa (`playBurst`) — base para a nova hero.
+- Motivos das linhas (riscos, anéis, manchas, 茶) em `LineBand`.
+- `ProductDetail`, rotas de produto, `CatalogFilters`/`ProductGrid` (passam a viver em `/produtos`).
+- Scripts: `download-images.mjs`, `contrast-audit.mjs`, `check-official-links.mjs`.
+
+**Precisa ser repensado:**
+- Cada seção anima a própria lata isolada: não há lata contínua entre seções.
+- Muitas seções em "card + título"; ritmo repetitivo (4 LineBands iguais).
+- Manifesto é só tipografia; não envolve o produto.
+- Home carrega catálogo e universo inteiros (peso e comprimento).
+- Navegação aponta para `/#produtos` (mudará com o catálogo em `/produtos`).
+
+**Limitações de assets:**
+- Fotos são packshots de varejo, frente apenas, **máx. 286–426 px de largura / ~716–1071 px de altura**. Servem para cards; **ficam borradas** numa hero com a lata a 70 % da altura em tela retina.
+- Sem foto: **Dragon Ice Tea Pêssego** e **269ML** (usam SVG provisório).
+- Sem mídia de atletas/eventos/música (placeholders, por regra).
+
+## 4. Decisões
+
+### Tomadas (Matheus, 10/12/2026)
+| Tema | Decisão |
+|---|---|
+| Lata | **Foto 2D + movimento** (giro no plano, inclinação, escala, brilho, sombra via GSAP). Sem WebGL/3D. Original Green em alta **recebida** (1024×1536, PNG transparente, gerada por IA a partir do packshot; exceção aprovada e registrada em `CLAUDE.md` e `CREDITS.md`). Importação na F2. |
+| Escopo da home | **Home narrativa**; catálogo completo (17 cards + filtros) fica em `/produtos`, com atalho forte na home. |
+| Introdução | **Abertura curta (~2,5 s) que vira a própria hero**, botão "Pular", 1× por sessão (`sessionStorage`), sem bloquear o carregamento. |
+| Git | Branch **`refactor/experiencia-imersiva`** a partir da main; commits por fatia (Conventional Commits em pt-BR). Sem push. |
+| Vídeo de referência | Fica na raiz, ignorado (`*.mp4` no `.gitignore`). |
+| HANDOFF | Referência ajustável, não especificação. Este plano prevalece; o HANDOFF é atualizado junto quando algo mudar. |
+
+### Pendentes (decidir na fatia indicada)
+| # | Tema | Opções | Recomendação | Fatia |
+|---|---|---|---|---|
+| P1 | Fotos em alta | ✔ Original Green recebida (IA, aprovada; arquivo em ~/Downloads/"Lata preta Monster Energy isolada.png"). Falta (opcional): Dragon Tea Limão e Pêssego e 1 lata por linha, ≥1400 px de altura, fundo transparente ou branco | Dragon Tea antes da F9 | F2 |
+| P2 | Textos novos dos capítulos | Reaproveitar "Pista. Onda. Palco. Rua." e frases das linhas / escrever novos (marcados provisórios) | Reaproveitar e propor 2–3 frases novas para aprovar | F5 |
+| P3 | Explorador de linhas no desktop | (a) seção fixada, rolagem passa pelas 4 linhas + abas; (b) só abas/clique | (a) com `snap` e abas que pulam | F7 |
+| P4 | Rolagem suave | Nativa / Lenis (dep. nova) / ScrollSmoother (GSAP; conferir licença e disponibilidade no pacote) | Nativa; reavaliar no polimento | F14 |
+| P5 | Momento Dragon Tea | "Infusão" (fundo enche como chá, clip-path em onda) / "pausa" (rolagem desacelera, ideograma se desenha) | Infusão + ideograma | F9 |
+| P6 | Universo na home | Faixa curta com 3 manchetes + link / remover da home | Faixa curta | F12 |
+| P7 | Modo gravação para Reels | Rolagem automática roteirizada (`?demo`) mantendo o aviso visível / gravar manualmente | Opcional, no fim | F16 |
+| P8 | Separador gráfico | Borda rasgada (clip-path) / faixa de riscos / marquee inclinada | Rasgo + marquee em 2 pontos | F14 |
+
+## 5. Jornada proposta
+
+Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **lata** = estado do `CanStage`.
+
+| # | Cena (id) | Função | Composição e interação | Lata |
+|---|---|---|---|---|
+| 0 | Abertura (sobre `#inicio`) | Impacto inicial | Preto → riscos verdes rasgam a tela (desenho próprio, não o logo) → lata sobe girando com onda de choque → título entra em máscara. "Pular" visível e focável; Esc também pula. | Entra de baixo, gira até −7° |
+| 1 | Hero `#inicio` | Apresentar a protagonista | Palavra gigante "MONSTER" atrás (preenchida + contorno), lata ao centro, título curto, CTA "Ver as linhas" e "Todas as latas". Cursor inclina a lata; clique = surpresa (já existe). Faíscas/gotas em 2–3 camadas de parallax. | Centro, grande |
+| 2 | Capítulo Original `#original` [pin][scrub] | Contar a marca pela lata | Lata desliza para a esquerda, encolhe ~30 % e gira; à direita entram em sequência as palavras "Pista. Onda. Palco. Rua." (texto aprovado) e a frase do território. No fim, flash para o verde-sinal (herda o Manifesto). | Esquerda, média, gira 0→15° |
+| 3 | Raio-X `#raio-x` [scrub] | Dar profundidade com dados reais | Fundo preto, lata centralizada; linhas-guia desenham até os 4 dados conferidos (170 kcal, 156 mg cafeína, 40 g açúcares, 473 ml), com nota "segundo a página oficial". Inspiração: "Leia o que vai no seu shake". | Centro, de frente, sobe e desce |
+| 4 | Linhas `#linhas` [pin no desktop] | Explorar as 4 linhas | Abas Original · Ultra · Juice · Dragon Tea. Ao trocar: lata atual sai girando, nova entra (direção conforme ordem), fundo/motivo/palavra-fantasma/acento interpolam; chips com as latas da linha trocam a lata em destaque; botão "Ver linha no catálogo" (`/produtos?linha=`). Ultra é o momento claro. | A Original Green "pousa" aqui e vira a primeira lata do explorador |
+| 5 | Dragon Tea `#dragon-tea` | Momento especial | Fundo verde-floresta "enche" de baixo como chá (clip-path em onda), ideograma 茶 se desenha, dourado. Lata gira devagar; dados conferidos de Limão/Pêssego; selo circular com texto girando ("Chá gelado · sem gás", só o que é oficial). | Própria, mais lenta |
+| 6 | Favoritos `#favoritos` | Seleção dos fãs | Reaproveita `FavoritesShowcase` com composição nova: lata grande, nome-fantasma gigante, troca de atmosfera com flash curto (ref. hero Growth). | Local da seção |
+| 7 | Parede de latas `#todas` | Ponte para o catálogo | 17 latas em fileira/parede colorida (ref. cards coloridos), entrada em lote; CTA "Abrir catálogo" → `/produtos`. | Local |
+| 8 | Universo `#universo` | Território | Faixa marquee inclinada + 3 manchetes reais + placeholders identificados; link para o oficial. | — |
+| 9 | Fechamento `#fim` | Fechar a história | Leque com 4 latas (uma por linha) que se abre ao entrar; "Encontre seu próximo favorito."; "Me surpreenda ✦". | Original Green volta ao centro do leque |
+| — | Rodapé | — | Wordmark gigante (existe), aviso de conceito. | — |
+
+### Como a lata atravessa (arquitetura)
+- `CanStage` (client): camada fixa com **uma** imagem da Original Green. Cada cena tem um **âncora** (`<div data-can-anchor="hero">`) que já contém a lata estática (fallback). Com movimento ligado, o stage esconde as latas das âncoras e interpola posição/escala/rotação entre os retângulos das âncoras (`getBoundingClientRect`, recalculado em `ScrollTrigger.refresh` com `invalidateOnRefresh`). Mobile e desktop definem âncoras diferentes só via CSS.
+- Termina no explorador de linhas: o stage "entrega" a lata à âncora da linha Energy (troca instantânea, mesma posição) e some; dali em diante cada seção anima a sua lata.
+- Sem JS / movimento reduzido: o stage não monta; cada âncora mostra sua lata, as seções aparecem inteiras, sem pin.
+
+## 6. Mobile (≤ 760 px)
+
+- **Abertura**: mesma sequência, mais curta (~1,8 s); "Pular" no canto superior respeitando a faixa de aviso.
+- **Hero**: palavra gigante em 2 linhas no topo, lata central a ~55 svh, CTAs no dock (já existe).
+- **Capítulo Original**: em vez de ir para a esquerda, a lata sobe e encolhe para o terço superior (~30 svh); palavras entram embaixo, uma por vez. Pin curto (≤ 150 % da altura).
+- **Raio-X**: lata menor no topo; dados em lista 2×2 abaixo, linhas-guia verticais curtas.
+- **Linhas**: **sem pin**; abas roláveis fixas no topo da seção + swipe horizontal (scroll-snap) entre linhas; troca de atmosfera igual.
+- **Dragon Tea**: infusão vertical, texto abaixo da lata.
+- **Regras**: texto nunca sobre a lata; `100svh`; `safe-area`; alvos ≥ 44 px; testar 390×844 e 360×780; teclado virtual não importa (sem formulários).
+
+## 7. Ideias e alternativas
+
+| Ideia | Vantagens | Limitações |
+|---|---|---|
+| Lata que "abre" (pssst) no clique com faíscas — já existe, levar para a abertura | Marca registrada, ótimo para Reels | Som fica de fora (direitos/autoplay) |
+| Gotas de condensação desenhadas em SVG sobre a lata | Realismo sem alterar a foto (camada separada) | Cuidado para não parecer edição do rótulo |
+| Reflexo/brilho passando na lata (gradiente em máscara) | Dá volume à foto 2D | Precisa de máscara do recorte (alpha já existe) |
+| Palavra-fantasma que se desloca em direção oposta à lata | Profundidade barata | Contraste: decorativa e `aria-hidden` |
+| Inclinação por giroscópio no celular | Interação marcante | Exige permissão no iOS; opcional |
+| Embaralhar letras nos títulos (SplitText) | Energia "rua" | Leitores de tela: manter texto real; conferir licença |
+| Rolagem horizontal fixada entre linhas (desktop) | Muito cinematográfico | Cansa se longa; teclado e mobile pedem alternativa |
+| Modo vitrine `?demo` para gravar Reels | Vídeos consistentes | Precisa manter o aviso visível |
+
+## 8. Cuidados transversais
+
+**Desempenho:** LCP = foto da lata da hero (AVIF/WebP, `priority`, `sizes` corretos). A abertura não pode esconder a lata com `opacity: 0` até o fim (LCP atrasa): revelar com clip-path/transform. Um único `CanStage`; seções abaixo da dobra com componentes leves; nada de WebGL; partículas limitadas e pausadas fora da tela; `will-change` só durante a animação. Metas: LCP < 2,5 s (4G), CLS < 0,1, Lighthouse mobile ≥ 90.
+**Acessibilidade:** ordem DOM = ordem de leitura; abas com `role="tablist"` e setas; "Pular" e link "Pular para o conteúdo"; foco visível; lata decorativa no stage (`aria-hidden`), lata com `alt` nas âncoras; hierarquia de títulos revisada; contraste AA (`pnpm contrast`).
+**Movimento reduzido:** sem abertura, sem pin, sem stage, sem parallax/partículas; trocas viram mudança direta de cor. Também se a abertura já rodou na sessão.
+**Sem JS / falha de animação:** HTML completo e legível; nenhuma seção depende de GSAP para mostrar conteúdo (estados iniciais aplicados por GSAP, não por CSS).
+**Mobile:** ver seção 6.
+
+## 9. Checklist de fatias
+
+Estados: ⬜ pendente · 🟡 em andamento · 🔵 implementado (aguarda revisão de Matheus) · ✅ aprovado por Matheus. **Só Matheus marca ✅.**
+
+Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano específico → aguardar aprovação → implementar → `pnpm lint`, `pnpm tsc --noEmit`, `pnpm build` → explicar como testar e limitações → atualizar estado aqui **e, se algo do HANDOFF mudou, atualizar o `design/HANDOFF.md`**.
+
+| Fatia | Depende de | Estado |
+|---|---|---|
+| F0 Preparação | — | ⬜ |
+| F1 Fundação de cenas | F0 | ⬜ |
+| F2 Assets em alta | F0 (paralela a F1) | ⬜ |
+| F3 Abertura | F1, F4 | ⬜ |
+| F4 Hero nova | F1, F2 (Original Green) | ⬜ |
+| F5 CanStage + capítulo Original | F4 | ⬜ |
+| F6 Raio-X | F5 | ⬜ |
+| F7 Explorador de linhas (desktop) | F5 | ⬜ |
+| F8 Explorador de linhas (mobile) | F7 | ⬜ |
+| F9 Momento Dragon Tea | F1 (F2 ideal) | ⬜ |
+| F10 Favoritos recomposto | F1 | ⬜ |
+| F11 Parede de latas + catálogo em /produtos | F1 | ⬜ |
+| F12 Universo compacto | F1 | ⬜ |
+| F13 Fechamento | F7 | ⬜ |
+| F14 Transições e polimento | F3–F13 | ⬜ |
+| F15 QA (a11y, reduzido, desempenho, dispositivos) | F14 | ⬜ |
+| F16 Modo vitrine para Reels (opcional) | F15 | ⬜ |
+
+### F0 · Preparação
+- **Objetivo:** base limpa para a refatoração.
+- **Resultado:** branch `refactor/experiencia-imersiva`; commit do `.gitignore` e deste doc; medição inicial (Lighthouse mobile/desktop da home atual) anotada aqui.
+- **Arquivos:** `.gitignore`, `docs/plano-refatoracao-monster.md`.
+- **Pronto quando:** branch criada, vídeo ignorado, números de base registrados.
+
+### F1 · Fundação de cenas
+- **Objetivo:** padrão comum para cenas com rolagem.
+- **Resultado:** utilitários para cena (`gsap.matchMedia` com motion/desktop/mobile, fallback reduzido, marcadores de debug por `?debug`), componente de âncora de lata, `src/data/story.ts` com textos/ids das cenas, nova ordem da home com cenas vazias e ids estáveis; navegação atualizada (`NAV` em `copy.ts`, `/#produtos` → `/produtos`).
+- **Arquivos:** `src/lib/gsap.ts`, `src/lib/scene.ts` (novo), `src/components/CanAnchor.tsx` (novo), `src/data/story.ts` (novo), `src/data/copy.ts`, `src/app/page.tsx`, `src/hooks/useActiveSection.ts`.
+- **Pronto quando:** home navegável com a nova estrutura (conteúdo existente remanejado), sem regressão de tema no cabeçalho, build ok.
+
+### F2 · Assets em alta
+- **Objetivo:** lata nítida na hero e no Dragon Tea.
+- **Resultado:** fluxo de importação manual (arquivos enviados por Matheus) gerando AVIF/WebP em 640/960/1440 px com alpha; registro em `public/img/CREDITS.md`; `product-images.generated.ts` atualizado. Sem alterar as fotos além de recorte/redimensionamento/compressão.
+- **Arquivos:** `scripts/download-images.mjs` ou script de importação existente, `public/img/products/`, `CREDITS.md`.
+- **Pronto quando:** Original Green ≥ 1400 px de altura servida na hero; pendências de Pêssego e 269ML anotadas.
+
+### F3 · Abertura
+- **Objetivo:** introdução curta que vira a hero.
+- **Resultado:** sequência ~2,5 s (mobile ~1,8 s), "Pular" + Esc, roda 1× por sessão, não roda com movimento reduzido; rolagem liberada assim que termina ou é pulada.
+- **Arquivos:** `src/components/Intro.tsx` (novo) ou dentro de `Hero.tsx`, `src/data/story.ts`.
+- **Pronto quando:** LCP não piora vs. F0; recarregar na mesma sessão não repete; foco e teclado ok.
+
+### F4 · Hero nova
+- **Objetivo:** Original Green protagonista.
+- **Resultado:** palavra gigante atrás, camadas de parallax (riscos/faíscas/gotas em código), brilho que passa na lata, título curto, CTAs; mantém cursor e surpresa.
+- **Arquivos:** `src/components/Hero.tsx`, `src/data/copy.ts`, `src/app/globals.css`.
+- **Pronto quando:** composição validada em 1440, 1024, 768, 390; LCP < 2,5 s.
+
+### F5 · CanStage + capítulo Original
+- **Objetivo:** a lata atravessa hero → capítulo.
+- **Resultado:** `CanStage` interpolando entre âncoras; capítulo fixado com as palavras do manifesto e flash verde; fallback por âncoras.
+- **Arquivos:** `src/components/CanStage.tsx` (novo), `src/components/Manifesto.tsx` (vira capítulo), `src/app/page.tsx`.
+- **Pronto quando:** sem salto ao redimensionar/girar o celular; reduzido e sem JS mostram tudo; texto nunca cobre a lata.
+
+### F6 · Raio-X
+- **Objetivo:** dados reais com encenação.
+- **Resultado:** dados de `products.ts` (só conferidos) com linhas-guia animadas e nota de fonte.
+- **Arquivos:** `src/components/CanXray.tsx` (novo), `src/data/products.ts` (leitura).
+- **Pronto quando:** nenhum número fora dos dados; leitura linear para leitor de tela.
+
+### F7 · Explorador de linhas (desktop)
+- **Objetivo:** substituir LinesIntro + 4 LineBands por uma cena interativa.
+- **Resultado:** abas, troca de lata com direção, atmosfera e motivo interpolados, chips de produtos, link para `/produtos?linha=`; pin com snap (conforme P3).
+- **Arquivos:** `src/components/LinesExplorer.tsx` (novo, reaproveitando motivos de `LineBand.tsx`), `src/data/lines.ts`.
+- **Pronto quando:** teclado (setas nas abas) e rolagem levam ao mesmo estado; Ultra legível (AA).
+
+### F8 · Explorador de linhas (mobile)
+- **Objetivo:** mesma cena sem pin.
+- **Resultado:** abas + swipe com scroll-snap, atmosfera por linha.
+- **Arquivos:** `LinesExplorer.tsx`.
+- **Pronto quando:** testado em 390 e 360 px, sem conflito com rolagem vertical.
+
+### F9 · Momento Dragon Tea
+- **Resultado:** cena "infusão" + ideograma + selo girando; dados conferidos; lata própria.
+- **Arquivos:** `src/components/DragonTeaMoment.tsx` (novo), `src/data/lines.ts`/`story.ts`.
+- **Pronto quando:** reduzido mostra estado final; contraste AA no dourado.
+
+### F10 · Favoritos recomposto
+- **Resultado:** `FavoritesShowcase` com nova composição e flash de troca; comportamento de tablist mantido.
+- **Pronto quando:** sem regressão de teclado/arraste.
+
+### F11 · Parede de latas + catálogo em /produtos
+- **Resultado:** cena com as 17 latas e CTA; `ProductGrid` só em `/produtos`; links `/#produtos` atualizados em todo o site (Header, Dock, Menu, Footer, detalhe).
+- **Arquivos:** `src/components/CanWall.tsx` (novo), `src/app/produtos/page.tsx`, `src/data/copy.ts`.
+- **Pronto quando:** nenhum link quebrado; `?linha=` funciona.
+
+### F12 · Universo compacto
+- **Resultado:** marquee inclinada + 3 manchetes reais + placeholders; dados em `universe.ts`.
+- **Pronto quando:** placeholders identificados; nada de mídia baixada.
+
+### F13 · Fechamento
+- **Resultado:** leque de 4 latas, chamada final, "Me surpreenda"; `EndMarquee` reaproveitado ou substituído.
+
+### F14 · Transições e polimento
+- **Resultado:** separadores (P8), ajuste de tempos e easing entre cenas, decisão P4, cursor nas novas cenas.
+
+### F15 · QA
+- **Resultado:** checklist de a11y (teclado, leitor de tela, foco), reduzido, sem JS, Lighthouse vs. F0, `pnpm contrast`, testes em 1440/1024/768/390/360, Safari iOS e Chrome Android, console sem warnings.
+
+### F16 · Modo vitrine (opcional)
+- **Resultado:** rolagem roteirizada por `?demo` para gravar Reels 9:16, aviso de conceito visível.
+
+## 10. Assets
+
+**Disponíveis:** fotos (packshots de varejo, frente) de 15 latas em `public/img/products/` (AVIF/WebP, ~286–426 px de largura, alpha); SVG provisório para Pêssego e 269ML; fontes Anton/Archivo/JetBrains Mono; motivos em código (riscos, anéis, manchas, 茶, grão); logo oficial liberado por Matheus (ver memória/decisões v1).
+
+**Necessários / desejáveis:**
+| Asset | Prioridade | Origem |
+|---|---|---|
+| Original Green em alta (≥ 1400 px de altura, fundo transparente ou branco) | Alta (F4) | ✔ Recebida: gerada por IA, aprovada (ver CREDITS.md); importar na F2 |
+| Dragon Ice Tea Limão e Pêssego em alta | Média (F9) | Matheus envia |
+| 1 lata em alta por linha (Ultra, Juice) | Média (F7) | Matheus envia |
+| 269ML (foto) | Baixa | Matheus envia |
+| Texturas: riscos rasgados, faíscas, gotas, grão | — | Desenho próprio em SVG/CSS |
+| Separadores (borda rasgada, marquee) | — | Código |
+| Atletas, eventos, vídeo, música | Fora de escopo | Placeholders (regra) |
+
+## 11. Pendências e próximos passos
+
+1. Matheus revisa este plano e responde P1–P8 quando chegar a fatia.
+2. F0: criar branch, commitar doc e `.gitignore`, medir a base.
+3. Original Green em alta recebida (IA, aprovada); importar na F2. Faltam Dragon Tea e uma lata por linha (opcional).
+4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, Rio Punch, 269ML, contraste dos 17 temas).
