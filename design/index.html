@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monster Energy — experiência digital conceitual · Protótipo v1</title>
+<meta name="description" content="Projeto conceitual independente para estudo e portfólio. Não possui vínculo ou aprovação da Monster Energy.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+<style>
+:root{--bar:46px;--disp:'Anton','Impact','Arial Narrow',sans-serif;--body:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#090909;color:#eee;font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent,#8BEA1F);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Studio bar (fora do site) ===== */
+.studio{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:200;display:flex;align-items:center;gap:10px;padding:0 12px;background:#111;border-bottom:1px solid #242424;font:500 11.5px/1 var(--mono);color:#aaa}
+.studio b{color:#eee;font-weight:500}
+.studio .sp{flex:1}
+.seg{display:inline-flex;border:1px solid #333;border-radius:8px;overflow:hidden}
+.seg button,.sbtn{height:30px;padding:0 12px;font:500 11.5px var(--mono);color:#aaa}
+.seg button[aria-pressed=true]{background:#8BEA1F;color:#050605}
+.sbtn{border:1px solid #333;border-radius:8px}
+.sbtn[aria-pressed=true]{border-color:#8BEA1F;color:#8BEA1F}
+html.bar-hidden{--bar:0px}
+html.bar-hidden .studio{display:none}
+.showbar{position:fixed;right:10px;bottom:10px;z-index:210;display:none;font:500 11px var(--mono);background:#111c;color:#aaa;border:1px solid #333;border-radius:8px;padding:8px 10px}
+html.bar-hidden .showbar{display:block}
+@media (max-width:720px){.studio .hide-s{display:none}.studio{gap:6px}.seg{display:none}}
+
+/* ===== Stage / Device ===== */
+.stage{position:fixed;top:var(--bar);left:0;right:0;bottom:0;display:grid;place-items:center;background:#0b0b0b radial-gradient(circle at 50% 30%,#1a1a1a,#080808 70%)}
+.device{--bg:#060806;--bg2:#13290a;--fg:#eef3ea;--accent:#8BEA1F;--on:#060806;--sp:min(8cqi,100px);
+  position:relative;width:100%;height:100%;overflow:hidden;container:dev/inline-size;background:var(--bg);color:var(--fg);isolation:isolate}
+html.m-frame .device{width:390px;height:min(844px,calc(100% - 28px));border-radius:44px;box-shadow:0 0 0 9px #1d1d1d,0 0 0 10px #3a3a3a,0 40px 90px rgba(0,0,0,.7)}
+.frame-label{position:absolute;bottom:6px;font:500 11px var(--mono);color:#666;display:none}
+html.m-frame .frame-label{display:block}
+.vp{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.m-frame .vp{scrollbar-width:none}
+html.m-frame .vp::-webkit-scrollbar{display:none}
+.vp.locked{overflow:hidden}
+
+/* ===== Shared ===== */
+.eyebrow{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--accent)}
+.h2{font:400 clamp(52px,9cqi,150px)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.lead{font-size:17px;line-height:1.5;opacity:.85;max-width:44ch}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:800 13.5px var(--body);text-transform:uppercase;letter-spacing:.08em;overflow:hidden;isolation:isolate;white-space:nowrap;transition:transform .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::before{transform:none}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--accent);color:var(--on)}
+.btn.pri:hover{color:var(--bg)}
+.btn.ghost{border:1.5px solid color-mix(in srgb,var(--fg) 40%,transparent);color:var(--fg)}
+.btn.ghost:hover{color:var(--bg)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;opacity:.75}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--sw,var(--accent))}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;font:500 10.5px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:color-mix(in srgb,var(--fg) 60%,transparent);border:1px dashed color-mix(in srgb,var(--fg) 30%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg) 6%,transparent) 0 10px,transparent 10px 20px)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+svg.can{display:block;height:100%;width:auto;overflow:visible}
+
+/* ===== Header / chrome ===== */
+.prog{position:absolute;top:0;left:0;right:0;height:3px;z-index:31;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.hdr{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:28px;padding:16px 4cqi;color:var(--fg);transition:background .4s,backdrop-filter .4s}
+.hdr.solid{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font:400 28px/1 var(--disp);letter-spacing:.04em}
+.logo span{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{position:relative;padding:10px 14px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav a:hover::after,.nav a[aria-current=true]::after{transform:scaleX(1);transform-origin:left}
+.hdr .btn{height:44px;padding:0 20px;font-size:12px}
+.dock{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:32;display:none;gap:8px;padding:8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg)}
+.dock button,.dock a{height:52px;min-width:52px;border-radius:999px;display:grid;place-items:center;font:800 12.5px var(--body);text-transform:uppercase;letter-spacing:.08em}
+.dock .pri{flex:1;background:var(--accent);color:var(--on)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.menu{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 22px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);visibility:hidden;clip-path:inset(100% 0 0 0)}
+.menu.open{visibility:visible;clip-path:inset(0)}
+html.reduced .menu,.menu{transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s linear .55s}
+.menu.open{transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.menu a.big{display:block;font:400 15cqi/1 var(--disp);text-transform:uppercase;padding:4px 0}
+.menu .mlines{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.menu .mclose{margin-top:10px;height:56px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);font:800 13px var(--body);text-transform:uppercase;letter-spacing:.08em}
+.cur{position:absolute;z-index:90;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;display:grid;place-items:center;font:800 0px var(--body);color:var(--on);transition:width .3s,height .3s,margin .3s,font-size .3s;opacity:0}
+.cur.big{width:78px;height:78px;margin:-39px 0 0 -39px;font-size:11px;letter-spacing:.1em}
+@media (hover:none){.cur{display:none}}
+html.reduced .cur,html.m-frame .cur{display:none}
+
+/* ===== Hero ===== */
+.hero{--bg:#060806;position:relative;height:var(--vh,100vh);min-height:540px;overflow:hidden;background:var(--bg)}
+.hero .glow{position:absolute;left:50%;top:52%;width:78cqi;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 50%,transparent) 0%,transparent 60%);opacity:.5;filter:blur(10px)}
+.hero .slashes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,color-mix(in srgb,var(--accent) 13%,transparent) 46px 48px);-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000 0,transparent 62%);mask-image:radial-gradient(ellipse at 50% 60%,#000 0,transparent 62%)}
+.hero-title{position:absolute;left:0;right:0;top:46%;translate:0 -54%;z-index:1;text-align:center;font:400 15.6cqi/.8 var(--disp);text-transform:uppercase;pointer-events:none}
+.hero-title .ln{display:block;overflow:hidden;padding:.02em .06em}
+.hero-title .ln>span{display:inline-block}
+.hero-title .out{color:transparent;-webkit-text-stroke:2px var(--accent)}
+.hero-can{position:absolute;z-index:2;left:50%;top:51%;translate:-50% -50%;height:calc(var(--vh,100vh)*.76);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-can>div,.hero-can>div>div,.hero-can>div>div>div{height:100%}
+.can-tilt{rotate:-7deg}
+.hero-can svg{filter:drop-shadow(0 50px 60px rgba(0,0,0,.65)) drop-shadow(0 0 50px color-mix(in srgb,var(--accent) 30%,transparent))}
+.shock{position:absolute;z-index:1;left:50%;top:51%;width:46cqi;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.hero-meta{position:absolute;z-index:3;left:4cqi;bottom:40px;max-width:min(560px,40cqi);display:grid;gap:14px}
+.hero-meta .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero-side{position:absolute;z-index:3;right:4cqi;bottom:42px;text-align:right;display:grid;gap:8px;font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.14em;opacity:.7}
+.hero-hint{position:absolute;z-index:3;left:calc(50% + 11cqi);top:30%;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+.hero-hint::before{content:"";width:36px;height:1px;background:currentColor}
+.spark{position:absolute;z-index:70;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none}
+.pop{position:absolute;z-index:71;font:400 64px/1 var(--disp);color:var(--accent);pointer-events:none;text-transform:uppercase;-webkit-text-stroke:2px var(--bg)}
+
+/* ===== Manifesto ===== */
+.mani{position:relative;height:var(--vh,100vh);display:grid;place-items:center;text-align:center;background:var(--bg);color:var(--fg);overflow:hidden;padding:0 4cqi}
+.mani-words{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.4cqi;font:400 12.5cqi/.9 var(--disp);margin:18px 0 22px}
+.mani-words span:nth-child(even){color:transparent;-webkit-text-stroke:2px var(--fg)}
+.mani-sub{max-width:46ch;margin:0 auto;font-size:17px;line-height:1.5;opacity:.85}
+.mani .eyebrow{color:inherit;opacity:.8}
+
+/* ===== Favoritos ===== */
+.fav{position:relative;min-height:var(--vh,100vh);padding:110px 4cqi 48px;background:var(--bg);color:var(--fg);overflow:hidden}
+.fav-bloom{position:absolute;left:50%;top:56%;width:90cqi;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--bg2) 0%,transparent 62%);pointer-events:none}
+.fav-ghost{position:absolute;left:-5%;right:-5%;top:56%;translate:0 -50%;text-align:center;font:400 20cqi/.8 var(--disp);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--fg) 16%,transparent);white-space:nowrap;text-transform:uppercase;pointer-events:none}
+.sec-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.sec-head .eyebrow,.lines-intro>.eyebrow{margin-bottom:14px}
+.fav .h2{font-size:clamp(44px,5.6cqi,92px)}
+.fav-stage{position:relative;display:grid;grid-template-columns:minmax(210px,.9fr) minmax(240px,1.1fr) minmax(260px,1fr);align-items:center;gap:3cqi;margin-top:24px}
+.fav-list{display:grid}
+.fav-list button{display:flex;gap:14px;align-items:baseline;width:100%;min-height:48px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent);font:600 15px var(--body);color:color-mix(in srgb,var(--fg) 50%,transparent);text-align:left;transition:color .3s,padding .3s}
+.fav-list button span{font:500 11px var(--mono);color:inherit}
+.fav-list button:hover{color:var(--fg)}
+.fav-list button[aria-selected=true]{color:var(--fg);padding-left:10px}
+.fav-list button[aria-selected=true] span{color:var(--accent)}
+.fav-can{position:relative;height:calc(var(--vh,100vh)*.6);min-height:360px;touch-action:pan-y;cursor:grab}
+.fav-can .cw{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
+.fav-can svg{height:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+.fav-info{display:grid;gap:16px;align-content:center}
+.fav-name{font:400 clamp(46px,5.6cqi,96px)/.86 var(--disp);text-transform:uppercase}
+.fav-desc{font-size:16px;line-height:1.55;opacity:.85;max-width:38ch}
+.fav-desc em{font-style:normal;font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.fav-info .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fav-ctrl{position:relative;display:flex;align-items:center;gap:16px;margin-top:26px}
+.rbtn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);transition:background .3s,color .3s}
+.rbtn:hover{background:var(--fg);color:var(--bg)}
+.fav-count{font:500 12px var(--mono);letter-spacing:.14em}
+.fav-bars{flex:1;display:flex;gap:6px}
+.fav-bars i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--fg) 18%,transparent);transition:background .4s}
+.fav-bars i.on{background:var(--accent)}
+.fav-thumbs{display:none;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin-top:16px;scrollbar-width:none}
+.fav-thumbs button{flex:0 0 64px;height:96px;border-radius:16px;padding:8px 0;display:flex;justify-content:center;background:color-mix(in srgb,var(--fg) 7%,transparent);border:1.5px solid transparent;scroll-snap-align:center}
+.fav-thumbs button[aria-selected=true]{border-color:var(--accent)}
+
+/* ===== Linhas ===== */
+.lines-intro{position:relative;padding:120px 4cqi 56px;background:var(--bg);color:var(--fg)}
+.line-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.line-nav button{position:relative;text-align:left;padding:18px;min-height:112px;border-radius:20px;background:var(--lb);color:var(--lf);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s}
+.line-nav button:hover{transform:translateY(-4px)}
+.line-nav b{font:400 30px/.9 var(--disp);text-transform:uppercase}
+.line-nav small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.band{position:relative;min-height:var(--vh,100vh);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:3cqi;padding:110px 4cqi 70px;background:linear-gradient(160deg,var(--bg) 20%,var(--bg2) 140%);color:var(--fg);overflow:hidden}
+.band .deco{position:absolute;inset:-10% 0;pointer-events:none}
+.band-txt{position:relative;z-index:2;display:grid;gap:20px;align-content:center}
+.band-idx{font:500 12px var(--mono);letter-spacing:.16em;color:var(--accent)}
+.band-name{font:400 11.5cqi/.9 var(--disp);text-transform:uppercase;white-space:nowrap}
+.band-mood{font-size:18px;line-height:1.5;max-width:36ch;opacity:.88}
+.band-mood small{display:block;margin-top:6px;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 28%,transparent);font:600 13px var(--body);display:inline-flex;align-items:center;transition:background .3s,color .3s}
+.chip:hover{background:var(--fg);color:var(--bg)}
+.fan{--spn:calc(74cqi / var(--n));position:relative;z-index:2;height:calc(var(--vh,100vh)*.64);min-height:380px}
+.fan-i{position:absolute;left:50%;bottom:4%;height:80%;transform-origin:50% 100%;translate:calc(-50% + var(--o)*min(var(--sp),var(--spn))) calc(var(--ao)*16px);rotate:calc(var(--o)*7deg);z-index:var(--z)}
+.fan-c{height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan-i:hover .fan-c,.fan-i:focus-visible .fan-c{transform:translateY(-18px) scale(1.04)}
+.fan-c svg{filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+/* decos por linha */
+.deco-energy{background:repeating-linear-gradient(115deg,transparent 0 60px,color-mix(in srgb,var(--accent) 10%,transparent) 60px 63px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.deco-ultra{background:repeating-radial-gradient(circle at 75% 55%,transparent 0 46px,color-mix(in srgb,var(--fg) 12%,transparent) 46px 47px)}
+.deco-juice i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75}
+.deco-dragon .glyph{position:absolute;right:-2%;top:50%;translate:0 -50%;font:400 52cqi/1 serif;color:color-mix(in srgb,var(--accent) 9%,transparent)}
+.deco-dragon svg{position:absolute;left:0;bottom:2%;width:100%;height:24%;opacity:.22}
+
+/* ===== Catálogo ===== */
+.cat{position:relative;padding:120px 4cqi 100px;background:var(--bg);color:var(--fg);transition:background .6s}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 14px}
+.filter{height:46px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);font:700 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .3s,color .3s}
+.filter i{width:10px;height:10px;border-radius:50%;background:var(--sw)}
+.filter[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.filter.sel{border-style:dashed}
+.count{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:3/4.15;border-radius:22px;overflow:hidden;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:color-mix(in srgb,var(--fg) 5%,transparent);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s,color .45s}
+.card-fill{position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,var(--ca) -60%,var(--cb) 72%);transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover,.card:focus-visible{color:var(--cf)}
+.card:hover .card-fill,.card:focus-visible .card-fill{transform:none}
+.card-can{position:absolute;left:0;right:0;top:7%;height:62%;display:flex;justify-content:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-can{transform:translateY(-8px) rotate(-6deg) scale(1.05)}
+.card-can svg{filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}
+.card .nm{position:relative;font:400 25px/.95 var(--disp);text-transform:uppercase}
+.card .tag{position:relative}
+.card .fv{position:absolute;top:14px;left:14px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.card .go{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,currentColor 35%,transparent);transition:transform .4s}
+.card:hover .go{transform:rotate(-45deg)}
+.cat-note{margin-top:22px;font:500 11px/1.6 var(--mono);letter-spacing:.08em;opacity:.6;max-width:80ch}
+
+/* ===== Detalhe (painel) ===== */
+.sheet{position:absolute;inset:0;z-index:60}
+.sheet[hidden]{display:none}
+.sh-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sh-panel{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg);color:var(--fg)}
+.sh-visual{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--bg2),var(--bg) 72%);touch-action:pan-y}
+.sh-ghost{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font:400 16cqi/.8 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--fg) 14%,transparent);white-space:nowrap}
+.sh-can{position:relative;height:76%}
+.sh-can svg{filter:drop-shadow(0 40px 50px rgba(0,0,0,.5))}
+.ph-badge{position:absolute;left:18px;bottom:18px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--fg) 40%,transparent);opacity:.8}
+.sh-info{position:relative;overflow-y:auto;padding:92px 4cqi 40px;display:grid;gap:18px;align-content:start}
+.sh-close{position:absolute;top:16px;right:16px;z-index:5;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg)}
+.sh-name{font:400 clamp(48px,5.4cqi,92px)/.86 var(--disp);text-transform:uppercase}
+.sh-off{font:500 11px/1.5 var(--mono);letter-spacing:.08em;opacity:.65}
+.sh-desc{font-size:17px;line-height:1.55;max-width:46ch}
+.sh-desc.pending{opacity:.65;font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.facts div{padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.facts dt{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.facts dd{font:400 30px/1.1 var(--disp);margin-top:6px}
+.facts dd.na{font:500 12px/1.4 var(--mono);opacity:.6;margin-top:10px}
+.fnote{font:500 10.5px/1.6 var(--mono);opacity:.6;letter-spacing:.04em}
+.sh-block h4{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sh-block p{font-size:14.5px;line-height:1.5;opacity:.8}
+.sh-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.sh-row button{flex:0 0 72px;height:110px;border-radius:16px;display:flex;justify-content:center;padding:8px 0;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.sh-row button[aria-current=true]{outline:1.5px solid var(--accent)}
+.sh-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sh-bar .sp{flex:1}
+
+/* ===== Universo ===== */
+.uni{position:relative;padding:120px 4cqi 100px;background:var(--bg);color:var(--fg)}
+.uni-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 24px}
+.uni-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.ucard{grid-column:span 4;position:relative;display:grid;grid-template-rows:1fr auto;min-height:330px;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--fg) 5%,transparent);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);transition:transform .45s,opacity .4s}
+.ucard.big{grid-column:span 8;grid-row:span 2}
+.ucard:hover{transform:translateY(-6px)}
+.ucard .ph{border:0;border-bottom:1px dashed color-mix(in srgb,var(--fg) 25%,transparent);min-height:180px}
+.ucard .ut{padding:18px;display:grid;gap:8px}
+.ucard h3{font:400 28px/.95 var(--disp);text-transform:uppercase}
+.ucard.big h3{font-size:clamp(34px,4cqi,60px)}
+.ucard .k{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.ucard .lnk{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.ucard.hide{display:none}
+
+/* ===== Encerramento ===== */
+.end{position:relative;padding:110px 0 120px;background:var(--bg);color:var(--fg);overflow:hidden;text-align:center}
+.mq{display:flex;width:max-content;gap:26px;height:180px;animation:mq 40s linear infinite}
+.mq.r{animation-direction:reverse;animation-duration:46s}
+.mq button{height:100%;flex:0 0 auto;display:flex;transition:transform .4s}
+.mq button:hover{transform:translateY(-10px) rotate(-6deg)}
+.mq:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+html.reduced .mq{animation:none}
+.end h2{margin:56px auto 26px;padding:0 4cqi;max-width:14ch}
+.end .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;padding:0 4cqi}
+
+/* ===== Rodapé ===== */
+.foot{position:relative;padding:70px 4cqi 30px;background:#030403;color:#e8ece5;border-top:1px solid #1d1f1c}
+.foot-big{font:400 21cqi/.8 var(--disp);color:transparent;-webkit-text-stroke:1.5px #2b2e29;text-transform:uppercase;white-space:nowrap;margin-bottom:40px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:30px}
+.foot h4{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8BEA1F;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:6px}
+.foot li a,.foot li button{font-size:15px;opacity:.85;min-height:32px;display:inline-flex;align-items:center}
+.foot li a:hover,.foot li button:hover{opacity:1;color:#8BEA1F}
+.disc{padding:18px;border-radius:16px;border:1px solid #2b2e29;font-size:14px;line-height:1.55}
+.disc b{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8BEA1F;margin-bottom:8px}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid #1d1f1c;font:500 11px var(--mono);letter-spacing:.06em;opacity:.65}
+
+/* ===== Anotações ===== */
+.ntag{display:none;position:absolute;z-index:25;top:78px;left:12px;max-width:min(470px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:rgba(10,10,10,.92);color:#e9e9e9;border:1px solid #8BEA1F;font:500 11px/1.55 var(--mono);pointer-events:none}
+.ntag b{color:#8BEA1F;font-weight:500}
+.ntag .d{background:#8BEA1F;color:#050605;padding:1px 5px;border-radius:4px}
+.ntag .p{background:#ffb000;color:#1b1200;padding:1px 5px;border-radius:4px}
+.ntag .h{background:#fff;color:#111;padding:1px 5px;border-radius:4px}
+html.notes .ntag{display:block}
+html.notes [data-note]{outline:1px dashed rgba(139,234,31,.55);outline-offset:-1px}
+.sheet .ntag{top:auto;bottom:16px;left:auto;right:16px}
+
+/* ===== Ficha ===== */
+.ficha{position:fixed;inset:var(--bar) 0 0 auto;width:min(640px,100%);z-index:150;background:#0f0f0f;color:#ddd;border-left:1px solid #262626;overflow-y:auto;padding:28px 28px 60px;font-size:14px;line-height:1.6;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.ficha.open{transform:none;visibility:visible}
+.ficha h2{font:400 40px/.95 var(--disp);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.ficha h3{font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8BEA1F;margin:30px 0 10px}
+.ficha p,.ficha li{color:#c9c9c9}
+.ficha ol,.ficha ul{padding-left:20px;display:grid;gap:5px}
+.ficha table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ficha th,.ficha td{text-align:left;padding:7px 6px;border-bottom:1px solid #222;vertical-align:top}
+.ficha th{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#888}
+.ficha .ok{color:#8BEA1F}.ficha .pd{color:#ffb000}
+.ficha .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;background:#222;color:#fff}
+.sw4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sw4 div{border-radius:14px;padding:14px;min-height:110px}
+.sw4 b{display:block;font:400 22px/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.sw4 span{font:500 10.5px/1.5 var(--mono);opacity:.85}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+
+/* ===== MOBILE (container < 760px) ===== */
+@container dev (max-width: 760px){
+  .device{--sp:15cqi}
+  .hdr{padding:14px 18px}
+  .nav,.hdr .btn{display:none}
+  .dock{display:flex}
+  .hero{min-height:600px}
+  .hero-title{top:94px;translate:0 0;font-size:21cqi}
+  .hero-can{top:55%;height:calc(var(--vh,100vh)*.5)}
+  .shock{width:90cqi;top:55%}
+  .hero-meta{left:20px;right:20px;bottom:96px;max-width:none;gap:12px}
+  .hero-meta .lead{font-size:15px}
+  .hero-meta .ctas{display:none}
+  .hero-side{display:none}
+  .hero-hint{left:auto;right:20px;top:40%}
+  .mani-words{flex-direction:column;font-size:24cqi}
+  .mani-sub{font-size:15.5px}
+  .fav{padding:96px 20px 110px}
+  .fav-stage{grid-template-columns:1fr;gap:12px;margin-top:8px}
+  .fav-list{display:none}
+  .fav-thumbs{display:flex}
+  .fav-can{height:calc(var(--vh,100vh)*.42);min-height:300px;order:1}
+  .fav-info{order:2;text-align:center;justify-items:center}
+  .fav-info .ctas{justify-content:center}
+  .fav-ghost{top:38%;font-size:34cqi}
+  .fav-bloom{top:38%}
+  .fav-ctrl{margin-top:16px}
+  .lines-intro{padding:96px 20px 40px}
+  .line-nav{grid-template-columns:1fr 1fr}
+  .line-nav b{font-size:24px}
+  .band{grid-template-columns:1fr;padding:90px 20px 110px;gap:8px;align-content:start}
+  .band-name{font-size:16.5cqi;white-space:normal}
+  .band-mood{font-size:16px}
+  .fan{height:calc(var(--vh,100vh)*.42);min-height:300px;order:-1;margin-top:10px}
+  .cat{padding:96px 16px 110px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:22px -16px 12px;padding:0 16px;scrollbar-width:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{border-radius:18px;padding:12px}
+  .card .nm{font-size:19px}
+  .card .go{display:none}
+  .sh-panel{display:block;overflow-y:auto}
+  .sh-visual{height:calc(var(--vh,100vh)*.5)}
+  .sh-info{overflow:visible;padding:24px 20px 40px}
+  .sh-bar{position:sticky;bottom:0;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  .sh-bar .btn{flex:1}
+  .sh-bar .rbtn{flex:0 0 56px}
+  .sheet .ntag{bottom:auto;top:78px;left:12px}
+  .uni{padding:96px 16px 110px}
+  .uni-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .uni-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 10px;scrollbar-width:none}
+  .ucard,.ucard.big{flex:0 0 84%;scroll-snap-align:center;min-height:380px}
+  .mq{height:130px}
+  .end{padding:80px 0 120px}
+  .end .ctas .btn{flex:1}
+  .foot{padding:56px 20px 110px}
+  .foot-cols{grid-template-columns:1fr 1fr}
+  .foot-cols .disc{grid-column:1/-1}
+}
+html.reduced *{scroll-behavior:auto}
+</style>
+</head>
+<body>
+
+<!-- Barra do protótipo (não faz parte do site) -->
+<div class="studio" role="toolbar" aria-label="Controles do protótipo">
+  <b>MONSTER</b><span class="hide-s">· conceito · Protótipo v1 · 10/12/2026</span>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Visualização">
+    <button id="vDesk" aria-pressed="true">Desktop</button><button id="vMob" aria-pressed="false">Mobile</button>
+  </div>
+  <button class="sbtn" id="tNotes" aria-pressed="false">Anotações</button>
+  <button class="sbtn hide-s" id="tMotion" aria-pressed="false">Movimento reduzido</button>
+  <button class="sbtn" id="tFicha">Ficha</button>
+  <button class="sbtn hide-s" id="tBar" title="Ocultar barra (tecla H)">Ocultar</button>
+</div>
+<button class="showbar" id="showBar">Mostrar controles (H)</button>
+
+<div class="stage">
+ <div class="device" id="device">
+  <div class="prog" id="prog"></div>
+
+  <header class="hdr" id="hdr">
+    <a class="logo" href="#inicio" aria-label="Início"><b>MONSTER</b><span>BR · conceito</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#linhas">Linhas</a><a href="#universo">Universo</a>
+      <a href="https://www.monsterenergy.com/pt-br/" target="_blank" rel="noopener">Oficial ↗</a>
+    </nav>
+    <a class="btn pri" href="#produtos">Explorar latas</a>
+  </header>
+
+  <div class="dock" id="dock" aria-label="Navegação rápida">
+    <button id="openMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    <a class="pri" href="#produtos">Explorar latas</a>
+    <a href="#favoritos" aria-label="Favoritos dos fãs"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></a>
+  </div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <a class="big" href="#inicio">Início</a>
+    <a class="big" href="#favoritos">Favoritos</a>
+    <a class="big" href="#linhas">Linhas</a>
+    <div class="mlines" id="mLines"></div>
+    <a class="big" href="#produtos">Produtos</a>
+    <a class="big" href="#universo">Universo</a>
+    <a class="big" href="https://www.monsterenergy.com/pt-br/" target="_blank" rel="noopener">Oficial ↗</a>
+    <button class="mclose" id="closeMenu">Fechar</button>
+  </div>
+
+  <div class="cur" id="cur" aria-hidden="true">VER</div>
+
+  <main class="vp" id="vp">
+
+   <!-- 01 ABERTURA -->
+   <section id="inicio" class="hero" data-theme="energy" data-note='<b>01 · Abertura</b> — <span class="d">DEMO</span> entrada da lata com onda de choque, título em máscara, lata acompanha o cursor, parallax ao rolar; toque/clique na lata = surpresa. <span class="p">PROPOSTA</span> lata 3D a partir de fotos oficiais. <span class="h">PLACEHOLDER</span> lata ilustrada em código.'>
+     <div class="glow"></div><div class="slashes"></div><div class="grain"></div><div class="shock"></div>
+     <h1 class="hero-title" aria-label="Entre no universo Monster.">
+       <span class="ln"><span>Entre no</span></span><span class="ln"><span>universo</span></span><span class="ln"><span class="out">Monster.</span></span>
+     </h1>
+     <div class="hero-can" id="heroCan" role="button" tabindex="0" aria-label="Lata ilustrativa de Monster Energy Original Green. Ative para uma surpresa.">
+       <div class="can-in"><div class="can-float"><div class="can-tilt" id="heroTilt"></div></div></div>
+     </div>
+     <p class="hero-hint" aria-hidden="true">Toque na lata</p>
+     <div class="hero-meta">
+       <p class="eyebrow">Monster Energy · Original Green</p>
+       <p class="lead">Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.</p>
+       <div class="ctas"><a class="btn pri" href="#produtos">Explorar produtos</a><a class="btn ghost" href="#linhas">Ver as linhas</a></div>
+     </div>
+     <div class="hero-side" aria-hidden="true"><span>Original Green · 473 ml</span><span>Role ↓</span></div>
+   </section>
+
+   <!-- 02 UNIVERSO (transição) -->
+   <section class="mani" id="manifesto" data-theme="energy" data-note='<b>02 · Transição de universo</b> — <span class="d">DEMO</span> seção fixada: as palavras surgem com a rolagem e o fundo vira verde. Texto provisório, sem slogans oficiais.'>
+     <div class="grain"></div>
+     <div>
+       <p class="eyebrow">O universo</p>
+       <div class="mani-words" aria-label="Pista. Onda. Palco. Rua."><span>Pista.</span><span>Onda.</span><span>Palco.</span><span>Rua.</span></div>
+       <p class="mani-sub">Esporte, música e cultura de rua: o território onde a marca vive. <span style="opacity:.6">(texto provisório)</span></p>
+     </div>
+   </section>
+
+   <!-- 03 FAVORITOS -->
+   <section class="fav" id="favoritos" data-theme="fav" aria-roledescription="vitrine" aria-label="Favoritos dos fãs" data-note='<b>03 · Favoritos dos fãs</b> — 6 latas, iguais à seleção do catálogo oficial (conferido em 10/12/2026). <span class="d">DEMO</span> troca por lista, miniaturas, setas, teclado (← →) e arrastar; fundo, cor, nome-fantasma e cabeçalho mudam com a lata. Cores = hipóteses.'>
+     <div class="fav-bloom"></div><div class="fav-ghost" id="favGhost" aria-hidden="true"></div><div class="grain"></div>
+     <div class="sec-head">
+       <div><p class="eyebrow">Seleção da marca · 6 latas</p><h2 class="h2">Favoritos dos fãs</h2></div>
+     </div>
+     <div class="fav-stage">
+       <div class="fav-list" id="favList" role="tablist" aria-label="Escolha uma lata"></div>
+       <div class="fav-can" id="favCan" role="tabpanel" aria-live="polite"></div>
+       <div class="fav-info" id="favInfo">
+         <span class="tag" id="favLine"><i></i><span></span></span>
+         <h3 class="fav-name" id="favName"></h3>
+         <p class="fav-desc" id="favDesc"></p>
+         <div class="ctas"><button class="btn pri" id="favDetail">Ver detalhes</button><button class="btn ghost" id="favLineBtn">Ver a linha</button></div>
+       </div>
+     </div>
+     <div class="fav-thumbs" id="favThumbs" role="tablist" aria-label="Escolha uma lata (miniaturas)"></div>
+     <div class="fav-ctrl">
+       <button class="rbtn" id="favPrev" aria-label="Lata anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+       <span class="fav-count" id="favCount">01 / 06</span>
+       <div class="fav-bars" id="favBars" aria-hidden="true"></div>
+       <button class="rbtn" id="favNext" aria-label="Próxima lata"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+     </div>
+   </section>
+
+   <!-- 04 LINHAS -->
+   <section class="lines-intro" id="linhas" data-theme="energy" data-note='<b>04 · Linhas</b> — <span class="d">DEMO</span> cada linha é um “universo” de tela cheia com cor, textura e motivo próprios; o cabeçalho troca de cor ao entrar em cada um; latas em leque com parallax; o botão filtra o catálogo. Paletas = hipóteses a validar com as latas reais.'>
+     <p class="eyebrow">4 linhas · catálogo Brasil</p>
+     <h2 class="h2">Explore<br>as linhas</h2>
+     <div class="line-nav" id="lineNav"></div>
+   </section>
+   <div id="bands"></div>
+
+   <!-- 05 CATÁLOGO -->
+   <section class="cat" id="produtos" data-theme="cat" data-note='<b>05 · Catálogo</b> — 17 produtos com os nomes do catálogo oficial BR. <span class="d">DEMO</span> filtro por linha + “Favoritos” (seleção, não linha) com animação FLIP; card com preenchimento de cor e inclinação 3D. <span class="h">PLACEHOLDER</span> latas. Novos produtos = uma nova entrada de dados.'>
+     <div class="sec-head">
+       <div><p class="eyebrow">Catálogo Brasil</p><h2 class="h2">Todas<br>as latas</h2></div>
+       <p class="lead" style="max-width:38ch">Nomes conforme o catálogo oficial brasileiro. Imagens provisórias até a liberação das fotos oficiais.</p>
+     </div>
+     <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por linha"></div>
+     <p class="count" id="count" aria-live="polite"></p>
+     <div class="grid" id="grid"></div>
+     <p class="cat-note">Disponibilidade pode variar por região. Fonte: monsterenergy.com/pt-br/products, consultado em 10/12/2026.</p>
+   </section>
+
+   <!-- 07 UNIVERSO MONSTER -->
+   <section class="uni" id="universo" data-theme="energy" data-note='<b>07 · Universo Monster</b> — títulos baseados em manchetes reais do site oficial (10/12/2026) e espaços reservados. <span class="h">PLACEHOLDER</span> fotos e vídeos: direitos de imagem a verificar. Sem conteúdo de música no site BR consultado.'>
+     <div class="sec-head">
+       <div><p class="eyebrow">Universo Monster</p><h2 class="h2">Esporte,<br>música, eventos</h2></div>
+       <p class="lead" style="max-width:40ch">Área editorial alimentada pelo conteúdo oficial: notícias, atletas, vídeos e eventos.</p>
+     </div>
+     <div class="uni-tabs" id="uniTabs" role="toolbar" aria-label="Filtrar universo"></div>
+     <div class="uni-grid" id="uniGrid"></div>
+   </section>
+
+   <!-- 08 ENCERRAMENTO -->
+   <section class="end" id="fim" data-theme="energy" data-note='<b>08 · Encerramento</b> — <span class="d">DEMO</span> esteira de latas (pausa ao passar o mouse; para com movimento reduzido); toque numa lata abre o detalhe; “Me surpreenda” abre um produto aleatório.'>
+     <div class="mq" id="mq1"></div>
+     <h2 class="h2">Encontre seu próximo favorito.</h2>
+     <div class="ctas"><a class="btn pri" href="#produtos">Abrir catálogo</a><button class="btn ghost" id="surprise">Me surpreenda ✦</button></div>
+     <div class="mq r" id="mq2"></div>
+   </section>
+
+   <!-- 09 RODAPÉ -->
+   <footer class="foot" data-theme="energy" data-note='<b>09 · Rodapé</b> — aviso de projeto conceitual sempre visível; links levam ao site oficial.'>
+     <div class="foot-big" aria-hidden="true">Monster</div>
+     <div class="foot-cols">
+       <div><h4>Explorar</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#favoritos">Favoritos dos fãs</a></li><li><a href="#linhas">Linhas</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#universo">Universo Monster</a></li></ul></div>
+       <div><h4>Linhas</h4><ul id="footLines"></ul></div>
+       <div><h4>Oficial</h4><ul>
+         <li><a href="https://www.monsterenergy.com/pt-br/" target="_blank" rel="noopener">Site oficial ↗</a></li>
+         <li><a href="https://www.monsterenergy.com/pt-br/products/" target="_blank" rel="noopener">Catálogo oficial ↗</a></li>
+         <li><a href="https://www.monsterenergy.com/pt-br/" target="_blank" rel="noopener">Contato (site oficial) ↗</a></li>
+       </ul></div>
+       <div class="disc"><b>Aviso</b>Projeto conceitual independente para estudo e portfólio. Não possui vínculo ou aprovação da Monster Energy.</div>
+     </div>
+     <div class="foot-bottom"><span>Conceito e design: Matheus Bezerra · Protótipo v1</span><span>Marcas e nomes de produtos pertencem aos respectivos titulares.</span></div>
+   </footer>
+  </main>
+
+  <!-- 06 DETALHE (painel) -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden data-note='<b>06 · Detalhe em painel</b> — <span class="d">DEMO</span> abre sobre a página com link próprio (#produto/…), anterior/próximo, arrastar a lata, “Mais da linha”. Dados só onde conferidos na página oficial. <span class="p">PROPOSTA</span> versão em página própria para SEO e compartilhamento.'>
+    <div class="sh-backdrop"></div>
+    <div class="sh-panel" id="shPanel">
+      <button class="sh-close" id="shClose" aria-label="Fechar detalhes"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sh-visual" id="shVisual"><div class="sh-ghost" id="shGhost" aria-hidden="true"></div><div class="sh-can" id="shCan"></div><span class="ph-badge">Imagem provisória</span></div>
+      <div class="sh-info" id="shInfo">
+        <span class="tag" id="shLine"><i></i><span></span></span>
+        <h2 class="sh-name" id="shName"></h2>
+        <p class="sh-off" id="shOff"></p>
+        <p class="sh-desc" id="shDesc"></p>
+        <dl class="facts" id="shFacts"></dl>
+        <p class="fnote" id="shFnote"></p>
+        <div class="sh-block"><h4>Ingredientes</h4><p id="shIngr"></p></div>
+        <div class="sh-block"><h4>Advertências do rótulo</h4><p>A importar do rótulo ou da página oficial antes de publicar.</p></div>
+        <div class="sh-block"><h4 id="shMoreT">Mais da linha</h4><div class="sh-row" id="shRow"></div></div>
+        <div class="sh-bar">
+          <button class="rbtn" id="shPrev" aria-label="Produto anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a class="btn pri" id="shOfficial" target="_blank" rel="noopener">Página oficial ↗</a>
+          <button class="rbtn" id="shNext" aria-label="Próximo produto"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+ <span class="frame-label">Simulação 390 × 844 · role dentro da moldura</span>
+</div>
+
+<!-- Ficha do protótipo -->
+<aside class="ficha" id="ficha" aria-label="Ficha do protótipo" tabindex="-1">
+  <button class="x" id="fichaX" aria-label="Fechar ficha">✕</button>
+  <p class="eyebrow" style="color:#8BEA1F">Ficha do protótipo · v1</p>
+  <h2>Monster Energy —<br>experiência conceitual</h2>
+  <p>Primeira versão navegável para avaliar jornada, identidade, troca de latas e responsividade. Tudo é dirigido por dados: as latas são ilustrações provisórias desenhadas em código (não reproduzem rótulos reais) e as cores por produto são hipóteses.</p>
+
+  <h3>Fontes consultadas em 10/12/2026</h3>
+  <ul>
+    <li><span class="ok">✔</span> Site oficial BR: navegação, destaques, notícias e rodapé.</li>
+    <li><span class="ok">✔</span> Catálogo oficial BR: 17 produtos em 4 linhas; a seleção “Os preferidos dos nossos fãs” confere com o briefing (6 latas).</li>
+    <li><span class="ok">✔</span> Páginas de produto: Original Green; Dragon Ice Tea Limão e Pêssego (estas duas via cópia em cache de out/2026).</li>
+    <li><span class="pd">✖</span> Instagram: bloqueia leitura automatizada — não consultado.</li>
+    <li><span class="pd">✖</span> Página do Juice Rio Punch: retornou erro.</li>
+    <li><span class="pd">✖</span> Fotos das latas: não consegui ver as imagens oficiais; por isso as latas são ilustrações e as paletas são hipóteses.</li>
+  </ul>
+
+  <h3>Estrutura e hierarquia</h3>
+  <ol>
+    <li><b>Cabeçalho</b> — Início · Produtos · Linhas · Universo · Oficial ↗ (“Contato” vira acesso ao site oficial, onde ficam os canais reais). No mobile, a navegação desce para um dock no alcance do polegar.</li>
+    <li><b>Abertura</b> — Original Green protagonista, título provisório “Entre no universo Monster.”, CTA “Explorar produtos”.</li>
+    <li><b>Transição de universo</b> — 4 palavras + 1 frase; fundo vira verde.</li>
+    <li><b>Favoritos dos fãs</b> — vitrine de 6 latas (seleção, não linha).</li>
+    <li><b>Linhas</b> — atalhos + 4 universos em tela cheia; cada um leva ao catálogo filtrado.</li>
+    <li><b>Catálogo</b> — 17 cards, filtro por linha + seleção Favoritos.</li>
+    <li><b>Detalhe</b> — painel sobre a página, com link próprio.</li>
+    <li><b>Universo Monster</b> — editorial com filtro por tema.</li>
+    <li><b>Encerramento</b> — esteira de latas + “Me surpreenda”.</li>
+    <li><b>Rodapé</b> — navegação, links oficiais, aviso.</li>
+  </ol>
+
+  <h3>Troca de produto e atmosfera</h3>
+  <p>Cada produto tem um conjunto de tokens (fundo, fundo secundário, texto, acento, texto sobre acento) e tokens de lata. A seção ativa interpola esses valores; o cabeçalho, o dock e a barra de progresso herdam o acento do universo em que o visitante está. Cada linha soma um motivo gráfico: <i>Energy</i> riscos diagonais e granulado; <i>Ultra</i> anéis finos e luz; <i>Juice</i> manchas de cor desfocadas; <i>Dragon Tea</i> ideograma de chá, círculo e ondas.</p>
+  <div class="sw4" id="fichaLines"></div>
+
+  <h3>Catálogo e detalhe — decisão</h3>
+  <p><b>Painel</b> no protótipo: mantém o contexto do catálogo, permite anterior/próximo e fecha rápido no celular. Ele já tem endereço próprio (#produto/…). Para a implementação, propõe-se que o mesmo layout também exista como <b>página por produto</b> (/produtos/linha/produto), para SEO e compartilhamento. Para incluir um produto basta uma entrada de dados: id, nome oficial, linha, slug oficial, favorito, tokens de cor, imagem, descrição oficial, dados oficiais e data de conferência.</p>
+
+  <h3>Movimento</h3>
+  <table>
+    <tr><th>Demonstrado aqui</th><th>Proposta para depois</th></tr>
+    <tr><td>Entrada da lata com onda de choque e título em máscara</td><td>Lata 3D (WebGL ou sequência de fotos oficiais em 360°)</td></tr>
+    <tr><td>Parallax da abertura e seção fixada com troca de fundo</td><td>Transição compartilhada card → detalhe (a lata “voa” para o painel)</td></tr>
+    <tr><td>Troca de lata com cor, nome-fantasma e brilho interpolados</td><td>Gotas de condensação e reflexos ao trocar de lata</td></tr>
+    <tr><td>Cabeçalho muda de cor por universo</td><td>Cortina de textura entre linhas (rolagem horizontal fixada)</td></tr>
+    <tr><td>Filtro com animação FLIP; card com preenchimento e inclinação</td><td>Inclinação por giroscópio no celular</td></tr>
+    <tr><td>Arrastar/tocar para trocar; cursor com “VER”; partículas na lata</td><td>Vibração leve ao trocar de lata (Android)</td></tr>
+    <tr><td>Esteira de latas; “Me surpreenda”</td><td>Embaralhamento de letras nos títulos</td></tr>
+  </table>
+  <p style="margin-top:10px"><b>Movimento reduzido</b> (preferência do sistema ou botão na barra): sem parallax, seção fixada, partículas, esteira ou deslocamentos; trocas viram mudanças de cor diretas. Todo conteúdo continua acessível por botões e teclado, sem depender de gesto.</p>
+
+  <h3>Status dos produtos</h3>
+  <table id="fichaProd"></table>
+
+  <h3>A confirmar ou desenvolver depois</h3>
+  <ol>
+    <li>Fotos oficiais de todas as latas e autorização de uso (substituem as ilustrações).</li>
+    <li>Paletas reais por lata e por linha (as atuais são hipóteses).</li>
+    <li>Descrições oficiais dos 14 produtos que ainda não têm texto.</li>
+    <li>Dados nutricionais: porção de referência dos valores exibidos; ingredientes; advertências obrigatórias do rótulo.</li>
+    <li>Rio Punch: página com erro — confirmar se segue ativo.</li>
+    <li>269ML: confirmar sabor e arte da lata menor.</li>
+    <li>Perfil oficial correto no Instagram e conteúdos de referência.</li>
+    <li>Universo: conteúdo de música (não há no site BR), fotos e vídeos de atletas e eventos.</li>
+    <li>Textos provisórios: título, palavras da transição e frases das linhas.</li>
+    <li>Logotipo: o protótipo usa apenas um nome tipográfico, sem a marca gráfica. Decidir como tratar a marca no case.</li>
+  </ol>
+
+  <h3>Materiais a verificar antes de publicar</h3>
+  <ul>
+    <li>Imagens de latas, logotipo e qualquer arte de embalagem (marcas registradas).</li>
+    <li>Fotos e vídeos de atletas e eventos (direito de imagem).</li>
+    <li>Fontes: Anton, Archivo e JetBrains Mono (licença OFL — uso livre). Biblioteca de animação: GSAP (conferir os termos de licença vigentes).</li>
+    <li>Em posts no Instagram/LinkedIn: manter a identificação de projeto independente.</li>
+  </ul>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script>
+(()=>{
+/* ================= DADOS ================= */
+const OFF='https://www.monsterenergy.com/pt-br/';
+const LINES={
+  energy:{name:'Monster Energy',path:'monster-energy',mood:'O ponto de partida: preto, verde e alto contraste.',moodSrc:'texto provisório',
+    theme:{bg:'#060806',bg2:'#173a0b',fg:'#eef3ea',accent:'#8BEA1F',on:'#060806'}},
+  ultra:{name:'Monster Ultra',path:'monster-ultra',mood:'Luz, superfícies claras e linhas finas, guiadas pelas latas da linha.',moodSrc:'texto provisório',
+    theme:{bg:'#dde2e6',bg2:'#ffffff',fg:'#0b0d11',accent:'#0b0d11',on:'#ffffff'}},
+  juice:{name:'Juice Monster',path:'juice-monster',mood:'Cor saturada, formas orgânicas e ritmo de festa.',moodSrc:'texto provisório',
+    theme:{bg:'#1c0630',bg2:'#ff3d7f',fg:'#fff6ec',accent:'#ffc21a',on:'#1c0630'}},
+  dragon:{name:'Dragon Tea',path:'dragon-tea',mood:'Chá gelado e sem gás, com referência às antigas tradições chinesas do chá.',moodSrc:'resumo das páginas oficiais',
+    theme:{bg:'#06170f',bg2:'#1d5236',fg:'#f3efe2',accent:'#e6d36a',on:'#06170f'}},
+};
+const ORDER=['energy','ultra','juice','dragon'];
+const T=(bg,bg2,fg,accent,on)=>({bg,bg2,fg,accent,on});
+const P=[
+ {id:'original-green',line:'energy',short:'Original Green',full:'Monster Energy Original Green',slug:'monster-energy-original',fav:1,
+  can:{body:'#0b0c0b',ink:'#8BEA1F'},theme:'energy',
+  desc:'Segundo a página oficial, um sabor que é intenso e suave ao mesmo tempo.',
+  facts:[['Calorias','170 kcal'],['Cafeína','156 mg'],['Açúcares totais','40 g'],['Volume','473 ml']],
+  fnote:'Valores exibidos na página oficial (consulta em 10/12/2026). Confirmar a porção de referência antes de publicar.',
+  ingr:'Não exibidos na página oficial consultada.'},
+ {id:'zero-sugar',line:'energy',short:'Zero Sugar',full:'Monster Energy Zero Sugar',slug:'monster-energy-zero-sugar',fav:1,
+  can:{body:'#0b0c0e',ink:'#5BB8FF'},theme:T('#04080d','#0f2d48','#eef5fb','#5BB8FF','#04080d')},
+ {id:'absolutely-zero',line:'energy',short:'Absolutely Zero',full:'Monster Energy Absolutely Zero',slug:'monster-energy-absolutely-zero',
+  can:{body:'#1b1e22',ink:'#D7E0E8'},theme:T('#0a0b0d','#2d353f','#f1f4f7','#D7E0E8','#0a0b0d')},
+ {id:'269ml',line:'energy',short:'269ML',full:'Monster Energy 269ML',slug:'monster-energy-269ml',small:1,
+  can:{body:'#0b0c0b',ink:'#8BEA1F'},theme:'energy'},
+ {id:'ultra-white',line:'ultra',short:'Ultra White',full:'Monster Energy Ultra White',slug:'monster-energy-zero-ultra',fav:1,
+  can:{body:'#f3f4f5',ink:'#8d97a1'},theme:T('#e9ecef','#ffffff','#0b0d11','#0b0d11','#ffffff')},
+ {id:'ultra-violet',line:'ultra',short:'Ultra Violet',full:'Monster Energy Ultra Violet',slug:'monster-energy-ultra-violet',
+  can:{body:'#6a32d8',ink:'#f1eaff'},theme:T('#12052a','#5221b8','#f6f1ff','#b896ff','#12052a')},
+ {id:'ultra-watermelon',line:'ultra',short:'Ultra Watermelon',full:'Monster Energy Ultra Watermelon',slug:'monster-energy-ultra-watermelon',
+  can:{body:'#ff5f7e',ink:'#ffffff'},theme:T('#26060f','#c3264a','#fff1f4','#ff9aae','#26060f')},
+ {id:'ultra-peachy-keen',line:'ultra',short:'Ultra Peachy Keen',full:'Monster Energy Ultra Peachy Keen',slug:'monster-energy-ultra-peachy-keen',
+  can:{body:'#ffc4a6',ink:'#ffffff'},theme:T('#ffe8dc','#ffb38c','#2b1206','#c9521c','#ffffff')},
+ {id:'fiesta-mango',line:'ultra',short:'Fiesta Mango',full:'Fiesta Mango',slug:'monster-ultra-fiesta',fav:1,
+  can:{body:'#ffcf4a',ink:'#ffffff'},theme:T('#241600','#d98500','#fff7e6','#ffd23d','#241600')},
+ {id:'strawberry-dreams',line:'ultra',short:'Strawberry Dreams',full:'Strawberry Dreams',slug:'monster-ultra-strawberry-dreams',
+  can:{body:'#f6c3de',ink:'#ffffff'},theme:T('#2a0a22','#a8327f','#ffeef8','#ff9ccf','#2a0a22')},
+ {id:'pacific-punch',line:'juice',short:'Pacific Punch',full:'Monster Energy Juice Pacific Punch',slug:'monster-energy-juice-pacific-punch',
+  can:{body:'#2340c4',ink:'#ff7a2e',ink2:'#ff3d7f'},theme:T('#080d2c','#2a40d0','#ffffff','#ff7a2e','#080d2c')},
+ {id:'mango-loco',line:'juice',short:'Mango Loco',full:'Monster Energy Juice Mango Loco',slug:'monster-energy-juice-mango-loco',fav:1,
+  can:{body:'#14a5c2',ink:'#ffb000',ink2:'#ff4f8b'},theme:T('#03191f','#0f8aa3','#f2fdff','#ffb000','#03191f')},
+ {id:'khaotic',line:'juice',short:'Khaotic',full:'Monster Energy Juice Khaotic',slug:'monster-energy-juice-khaotic',
+  can:{body:'#ff8a00',ink:'#2a1400',ink2:'#ffd000'},theme:T('#241000','#ff6a00','#fff4e6','#ffd000','#241000')},
+ {id:'pipeline-punch',line:'juice',short:'Pipeline Punch',full:'Monster Energy Juice Pipeline Punch',slug:'monster-energy-juice-pipeline-punch',
+  can:{body:'#ff6fa8',ink:'#2a0016',ink2:'#ffd1e4'},theme:T('#2a0718','#d93f7a','#fff0f6','#ffd1e4','#2a0718')},
+ {id:'rio-punch',line:'juice',short:'Rio Punch',full:'Monster Energy Juice Rio Punch',slug:'monster-energy-juice-rio-punch',fav:1,
+  can:{body:'#ffd400',ink:'#0a6b40',ink2:'#00a86b'},theme:T('#05200f','#0e7a43','#fffbe6','#ffd400','#05200f'),
+  warn:'Página oficial do produto retornou erro na consulta; cores e status a confirmar.'},
+ {id:'ice-tea-limao',line:'dragon',short:'Ice Tea Limão',full:'Monster Energy Dragon Ice Tea Limão',slug:'monster-energy-dragon-ice-tea-limão',
+  can:{body:'#0e2b20',ink:'#e9f25a'},theme:T('#05140e','#1f5236','#f3efe2','#e9f25a','#05140e'),
+  desc:'Segundo a página oficial: bebida energética no estilo chá gelado, sem gás, com um toque sutil de limão e inspiração nas antigas tradições chinesas do chá.',
+  facts:[['Calorias','33 kcal'],['Cafeína','137 mg'],['Açúcares totais','6 g'],['Volume','473 ml']],
+  fnote:'Valores exibidos na página oficial (cópia de out/2026). Reconfirmar valores e porção de referência antes de publicar.',
+  ingr:'Não exibidos na página oficial consultada.'},
+ {id:'ice-tea-pessego',line:'dragon',short:'Ice Tea Pêssego',full:'Monster Energy Dragon Ice Tea Pêssego',slug:'monster-energy-dragon-ice-tea-pêssego',
+  can:{body:'#2a120b',ink:'#ffab7a'},theme:T('#180905','#7a3a22','#fff1e8','#ffb38a','#180905'),
+  desc:'Segundo a página oficial: chá gelado energético, leve e sem gás, com sabor sutil de pêssego e inspiração nas antigas tradições chinesas do chá.',
+  facts:[['Calorias','33 kcal'],['Cafeína','137 mg'],['Açúcares totais','6 g'],['Volume',null]],
+  fnote:'Valores exibidos na página oficial (cópia de out/2026). Volume não informado na página. Reconfirmar antes de publicar.',
+  ingr:'Não exibidos na página oficial consultada.'},
+];
+P.forEach(p=>{ if(typeof p.theme==='string') p.theme=LINES[p.theme].theme; p.url=OFF+'energy-drinks/'+LINES[p.line].path+'/'+encodeURI(p.slug)+'/'; });
+const BY=Object.fromEntries(P.map(p=>[p.id,p]));
+const FAV=['original-green','zero-sugar','ultra-white','mango-loco','fiesta-mango','rio-punch'].map(id=>BY[id]);
+const UNI=[
+ {cat:'surf',big:1,k:'Manchete do site oficial · Surf',t:'Yago Dora · Vivo Rio Pro 2026'},
+ {cat:'surf',k:'Manchete do site oficial · Surf',t:'Gabriel Medina · Fiji Pro 2026'},
+ {cat:'radical',k:'Manchete do site oficial · Skate, BMX, Moto X',t:'Atletas Monster nos X Games New Orleans 2026'},
+ {cat:'video',k:'Espaço reservado · Vídeos',t:'Vídeos populares do canal oficial'},
+ {cat:'atletas',k:'Espaço reservado · Atletas',t:'Perfis da seção Atletas do site oficial'},
+ {cat:'musica',k:'Espaço reservado · Música',t:'Música: sem conteúdo no site brasileiro consultado'},
+];
+const UTABS=[['all','Todos'],['surf','Surf'],['radical','Skate · BMX · Moto X'],['video','Vídeos'],['atletas','Atletas'],['musica','Música']];
+
+/* ================= LATA (ilustração provisória) ================= */
+let gid=0;
+function motif(p,t,b){
+  const {ink,ink2=ink}=p.can, h=b-t, m=t+h/2;
+  switch(p.line){
+    case 'energy': return `<polygon points="20,${t+h*.16} 180,${t+h*.34} 180,${t+h*.47} 20,${t+h*.29}" fill="${ink}" opacity=".16"/>`+
+      [0,1,2,3,4].map(i=>`<rect x="${i%2?118:26}" y="${t+h*.64+i*13}" width="${26+i*8}" height="3" fill="${ink}" opacity=".55"/>`).join('');
+    case 'ultra': return [1,2,3,4,5,6,7].map(i=>`<circle cx="100" cy="${m}" r="${i*24}" fill="none" stroke="${ink}" stroke-width="1.2" opacity="${(.7-i*.07).toFixed(2)}"/>`).join('');
+    case 'juice': return `<circle cx="36" cy="${t+h*.2}" r="48" fill="${ink2}" opacity=".6"/><circle cx="172" cy="${t+h*.55}" r="60" fill="${ink}" opacity=".38"/><circle cx="58" cy="${t+h*.88}" r="42" fill="${ink2}" opacity=".5"/>`;
+    case 'dragon': return `<circle cx="100" cy="${t+h*.8}" r="54" fill="none" stroke="${ink}" stroke-width="2" opacity=".6"/>`+
+      [0,1,2,3].map(i=>`<path d="M20 ${t+h*.1+i*12} q20 -8 40 0 t40 0 t40 0 t40 0" fill="none" stroke="${ink}" stroke-width="1.5" opacity=".45"/>`).join('');
+  }
+  return '';
+}
+function can(p,{stamp=true}={}){
+  const id='c'+(++gid), H=520, top=p.small?132:22, bt=top+26, bb=H-34;
+  const name=p.short.toUpperCase(), lineName=LINES[p.line].name.toUpperCase();
+  const fs=name.length>13?44:name.length>9?50:60, avail=bb-bt-96;
+  const tl=name.length*fs*.5>avail?`textLength="${avail}" lengthAdjust="spacingAndGlyphs"`:'';
+  const cy=(bt+bb)/2+12;
+  const {body,ink}=p.can;
+  return `<svg class="can" viewBox="0 0 200 ${H}" role="img" aria-label="Ilustração provisória da lata ${p.full}">
+<defs>
+<linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".12" stop-color="#000" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".42" stop-color="#fff" stop-opacity=".04"/><stop offset=".78" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>
+<linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#5d6268"/><stop offset=".3" stop-color="#eef1f3"/><stop offset=".55" stop-color="#9aa0a6"/><stop offset=".72" stop-color="#f4f6f7"/><stop offset="1" stop-color="#555a60"/></linearGradient>
+<clipPath id="${id}c"><rect x="20" y="${bt}" width="160" height="${bb-bt}"/></clipPath>
+</defs>
+<path d="M20 ${bt+2} C20 ${top+12} 44 ${top+4} 54 ${top} L146 ${top} C156 ${top+4} 180 ${top+12} 180 ${bt+2} Z" fill="url(#${id}m)"/>
+<ellipse cx="100" cy="${top}" rx="46" ry="6" fill="#d5d9dd"/><ellipse cx="100" cy="${top}" rx="38" ry="3.6" fill="#a3a9af"/>
+<rect x="20" y="${bt}" width="160" height="${bb-bt}" fill="${body}"/>
+<g clip-path="url(#${id}c)">${motif(p,bt,bb)}
+<text x="100" y="${bt+32}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" letter-spacing="2.5" fill="${ink}" ${lineName.length>13?'textLength="128" lengthAdjust="spacingAndGlyphs"':''}>${lineName}</text>
+<text transform="rotate(-90 100 ${cy})" x="100" y="${cy+fs*.36}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${fs}" fill="${ink}" ${tl}>${name}</text>
+${stamp?`<text x="100" y="${bb-12}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" letter-spacing="1.4" fill="${ink}" opacity=".7">IMG. PROVISÓRIA</text>`:''}
+</g>
+<rect x="20" y="${bt}" width="160" height="${bb-bt}" fill="url(#${id}s)"/>
+<path d="M20 ${bb} C20 ${bb+14} 38 ${bb+22} 50 ${bb+26} L150 ${bb+26} C162 ${bb+22} 180 ${bb+14} 180 ${bb} Z" fill="url(#${id}m)"/>
+</svg>`;
+}
+
+/* ================= BASE ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement, device=$('#device'), vp=$('#vp');
+const G=!!(window.gsap&&window.ScrollTrigger);
+if(G){gsap.registerPlugin(ScrollTrigger); window.Flip&&gsap.registerPlugin(Flip);}
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+html.classList.toggle('reduced',reduced);
+const anim=()=>G&&!reduced;
+const narrow=()=>device.clientWidth<760;
+function setVH(){device.style.setProperty('--vh',vp.clientHeight+'px')}
+setVH();
+const VARS=t=>({'--bg':t.bg,'--bg2':t.bg2,'--fg':t.fg,'--accent':t.accent,'--on':t.on});
+function applyTheme(el,t,dur=.8){
+  const v=VARS(t);
+  if(anim()&&dur>0) gsap.to(el,{...v,duration:dur,ease:'power2.out',overwrite:'auto'});
+  else { if(G) gsap.killTweensOf(el); Object.entries(v).forEach(([k,x])=>el.style.setProperty(k,x)); }
+}
+const chromeEls=[$('#hdr'),$('#dock'),$('#prog'),$('#menu'),$('#cur')];
+let chromeKey='';
+function setChrome(t,key){ if(key===chromeKey) return; chromeKey=key; chromeEls.forEach(el=>applyTheme(el,t,.6)); }
+
+/* ================= RENDER ================= */
+$('#heroTilt').innerHTML=can(BY['original-green'],{stamp:true});
+applyTheme($('#inicio'),LINES.energy.theme,0);
+applyTheme($('#manifesto'),LINES.energy.theme,0);
+
+// Favoritos
+$('#favList').innerHTML=FAV.map((p,i)=>`<button role="tab" id="ft${i}" aria-selected="false" data-fav="${i}"><span>${String(i+1).padStart(2,'0')}</span>${p.short}</button>`).join('');
+$('#favThumbs').innerHTML=FAV.map((p,i)=>`<button role="tab" aria-label="${p.short}" aria-selected="false" data-fav="${i}">${can(p,{stamp:false})}</button>`).join('');
+$('#favBars').innerHTML=FAV.map(()=>'<i></i>').join('');
+
+// Linhas
+const lineCount=l=>P.filter(p=>p.line===l).length;
+$('#lineNav').innerHTML=ORDER.map((l,i)=>{const t=LINES[l].theme;return `<button data-goline="${l}" style="--lb:${t.bg2===('#ffffff')?t.bg:t.bg};--lf:${t.fg};background:linear-gradient(150deg,${t.bg} 30%,${t.bg2} 160%)"><small>0${i+1}</small><b>${LINES[l].name}</b><small>${lineCount(l)} produtos →</small></button>`}).join('');
+$('#mLines').innerHTML=ORDER.map(l=>`<button class="chip" data-goline="${l}">${LINES[l].name}</button>`).join('');
+$('#footLines').innerHTML=ORDER.map(l=>`<li><button data-filter-go="${l}">${LINES[l].name}</button></li>`).join('');
+function deco(l){
+  if(l==='juice'){const t=LINES.juice.theme;return `<div class="deco deco-juice"><i style="width:44cqi;height:44cqi;left:-8%;top:10%;background:${t.bg2}"></i><i style="width:36cqi;height:36cqi;right:-6%;top:40%;background:#19c3d9"></i><i style="width:30cqi;height:30cqi;left:40%;bottom:0;background:${t.accent}"></i></div>`}
+  if(l==='dragon') return `<div class="deco deco-dragon"><span class="glyph" aria-hidden="true">茶</span><svg viewBox="0 0 1200 200" preserveAspectRatio="none">${[0,1,2,3,4].map(i=>`<path d="M0 ${40+i*30} q75 -26 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0" fill="none" stroke="#e6d36a" stroke-width="1.5"/>`).join('')}</svg></div>`;
+  return `<div class="deco deco-${l}"></div>`;
+}
+$('#bands').innerHTML=ORDER.map((l,i)=>{
+  const L=LINES[l], items=P.filter(p=>p.line===l), n=items.length;
+  return `<section class="band band-${l}" id="linha-${l}" data-theme="line:${l}" aria-label="${L.name}">
+   ${deco(l)}<div class="grain"></div>
+   <div class="band-txt">
+     <p class="band-idx">0${i+1} / 04 · Linha</p>
+     <h3 class="band-name">${L.name.replace(' ','<br>')}</h3>
+     <p class="band-mood">${L.mood}<small>${L.moodSrc}</small></p>
+     <div class="chips">${items.map(p=>`<button class="chip" data-detail="${p.id}">${p.short}</button>`).join('')}</div>
+     <div><button class="btn pri" data-filter-go="${l}">Ver as ${n} latas</button></div>
+   </div>
+   <div class="fan" style="--n:${n}">${items.map((p,k)=>{const o=k-(n-1)/2;return `<button class="fan-i" data-detail="${p.id}" data-cursor aria-label="Ver ${p.full}" style="--o:${o};--ao:${Math.abs(o)};--z:${20-Math.round(Math.abs(o)*2)}"><div class="fan-c">${can(p,{stamp:false})}</div></button>`}).join('')}</div>
+  </section>`;
+}).join('');
+$$('.band').forEach(b=>applyTheme(b,LINES[b.id.replace('linha-','')].theme,0));
+
+// Catálogo
+$('#filters').innerHTML=`<button class="filter" data-filter="all" aria-pressed="true">Todos <span style="opacity:.6">${P.length}</span></button>`+
+  ORDER.map(l=>`<button class="filter" data-filter="${l}" aria-pressed="false" style="--sw:${l==='ultra'?'#cfd5db':LINES[l].theme.accent}"><i></i>${LINES[l].name}</button>`).join('')+
+  `<button class="filter sel" data-filter="fav" aria-pressed="false">★ Favoritos dos fãs</button>`;
+$('#grid').innerHTML=P.map(p=>`<button class="card" data-detail="${p.id}" data-line="${p.line}" data-fav="${p.fav?1:0}" data-cursor aria-label="${p.full}, ${LINES[p.line].name}. Ver detalhes" style="--cb:${p.theme.bg2};--ca:${p.theme.accent};--cf:${p.theme.fg}">
+  <span class="card-fill"></span><span class="card-can">${can(p,{stamp:false})}</span>
+  ${p.fav?'<span class="fv">★ Favorito</span>':''}<span class="go" aria-hidden="true">→</span>
+  <span class="tag" style="--sw:${p.theme.accent}"><i></i>${LINES[p.line].name}</span><span class="nm">${p.short}</span></button>`).join('');
+applyTheme($('#produtos'),LINES.energy.theme,0);
+
+// Universo
+$('#uniTabs').innerHTML=UTABS.map(([k,v],i)=>`<button class="filter" data-uni="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
+$('#uniGrid').innerHTML=UNI.map(u=>`<article class="ucard${u.big?' big':''}" data-cat="${u.cat}">
+  <div class="ph">Foto / vídeo oficial<br>direitos de imagem a verificar</div>
+  <div class="ut"><span class="k">${u.k}</span><h3>${u.t}</h3><a class="lnk" href="${OFF}" target="_blank" rel="noopener">${u.k.startsWith('Manchete')?'Ler no site oficial ↗':'Fonte: site oficial ↗'}</a></div></article>`).join('');
+$$('#universo,#fim').forEach(s=>applyTheme(s,LINES.energy.theme,0));
+
+// Esteira
+const mqHTML=list=>{const h=list.map(p=>`<button data-detail="${p.id}" data-cursor aria-label="${p.full}">${can(p,{stamp:false})}</button>`).join('');return h+h.replace(/aria-label="[^"]*"/g,'aria-hidden="true" tabindex="-1"');};
+$('#mq1').innerHTML=mqHTML(P.slice(0,9)); $('#mq2').innerHTML=mqHTML(P.slice(9));
+
+// Notas
+$$('[data-note]').forEach(s=>{const d=document.createElement('div');d.className='ntag';d.innerHTML=s.dataset.note;s.prepend(d);});
+
+// Ficha
+$('#fichaLines').innerHTML=ORDER.map(l=>{const t=LINES[l].theme;const items=P.filter(p=>p.line===l);return `<div style="background:linear-gradient(150deg,${t.bg} 30%,${t.bg2} 150%);color:${t.fg}"><b>${LINES[l].name}</b><span>Fundo ${t.bg} · acento ${t.accent}<br>${l==='energy'?'riscos + granulado':l==='ultra'?'anéis finos + luz':l==='juice'?'manchas de cor':'ideograma 茶 + ondas'}</span><div class="dots">${items.map(p=>`<i style="background:${p.can.body}" title="${p.short}"></i>`).join('')}</div></div>`}).join('');
+$('#fichaProd').innerHTML='<tr><th>Produto</th><th>Linha</th><th>Fav.</th><th>Descrição</th><th>Dados</th></tr>'+P.map(p=>`<tr><td>${p.full}${p.warn?' <span class="pd">⚠</span>':''}</td><td>${LINES[p.line].name}</td><td>${p.fav?'★':''}</td><td class="${p.desc?'ok':'pd'}">${p.desc?'resumo oficial':'pendente'}</td><td class="${p.facts?'ok':'pd'}">${p.facts?'página oficial':'pendente'}</td></tr>`).join('');
+
+/* ================= FAVORITOS ================= */
+let favIdx=-1;
+const favSec=$('#favoritos');
+function setFav(i,dir=1){
+  i=(i+FAV.length)%FAV.length; if(i===favIdx) return;
+  const first=favIdx<0; favIdx=i; const p=FAV[i];
+  $$('[data-fav]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.fav===i));
+  $$('#favBars i').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('#favCount').textContent=`${String(i+1).padStart(2,'0')} / ${String(FAV.length).padStart(2,'0')}`;
+  $('#favLine').style.setProperty('--sw',p.theme.accent);
+  $('#favLine span').textContent=LINES[p.line].name;
+  $('#favName').textContent=p.short;
+  $('#favDesc').innerHTML=p.desc?p.desc:`<em>Descrição oficial a importar da página do produto.</em>`;
+  $('#favGhost').textContent=p.short;
+  $('#favCan').setAttribute('aria-labelledby','ft'+i);
+  applyTheme(favSec,p.theme,first?0:.9);
+  if(activeKey==='fav') setChrome(p.theme,'fav'+i);
+  const holder=$('#favCan'), olds=$$('.cw',holder), nw=document.createElement('div');
+  nw.className='cw'; nw.innerHTML=can(p); holder.appendChild(nw);
+  const th=$(`#favThumbs [data-fav="${i}"]`); th&&th.scrollIntoView&&!first&&$('#favThumbs').scrollTo({left:th.offsetLeft-$('#favThumbs').clientWidth/2+32,behavior:reduced?'auto':'smooth'});
+  if(anim()&&!first){
+    gsap.fromTo(nw,{xPercent:55*dir,yPercent:8,rotate:22*dir,opacity:0},{xPercent:0,yPercent:0,rotate:-5,opacity:1,duration:1,ease:'expo.out'});
+    olds.forEach(o=>gsap.to(o,{xPercent:-55*dir,yPercent:-6,rotate:-26*dir,opacity:0,duration:.55,ease:'power3.in',onComplete:()=>o.remove()}));
+    gsap.fromTo('#favInfo > *',{y:22,opacity:0},{y:0,opacity:1,stagger:.05,duration:.7,ease:'power3.out'});
+    gsap.fromTo('#favGhost',{xPercent:12*dir,opacity:0},{xPercent:0,opacity:1,duration:1.1,ease:'expo.out'});
+    gsap.fromTo('.fav-bloom',{scale:.55},{scale:1,duration:1.3,ease:'expo.out'});
+  } else { olds.forEach(o=>o.remove()); if(!G||reduced) nw.style.transform='rotate(-5deg)'; else gsap.set(nw,{rotate:-5}); }
+}
+$('#favPrev').onclick=()=>setFav(favIdx-1,-1);
+$('#favNext').onclick=()=>setFav(favIdx+1,1);
+$('#favDetail').onclick=()=>openDetail(FAV[favIdx].id);
+$('#favLineBtn').onclick=()=>goTo('#linha-'+FAV[favIdx].line);
+favSec.addEventListener('keydown',e=>{ if(e.target.closest('[role=tab]')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;setFav(favIdx+d,d);const t=e.target.closest('[role=tablist]').querySelector(`[data-fav="${favIdx}"]`);t&&t.focus();}});
+function swipe(el,onL,onR,onTap){
+  let x0=null,y0=0;
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  el.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ dx<0?onL():onR(); } else if(Math.abs(dx)<6&&Math.abs(dy)<6&&onTap) onTap(); });
+}
+swipe($('#favCan'),()=>setFav(favIdx+1,1),()=>setFav(favIdx-1,-1),()=>openDetail(FAV[favIdx].id));
+
+/* ================= CATÁLOGO ================= */
+let curFilter='all';
+function setFilter(f){
+  curFilter=f;
+  $$('#filters .filter').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===f));
+  const cards=$$('#grid .card'), match=c=>f==='all'||(f==='fav'?c.dataset.fav==='1':c.dataset.line===f);
+  const n=cards.filter(match).length;
+  $('#count').textContent=`${n} ${n===1?'produto':'produtos'}${f==='fav'?' · seleção “Os preferidos dos nossos fãs”':f!=='all'?' · '+LINES[f].name:''}`;
+  const t=(f==='all'||f==='fav')?LINES.energy.theme:LINES[f].theme;
+  applyTheme($('#produtos'),t,.8); if(activeKey==='cat') setChrome(t,'cat'+f);
+  if(anim()&&window.Flip){
+    const st=Flip.getState(cards);
+    cards.forEach(c=>c.style.display=match(c)?'':'none');
+    Flip.from(st,{duration:.7,ease:'power3.inOut',scale:true,absolute:true,stagger:.015,
+      onEnter:e=>gsap.fromTo(e,{opacity:0,scale:.85},{opacity:1,scale:1,duration:.55,delay:.15}),
+      onLeave:e=>gsap.to(e,{opacity:0,scale:.85,duration:.35})});
+  } else cards.forEach(c=>c.style.display=match(c)?'':'none');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');b&&setFilter(b.dataset.filter)});
+// tilt
+$('#grid').addEventListener('pointermove',e=>{ if(reduced||e.pointerType!=='mouse') return; const c=e.target.closest('.card'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg'); c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg'); });
+$('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card'); if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+
+/* ================= UNIVERSO ================= */
+$('#uniTabs').addEventListener('click',e=>{const b=e.target.closest('[data-uni]'); if(!b) return; const k=b.dataset.uni;
+  $$('#uniTabs .filter').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#uniGrid .ucard').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k));
+  if(anim()) gsap.fromTo('#uniGrid .ucard:not(.hide)',{y:24,opacity:0},{y:0,opacity:1,stagger:.06,duration:.6,ease:'power3.out'});
+});
+
+/* ================= DETALHE ================= */
+const sheet=$('#sheet'); let curId=null, lastFocus=null;
+function fillDetail(p){
+  const L=LINES[p.line];
+  $('#shLine').style.setProperty('--sw',p.theme.accent); $('#shLine span').textContent=L.name+(p.fav?' · ★ Favorito dos fãs':'');
+  $('#shName').textContent=p.short; $('#shGhost').textContent=p.short;
+  $('#shOff').textContent='Nome no catálogo oficial: '+p.full+(p.warn?' — '+p.warn:'');
+  const d=$('#shDesc'); d.textContent=p.desc||'Descrição oficial a importar da página do produto.'; d.classList.toggle('pending',!p.desc);
+  const f=p.facts||[['Calorias',null],['Cafeína',null],['Açúcares totais',null],['Volume',null]];
+  $('#shFacts').innerHTML=f.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'na'}">${v||'a importar da página oficial'}</dd></div>`).join('');
+  $('#shFnote').textContent=p.fnote||'Sem dados conferidos neste protótipo. Importar somente da página oficial do produto.';
+  $('#shIngr').textContent=p.ingr||'A importar da página oficial ou do rótulo.';
+  $('#shOfficial').href=p.url;
+  $('#shMoreT').textContent='Mais da linha '+L.name;
+  $('#shRow').innerHTML=P.filter(x=>x.line===p.line).map(x=>`<button data-detail="${x.id}" aria-label="${x.full}" ${x.id===p.id?'aria-current="true"':''}>${can(x,{stamp:false})}</button>`).join('');
+  $('#shCan').innerHTML=can(p);
+  applyTheme(sheet,p.theme,curId?.7:0);
+}
+function openDetail(id,dir=0){
+  const p=BY[id]; if(!p) return;
+  const wasOpen=!sheet.hidden;
+  if(!wasOpen){ lastFocus=document.activeElement; }
+  fillDetail(p); curId=id;
+  try{history.replaceState(null,'','#produto/'+id)}catch(_){}
+  if(!wasOpen){
+    sheet.hidden=false; vp.classList.add('locked');
+    if(anim()){
+      const tl=gsap.timeline();
+      tl.fromTo('.sh-backdrop',{opacity:0},{opacity:1,duration:.3});
+      if(narrow()) tl.fromTo('#shPanel',{yPercent:100},{yPercent:0,duration:.7,ease:'expo.out'},0);
+      else tl.fromTo('#shPanel',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:.8,ease:'expo.inOut'},0);
+      tl.fromTo('#shCan',{yPercent:30,rotate:18,opacity:0},{yPercent:0,rotate:-4,opacity:1,duration:1,ease:'expo.out'},.35)
+        .fromTo('#shInfo > *',{y:24,opacity:0},{y:0,opacity:1,stagger:.04,duration:.6,ease:'power3.out'},.4)
+        .fromTo('#shGhost',{opacity:0,xPercent:8},{opacity:1,xPercent:0,duration:1.2,ease:'expo.out'},.3);
+    } else { $('#shCan').style.transform='rotate(-4deg)'; }
+    setTimeout(()=>$('#shClose').focus(),30);
+  } else if(anim()){
+    gsap.fromTo('#shCan',{xPercent:40*(dir||1),rotate:16*(dir||1),opacity:0},{xPercent:0,rotate:-4,opacity:1,duration:.8,ease:'expo.out'});
+    gsap.fromTo('#shInfo > *',{y:14,opacity:0},{y:0,opacity:1,stagger:.03,duration:.45,ease:'power3.out'});
+    $('#shInfo').scrollTop=0; $('#shPanel').scrollTop=0;
+  }
+}
+function closeDetail(){
+  if(sheet.hidden) return;
+  const done=()=>{sheet.hidden=true;vp.classList.remove('locked');curId=null;G&&gsap.set(['#shPanel','.sh-backdrop'],{clearProps:'all'});lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});};
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+  if(anim()){
+    const tl=gsap.timeline({onComplete:done});
+    tl.to('.sh-backdrop',{opacity:0,duration:.35},0);
+    if(narrow()) tl.to('#shPanel',{yPercent:100,duration:.45,ease:'power3.in'},0);
+    else tl.to('#shPanel',{clipPath:'inset(0 0 0 100%)',duration:.55,ease:'expo.inOut'},0);
+  } else done();
+}
+const step=d=>{const i=P.findIndex(p=>p.id===curId);openDetail(P[(i+d+P.length)%P.length].id,d)};
+$('#shClose').onclick=closeDetail; $('.sh-backdrop').onclick=closeDetail;
+$('#shPrev').onclick=()=>step(-1); $('#shNext').onclick=()=>step(1);
+swipe($('#shVisual'),()=>step(1),()=>step(-1));
+sheet.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDetail();return}
+  if(e.key==='Tab'){const f=$$('button,a[href]',sheet).filter(x=>x.offsetParent!==null); const a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+
+/* ================= NAVEGAÇÃO ================= */
+function goTo(sel){
+  let el=typeof sel==='string'?$(sel):sel; if(!el) return;
+  if(el.parentElement&&el.parentElement.classList.contains('pin-spacer')) el=el.parentElement;
+  const top=el.getBoundingClientRect().top-vp.getBoundingClientRect().top+vp.scrollTop;
+  vp.scrollTo({top,behavior:reduced?'auto':'smooth'});
+}
+const menu=$('#menu');
+function openMenu(){menu.classList.add('open');$('#openMenu').setAttribute('aria-expanded','true');setTimeout(()=>menu.querySelector('a').focus(),60)}
+function closeMenu(){if(!menu.classList.contains('open'))return;menu.classList.remove('open');$('#openMenu').setAttribute('aria-expanded','false')}
+$('#openMenu').onclick=openMenu; $('#closeMenu').onclick=()=>{closeMenu();$('#openMenu').focus()};
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('#openMenu').focus()}});
+device.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(a){e.preventDefault();closeMenu();closeDetail();goTo(a.getAttribute('href'));return}
+  const d=e.target.closest('[data-detail]'); if(d&&!d.closest('#favCan')){openDetail(d.dataset.detail);return}
+  const g=e.target.closest('[data-goline]'); if(g){closeMenu();goTo('#linha-'+g.dataset.goline);return}
+  const fg=e.target.closest('[data-filter-go]'); if(fg){closeMenu();setFilter(fg.dataset.filterGo);goTo('#produtos');return}
+  if(e.target.closest('[data-fav]')){const i=+e.target.closest('[data-fav]').dataset.fav;setFav(i,i>favIdx?1:-1)}
+});
+$('#surprise').onclick=()=>{let p;do{p=P[Math.floor(Math.random()*P.length)]}while(p.id===curId);openDetail(p.id)};
+
+/* ================= CHROME POR SEÇÃO ================= */
+let activeKey='';
+function themeFor(sec){
+  const k=sec.dataset.theme;
+  if(k==='fav') return [FAV[Math.max(favIdx,0)].theme,'fav'+favIdx];
+  if(k==='cat') return [(curFilter==='all'||curFilter==='fav')?LINES.energy.theme:LINES[curFilter].theme,'cat'+curFilter];
+  if(k&&k.startsWith('line:')) return [LINES[k.slice(5)].theme,k];
+  return [LINES.energy.theme,'energy'];
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ const s=e.target; activeKey=s.dataset.theme.split(':')[0]; const [t,k]=themeFor(s); setChrome(t,k);
+  $$('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(s.id==='produtos'?'produtos':s.closest('#linhas,.band')||s.id==='linhas'?'linhas':s.id==='universo'?'universo':s.id==='inicio'?'inicio':'')));}})},{root:vp,rootMargin:'0px 0px -94% 0px'});
+$$('[data-theme]').forEach(s=>io.observe(s));
+const hdr=$('#hdr'), prog=$('#prog');
+vp.addEventListener('scroll',()=>{const st=vp.scrollTop;hdr.classList.toggle('solid',st>40);prog.style.transform=`scaleX(${st/Math.max(1,vp.scrollHeight-vp.clientHeight)})`},{passive:true});
+
+/* ================= HERO: surpresa ================= */
+const heroCan=$('#heroCan');
+function burst(){
+  const r=heroCan.getBoundingClientRect(), d=device.getBoundingClientRect(), cx=r.left-d.left+r.width/2, cy=r.top-d.top+r.height*.28;
+  if(!anim()){ return; }
+  gsap.fromTo('#heroTilt',{rotate:-7},{keyframes:[{rotate:-13,duration:.06},{rotate:-1,duration:.08},{rotate:-11,duration:.07},{rotate:-7,duration:.1}]});
+  const pop=document.createElement('span'); pop.className='pop'; pop.textContent=['Pssst!','Crack!','Bora!'][Math.floor(Math.random()*3)];
+  pop.style.left=cx+'px'; pop.style.top=cy+'px'; device.appendChild(pop);
+  gsap.fromTo(pop,{xPercent:-50,yPercent:-50,scale:.2,rotate:-12,opacity:1},{scale:1.2,y:-110,rotate:-6,duration:.7,ease:'back.out(2)',onComplete:()=>gsap.to(pop,{opacity:0,y:-150,duration:.35,onComplete:()=>pop.remove()})});
+  for(let i=0;i<26;i++){const s=document.createElement('i');s.className='spark';const sz=4+Math.random()*12;s.style.cssText=`left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px`;device.appendChild(s);
+    const a=Math.random()*Math.PI*2, rr=80+Math.random()*220;
+    gsap.fromTo(s,{x:0,y:0,opacity:1},{x:Math.cos(a)*rr,y:Math.sin(a)*rr-60,opacity:0,scale:.2,duration:.9+Math.random()*.7,ease:'expo.out',onComplete:()=>s.remove()});}
+  gsap.fromTo('.shock',{scale:.3,opacity:1},{scale:1.5,opacity:0,duration:1,ease:'power2.out'});
+}
+heroCan.addEventListener('click',burst);
+heroCan.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst()}});
+
+/* ================= CURSOR ================= */
+const cur=$('#cur'); let qx,qy;
+if(G){qx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'});qy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});}
+device.addEventListener('pointermove',e=>{
+  if(!G||e.pointerType!=='mouse'||reduced||html.classList.contains('m-frame')) return;
+  const d=device.getBoundingClientRect(); qx(e.clientX-d.left); qy(e.clientY-d.top); cur.style.opacity=1;
+  cur.classList.toggle('big',!!e.target.closest('[data-cursor],#favCan'));
+});
+device.addEventListener('pointerleave',()=>cur.style.opacity=0);
+
+/* ================= MOVIMENTO (GSAP) ================= */
+let ctx=null, tiltX, tiltR;
+function intro(){
+  if(!anim()) return;
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('.hero-title .ln>span',{yPercent:115,duration:1.2,stagger:.09})
+    .from('.hero-can .can-in',{yPercent:-130,rotate:-30,opacity:0,duration:1.3,ease:'back.out(1.3)'},.2)
+    .fromTo('.shock',{scale:.2,opacity:1},{scale:1.5,opacity:0,duration:1.1,ease:'power2.out'},'-=.7')
+    .from('.hero .glow',{opacity:0,scale:.6,duration:1.6},'<')
+    .from('.hero-meta>*,.hero-side,.hero-hint',{y:26,opacity:0,stagger:.07,duration:.9},'-=1')
+    .from('#hdr',{y:-40,opacity:0,duration:.9},'-=1');
+}
+function build(){
+  if(ctx){ctx.revert();ctx=null}
+  if(!G) return;
+  ScrollTrigger.defaults({scroller:vp});
+  if(reduced){ ScrollTrigger.refresh(); return; }
+  const N=narrow();
+  ctx=gsap.context(()=>{
+    // flutuação idle + inclinação pelo cursor
+    gsap.to('.can-float',{y:-14,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+    tiltX=gsap.quickTo('#heroTilt','x',{duration:.8,ease:'power3'}); tiltR=gsap.quickTo('#heroTilt','rotationY',{duration:.8,ease:'power3'});
+    // abertura: parallax
+    gsap.timeline({scrollTrigger:{trigger:'#inicio',start:'top top',end:'bottom top',scrub:.6}})
+      .to('#heroCan',{yPercent:-16,rotate:16,scale:.84},0)
+      .to('.hero-title .ln:nth-child(1)',{xPercent:-16},0)
+      .to('.hero-title .ln:nth-child(2)',{xPercent:12},0)
+      .to('.hero-title .ln:nth-child(3)',{xPercent:-7},0)
+      .to('.hero .glow',{scale:1.5,opacity:.85},0)
+      .to('.hero-meta,.hero-side,.hero-hint',{opacity:0,y:-40},0);
+    // transição de universo: seção fixada
+    gsap.timeline({scrollTrigger:{trigger:'#manifesto',start:'top top',end:'+=170%',scrub:.5,pin:true,anticipatePin:1}})
+      .from('.mani-words span',{opacity:.06,yPercent:45,scale:.85,stagger:.5,duration:1,ease:'power2.out'})
+      .from('.mani-sub',{opacity:0,y:20,duration:.6},'-=.4')
+      .to('#manifesto',{'--bg':'#8BEA1F','--fg':'#050605','--accent':'#050605',duration:1.1,ease:'none'},'+=.1');
+    // favoritos: entrada
+    gsap.from('#favoritos .h2,#favoritos .eyebrow',{y:50,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#favoritos',start:'top 70%'}});
+    gsap.from('#favCan',{yPercent:20,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#favoritos',start:'top 60%'}});
+    // linhas
+    gsap.from('#lineNav button',{y:40,opacity:0,stagger:.08,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'#lineNav',start:'top 85%'}});
+    $$('.band').forEach(b=>{
+      gsap.from(b.querySelectorAll('.fan-c'),{yPercent:70,opacity:0,stagger:.07,duration:1.1,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:b,start:N?'top 75%':'top 60%'}});
+      gsap.from(b.querySelectorAll('.band-txt>*'),{y:40,opacity:0,stagger:.07,duration:.9,ease:'expo.out',scrollTrigger:{trigger:b,start:'top 65%'}});
+      gsap.fromTo(b.querySelector('.band-name'),{xPercent:N?0:6},{xPercent:N?0:-6,ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.fromTo(b.querySelector('.fan'),{yPercent:10},{yPercent:-8,ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.fromTo(b.querySelector('.deco'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    // catálogo
+    ScrollTrigger.batch('#grid .card',{start:'top 92%',once:true,onEnter:els=>gsap.from(els,{y:50,opacity:0,stagger:.05,duration:.8,ease:'expo.out',clearProps:'transform,opacity'})});
+    // universo + fim
+    ScrollTrigger.batch('#uniGrid .ucard',{start:'top 90%',once:true,onEnter:els=>gsap.from(els,{y:50,opacity:0,stagger:.08,duration:.9,ease:'expo.out',clearProps:'transform,opacity'})});
+    gsap.from('#fim h2',{y:60,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#fim',start:'top 65%'}});
+    gsap.fromTo('.foot-big',{xPercent:8},{xPercent:-4,ease:'none',scrollTrigger:{trigger:'.foot',start:'top bottom',end:'bottom bottom',scrub:true}});
+  },device);
+  ScrollTrigger.refresh();
+}
+device.addEventListener('pointermove',e=>{
+  if(!tiltX||reduced||e.pointerType!=='mouse') return;
+  const d=device.getBoundingClientRect(); const nx=(e.clientX-d.left)/d.width-.5;
+  tiltX(nx*40); tiltR(nx*24);
+});
+
+/* ================= BARRA DO PROTÓTIPO ================= */
+function relayout(){ setVH(); requestAnimationFrame(()=>{ build(); }); }
+$('#vDesk').onclick=()=>{html.classList.remove('m-frame');$('#vDesk').setAttribute('aria-pressed','true');$('#vMob').setAttribute('aria-pressed','false');relayout()};
+$('#vMob').onclick=()=>{html.classList.add('m-frame');$('#vMob').setAttribute('aria-pressed','true');$('#vDesk').setAttribute('aria-pressed','false');relayout()};
+$('#tNotes').onclick=e=>{const on=html.classList.toggle('notes');e.currentTarget.setAttribute('aria-pressed',on)};
+$('#tMotion').onclick=e=>{reduced=!reduced;html.classList.toggle('reduced',reduced);e.currentTarget.setAttribute('aria-pressed',reduced);
+  if(G){gsap.set('.can-float,#heroTilt,#heroCan',{clearProps:'all'});tiltX=tiltR=null;} build();};
+$('#tMotion').setAttribute('aria-pressed',reduced);
+const ficha=$('#ficha');
+$('#tFicha').onclick=()=>{ficha.classList.toggle('open');ficha.classList.contains('open')&&ficha.focus()};
+$('#fichaX').onclick=()=>ficha.classList.remove('open');
+const toggleBar=()=>{html.classList.toggle('bar-hidden');relayout()};
+$('#tBar').onclick=toggleBar; $('#showBar').onclick=toggleBar;
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')) return;
+  if((e.key==='h'||e.key==='H')&&!e.metaKey&&!e.ctrlKey) toggleBar();
+  if(e.key==='Escape'&&ficha.classList.contains('open')) ficha.classList.remove('open');
+});
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(relayout,180)});
+
+/* ================= INÍCIO ================= */
+setFav(0); setFilter('all');
+build(); intro();
+const m=location.hash.match(/^#produto\/(.+)$/); if(m&&BY[decodeURIComponent(m[1])]) setTimeout(()=>openDetail(decodeURIComponent(m[1])),400);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>G&&ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
