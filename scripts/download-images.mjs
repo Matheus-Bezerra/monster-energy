@@ -43,6 +43,7 @@ const argVal = (k) => {
 const fromDir = argVal("--from-dir");
 const manualSource = argVal("--source") ?? "arquivo enviado por Matheus";
 const only = argVal("--only")?.split(",");
+const removeBg = args.includes("--remove-white-bg");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);
@@ -151,6 +152,49 @@ async function get(url, as = "text") {
 }
 
 /* ---------- processamento ---------- */
+/**
+ * --remove-white-bg (decisão de Matheus, 10/12/2026: fotos com fundo branco sólido).
+ * Torna transparente só o branco CONECTADO às bordas da imagem (área externa à lata),
+ * com borda suavizada. Não recolore nem altera o rótulo.
+ */
+async function removeWhiteBackground(buf, { tol = 18, feather = 1.2 } = {}) {
+  const img = sharp(buf).removeAlpha();
+  const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels: C } = info;
+  const bg = new Uint8Array(W * H); // 1 = fundo
+  const isWhite = (i) => {
+    const o = i * C;
+    return 255 - data[o] <= tol && 255 - data[o + 1] <= tol && 255 - data[o + 2] <= tol;
+  };
+  const stack = [];
+  for (let x = 0; x < W; x++) stack.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) stack.push(y * W, y * W + W - 1);
+  while (stack.length) {
+    const i = stack.pop();
+    if (bg[i] || !isWhite(i)) continue;
+    bg[i] = 1;
+    const x = i % W,
+      y = (i / W) | 0;
+    if (x > 0) stack.push(i - 1);
+    if (x < W - 1) stack.push(i + 1);
+    if (y > 0) stack.push(i - W);
+    if (y < H - 1) stack.push(i + W);
+  }
+  const alpha = Buffer.alloc(W * H);
+  for (let i = 0; i < W * H; i++) alpha[i] = bg[i] ? 0 : 255;
+  const mask = await sharp(alpha, { raw: { width: W, height: H, channels: 1 } })
+    .blur(feather)
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  if (mask.info.channels !== 1 || mask.data.length !== W * H) throw new Error("máscara inválida");
+  // Erode levemente o halo claro: alfa < 255 só na borda.
+  return sharp(data, { raw: { width: W, height: H, channels: C } })
+    .joinChannel(mask.data, { raw: { width: W, height: H, channels: 1 } })
+    .png()
+    .toBuffer();
+}
+
 const extFromType = (type, url) => {
   if (/png/.test(type)) return "png";
   if (/webp/.test(type)) return "webp";
@@ -167,10 +211,15 @@ async function processImage(product, buf, ext) {
   const meta = await sharp(buf).metadata();
   const stats = await sharp(buf).stats();
   const alpha = Boolean(meta.hasAlpha) && !stats.isOpaque;
-  const widths = WIDTHS.filter((w) => w <= meta.width);
-  if (widths.length === 0) widths.push(meta.width);
+  // Tratamento além de redimensionar/comprimir: recorte da margem uniforme
+  // em volta da lata (cor do canto superior esquerdo). O arquivo original fica intacto.
+  const trimmed = await sharp(buf).trim({ threshold: 12 }).toBuffer();
+  const source = removeBg && !alpha ? await removeWhiteBackground(trimmed) : trimmed;
+  const { data: cropped, info } = await sharp(source).toBuffer({ resolveWithObject: true });
+  const widths = WIDTHS.filter((w) => w <= info.width);
+  if (widths.length === 0) widths.push(info.width);
   for (const w of widths) {
-    const pipeline = () => sharp(buf).resize({ width: w, withoutEnlargement: true });
+    const pipeline = () => sharp(cropped).resize({ width: w, withoutEnlargement: true });
     await pipeline()
       .webp({ quality: 82, alphaQuality: 90 })
       .toFile(path.join(OUT_DIR, `${product.id}-${w}.webp`));
@@ -178,7 +227,16 @@ async function processImage(product, buf, ext) {
       .avif({ quality: 55 })
       .toFile(path.join(OUT_DIR, `${product.id}-${w}.avif`));
   }
-  return { width: meta.width, height: meta.height, alpha, widths, file: `${product.id}.${ext}` };
+  return {
+    treatment: removeBg && !alpha ? "recorte + fundo branco removido" : "recorte",
+    width: info.width,
+    height: info.height,
+    originalWidth: meta.width,
+    originalHeight: meta.height,
+    alpha,
+    widths,
+    file: `${product.id}.${ext}`,
+  };
 }
 
 /* ---------- saída ---------- */
@@ -193,7 +251,7 @@ async function writeOutputs(results) {
     .map((r) => {
       const max = Math.max(...r.widths);
       const h = Math.round((r.height * max) / r.width);
-      return `  "${r.id}": {\n    src: "/img/products/${r.id}-${max}.webp",\n    width: ${max},\n    height: ${h},\n    alt: ${JSON.stringify(`Lata de ${r.full}`)},\n    widths: [${r.widths.join(", ")}],\n    alpha: ${r.alpha},\n  },`;
+      return `  "${r.id}": {\n    src: "/img/products/${r.id}-${max}.webp",\n    width: ${max},\n    height: ${h},\n    alt: ${JSON.stringify(`Lata de ${r.full}`)},\n    widths: [${r.widths.join(", ")}],\n    alpha: ${r.alpha || /removido/.test(r.treatment ?? "")},\n  },`;
     })
     .join("\n");
   await writeFile(
@@ -204,7 +262,7 @@ async function writeOutputs(results) {
   const rows = Object.values(all)
     .map(
       (r) =>
-        `| ${r.full} | ${r.page ?? "—"} | ${r.imageUrl ?? r.source ?? "—"} | ${r.date ?? "—"} | ${r.status === "ok" ? `${r.width}×${r.height}${r.alpha ? " · transparente" : " · fundo sólido"}` : r.status} |`,
+        `| ${r.full} | ${r.page ?? "—"} | ${[r.source, r.imageUrl].filter(Boolean).join(" · ") || "—"} | ${r.date ?? "—"} | ${r.status === "ok" ? `${r.originalWidth ?? r.width}×${r.originalHeight ?? r.height} (recorte ${r.width}×${r.height})${r.alpha ? " · transparente" : " · fundo sólido"}${r.treatment ? ` · ${r.treatment}` : ""}` : r.status} |`,
     )
     .join("\n");
   const credits = `# Créditos e origem das imagens
@@ -212,7 +270,7 @@ async function writeOutputs(results) {
 Projeto conceitual independente para estudo e portfólio. Não possui vínculo ou aprovação da Monster Energy.
 As fotos das latas pertencem aos respectivos titulares. Uso provisório no protótipo de portfólio:
 **permissão de uso ainda a verificar antes de qualquer publicação** (site em \`noindex\`).
-Nenhuma foto foi alterada: só recorte, redimensionamento e compressão.
+Tratamento: recorte da margem, redimensionamento e compressão. Nas fotos marcadas \"fundo branco removido\",\no branco externo à lata virou transparente (decisão de Matheus, 10/12/2026). Rótulos não foram alterados.\nO arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 
 ## Latas
 
@@ -234,12 +292,15 @@ async function main() {
 
   if (fromDir) {
     const files = await readdir(fromDir);
+    // Origem por arquivo (opcional): <pasta>/sources.json { id: { source, page, imageUrl } }
+    const sources = files.includes("sources.json")
+      ? JSON.parse(await readFile(path.join(fromDir, "sources.json"), "utf8"))
+      : {};
     for (const p of products) {
       const f = files.find((x) => new RegExp(`^${p.id}\\.(png|webp|jpe?g|avif)$`, "i").test(x));
-      if (!f) {
-        results.push({ id: p.id, full: p.full, status: "sem arquivo enviado" });
-        continue;
-      }
+      // Sem arquivo: mantém o que já estiver registrado para o produto.
+      if (!f) continue;
+      const origin = sources[p.id] ?? {};
       const buf = await readFile(path.join(fromDir, f));
       const ext = f.split(".").pop().toLowerCase().replace("jpeg", "jpg");
       const info = await processImage(p, buf, ext);
@@ -247,7 +308,9 @@ async function main() {
         id: p.id,
         full: p.full,
         status: "ok",
-        source: manualSource,
+        source: origin.source ?? manualSource,
+        page: origin.page,
+        imageUrl: origin.imageUrl,
         date: today,
         ...info,
       });

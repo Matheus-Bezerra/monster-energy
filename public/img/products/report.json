@@ -2,7 +2,286 @@
   "original-green": {
     "id": "original-green",
     "full": "Monster Energy Original Green",
-    "page": "https://www.monsterenergy.com/pt-br/energy-drinks/monster-energy/monster-energy-original/",
-    "status": "bloqueado (403/429/captcha)"
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Original 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-original-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/264358/176743.jpg?v=638901888164130000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 286,
+    "height": 716,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      286
+    ],
+    "file": "original-green.jpg"
+  },
+  "zero-sugar": {
+    "id": "zero-sugar",
+    "full": "Monster Energy Zero Sugar",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Zero Açúcar 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-zero-acucar-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/264346/176732.jpg?v=638901844310200000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 286,
+    "height": 715,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      286
+    ],
+    "file": "zero-sugar.jpg"
+  },
+  "absolutely-zero": {
+    "id": "absolutely-zero",
+    "full": "Monster Energy Absolutely Zero",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Absolutely Zero 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-lata-monster-energy-absolutely-zero-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/270093/184170.jpg?v=638966408504600000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 304,
+    "height": 717,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      304
+    ],
+    "file": "absolutely-zero.jpg"
+  },
+  "ultra-white": {
+    "id": "ultra-white",
+    "full": "Monster Energy Ultra White",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Zero Ultra 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-ultra-sem-acucar-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/264360/176746.jpg?v=638901910240730000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 282,
+    "height": 717,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      282
+    ],
+    "file": "ultra-white.jpg"
+  },
+  "ultra-violet": {
+    "id": "ultra-violet",
+    "full": "Monster Energy Ultra Violet",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Ultra Violet 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-ultra-violet-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/271868/187481.jpg?v=638981413626900000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 288,
+    "height": 679,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      288
+    ],
+    "file": "ultra-violet.jpg"
+  },
+  "ultra-watermelon": {
+    "id": "ultra-watermelon",
+    "full": "Monster Energy Ultra Watermelon",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Monster Ultra Watermelon Zero Açúcar 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-monster-ultra-watermelon-zero-acucar-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/1129384/821322---Energetico-Monster-Ultra-Watermelon-Zero-Acucar-473ml-1.jpg?v=638279065351800000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 358,
+    "height": 901,
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "alpha": false,
+    "widths": [
+      358
+    ],
+    "file": "ultra-watermelon.jpg"
+  },
+  "ultra-peachy-keen": {
+    "id": "ultra-peachy-keen",
+    "full": "Monster Energy Ultra Peachy Keen",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Ultra Peachy Keen 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-lata-monster-energy-ultra-peachy-keen-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/269060/184169.jpg?v=638959505615230000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 286,
+    "height": 750,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      286
+    ],
+    "file": "ultra-peachy-keen.jpg"
+  },
+  "fiesta-mango": {
+    "id": "fiesta-mango",
+    "full": "Fiesta Mango",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Ultra Fiesta Mango 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-ultra-fiesta-mango-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/270094/184171.jpg?v=638966408637430000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 293,
+    "height": 731,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      293
+    ],
+    "file": "fiesta-mango.jpg"
+  },
+  "strawberry-dreams": {
+    "id": "strawberry-dreams",
+    "full": "Strawberry Dreams",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Ultra Strawberry Dreams Sem Açúcar 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-ultra-strawberry-dreams-sem-acucar-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/281626/198488.png?v=639160819666570000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 278,
+    "height": 699,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      278
+    ],
+    "file": "strawberry-dreams.png"
+  },
+  "pacific-punch": {
+    "id": "pacific-punch",
+    "full": "Monster Energy Juice Pacific Punch",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Monster Juice Pacific Punch 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-monster-juice-pacific-punch-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/1113988/816167---Energetico-Juice-Monster-Pacific-Punch-473ml-1.jpg?v=638243039103500000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 358,
+    "height": 900,
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "alpha": false,
+    "widths": [
+      358
+    ],
+    "file": "pacific-punch.jpg"
+  },
+  "mango-loco": {
+    "id": "mango-loco",
+    "full": "Monster Energy Juice Mango Loco",
+    "status": "ok",
+    "source": "packshot da loja www.drogal.com.br (“Energético Monster Energy Juice Mango Loco 473ml”)",
+    "page": "https://www.drogal.com.br/energetico-monster-energy-juice-mango-loco-473ml/p",
+    "imageUrl": "https://drogal.vteximg.com.br/arquivos/ids/264359/176745.jpg?v=638901904880900000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 286,
+    "height": 714,
+    "originalWidth": 800,
+    "originalHeight": 800,
+    "alpha": false,
+    "widths": [
+      286
+    ],
+    "file": "mango-loco.jpg"
+  },
+  "khaotic": {
+    "id": "khaotic",
+    "full": "Monster Energy Juice Khaotic",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Juice Monster Khaotic Tropical Orange 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-juice-monster-khaotic-tropical-orange-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/1167982/828360---Energetico-Juice-Monster-Khaotic-Tropical-Orange-473ml-1.jpg?v=638319589995370000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 346,
+    "height": 897,
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "alpha": false,
+    "widths": [
+      346
+    ],
+    "file": "khaotic.jpg"
+  },
+  "pipeline-punch": {
+    "id": "pipeline-punch",
+    "full": "Monster Energy Juice Pipeline Punch",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Juice Monster Pipeline Punch 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-juice-monster-pipeline-punch-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/1208789/844691-Energetico-Juice-Monster-Pipeline-Punch-473ml_0000_7898938890045_99_6_1200_72_SRGB.jpg?v=638415431815400000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 239,
+    "height": 629,
+    "originalWidth": 700,
+    "originalHeight": 700,
+    "alpha": false,
+    "widths": [
+      239
+    ],
+    "file": "pipeline-punch.jpg"
+  },
+  "rio-punch": {
+    "id": "rio-punch",
+    "full": "Monster Energy Juice Rio Punch",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Monster Energy Rio Punch 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-monster-energy-rio-punch-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/1709231/901946.jpg?v=639002023803500000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 426,
+    "height": 1071,
+    "originalWidth": 1200,
+    "originalHeight": 1200,
+    "alpha": false,
+    "widths": [
+      426
+    ],
+    "file": "rio-punch.jpg"
+  },
+  "ice-tea-limao": {
+    "id": "ice-tea-limao",
+    "full": "Monster Energy Dragon Ice Tea Limão",
+    "status": "ok",
+    "source": "packshot da loja www.drogariaspacheco.com.br (“Energético Monster Dragon Ice Tea Lemon 473ml”)",
+    "page": "https://www.drogariaspacheco.com.br/energetico-monster-dragon-ice-tea-lemon-473ml/p",
+    "imageUrl": "https://drogariaspacheco.vteximg.com.br/arquivos/ids/630281/Energetico-Monster-Dragon-Ice-Tea-Lemon-473ml-Pacheco-714143.jpg?v=637293312515130000",
+    "date": "2026-12-10",
+    "treatment": "recorte + fundo branco removido",
+    "width": 400,
+    "height": 934,
+    "originalWidth": 1000,
+    "originalHeight": 1000,
+    "alpha": false,
+    "widths": [
+      400
+    ],
+    "file": "ice-tea-limao.jpg"
   }
 }
