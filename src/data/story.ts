@@ -27,7 +27,7 @@ export type Scene = {
 export const SCENES: readonly Scene[] = [
   { id: "inicio", label: "Início", nav: "inicio", built: true, slice: "F4" },
   { id: "original", label: "Capítulo Original", nav: "inicio", built: true, slice: "F5" },
-  { id: "raio-x", label: "Raio-X", nav: "inicio", built: false, slice: "F6" },
+  { id: "raio-x", label: "Raio-X", nav: "inicio", built: true, slice: "F6" },
   { id: "linhas", label: "Linhas", nav: "linhas", built: true, slice: "F7" },
   { id: "dragon-tea", label: "Dragon Tea", nav: "linhas", built: false, slice: "F9" },
   { id: "favoritos", label: "Favoritos", nav: null, built: true, slice: "F10" },
@@ -58,4 +58,10 @@ export const CHAPTER = {
   pinMobile: 150,
   /** Rotação final da lata no capítulo (graus). */
   spin: 15,
+} as const;
+
+/** Raio-X (F6): extensão do pin, em % da altura da tela. Compartilhada pela cena e pelo CanStage. */
+export const XRAY = {
+  pinDesktop: 130,
+  pinMobile: 110,
 } as const;

@@ -188,7 +188,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F4c Hero com seletor · troca animada | F4b | 🔵 |
 | F4d Hero com seletor · contrato com a rolagem | F4c | 🔵 |
 | F5 CanStage + capítulo Original (lê `selectedId`) | F4d | 🔵 |
-| F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | ⬜ |
+| F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | 🔵 |
 | F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | ⬜ |
 | F8 Explorador de linhas (mobile) | F7 | ⬜ |
 | F9 Momento Dragon Tea | F1 (F2 ideal) | ⬜ |
@@ -268,6 +268,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** dados de `products.ts` (só conferidos) com linhas-guia animadas e nota de fonte.
 - **Arquivos:** `src/components/CanXray.tsx` (novo), `src/data/products.ts` (leitura).
 - **Pronto quando:** nenhum número fora dos dados; leitura linear para leitor de tela.
+- **Feito (10/12/2026):** `Xray.tsx` (`#raio-x`, fixada: 130 % desktop, 110 % mobile; `XRAY` em `story.ts`, textos em `copy.ts`). Mostra só fatos com valor da lata do `selectedId` (`xrayProductFor`), acento da lata sobre fundo escuro (contraste ≥ 8:1 nas 4 latas), nota com a data de `verifiedAt`. Desktop: lata ao centro, 2 dados de cada lado com linha-guia até a lata; mobile: lata no topo e lista 2×2 com tique vertical. Sem contagem animada (nenhum número é interpolado). O `CanStage` ganhou as fases: capítulo (giro) → viagem até a âncora `raio-x` enquanto o capítulo sai → sobe e desce → sai para cima aos 80 % do pin (a F7 a recebe). **Mudança:** a saída para cima da F5 passou do fim do capítulo para o fim do Raio-X. Testado em 1920×929 e iframe 390×844. **Não testado:** movimento reduzido no navegador, 360×780, Safari/Android, Lighthouse. Ressalva: o stage mostra a lata do `selectedId`; se um dia um id sem dados entrar no seletor, o Raio-X mostra a Original Green mas o stage não troca (hoje inalcançável).
 
 ### F7 · Explorador de linhas (desktop)
 - **Objetivo:** substituir LinesIntro + 4 LineBands por uma cena interativa.

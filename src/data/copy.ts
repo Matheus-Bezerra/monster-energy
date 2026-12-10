@@ -84,6 +84,15 @@ export const MANIFESTO = {
   sub: "Esporte, música e cultura de rua: o território onde a marca vive.",
 } as const;
 
+export const XRAY = {
+  eyebrow: "Raio-X",
+  title: "Os números da lata",
+  /** Nota de fonte: só o que a página oficial exibe. */
+  source: (date: string) => `Segundo a página oficial do produto, consultada em ${date}.`,
+  /** Lista de dados conferidos, para leitores de tela. */
+  listLabel: (name: string) => `Dados conferidos de ${name}`,
+} as const;
+
 export const FAVORITES = {
   eyebrow: (n: number) => `Seleção da marca · ${n} latas`,
   title: "Favoritos dos fãs",

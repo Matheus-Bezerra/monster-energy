@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { CHAPTER } from "@/data/story";
+import { CHAPTER, XRAY } from "@/data/story";
 import type { Product } from "@/data/types";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -19,7 +19,7 @@ type Pose = { x: number; y: number; scale: number };
  * Contrato: cada cena tem uma âncora (`CanAnchor`) com a lata estática. Com
  * movimento ligado, o stage esconde a lata da hero (crossfade nos primeiros
  * pixels de rolagem), esconde a do capítulo e conduz uma só imagem entre os
- * retângulos das âncoras. No fim do capítulo a lata sai para cima. Sem JS ou
+ * retângulos das âncoras (hero → capítulo Original → Raio-X). No fim do Raio-X a lata sai para cima. Sem JS ou
  * com movimento reduzido, a camada nunca aparece e cada âncora mostra a sua.
  * Decorativa (`aria-hidden`): a lata com `alt` está nas âncoras.
  */
@@ -39,7 +39,9 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           const chapter = document.getElementById("original");
           const heroFrame = hero?.querySelector<HTMLElement>("[data-can-frame]");
           const chapterAnchor = chapter?.querySelector<HTMLElement>('[data-can-anchor="original"]');
-          if (!stage || !can || !hero || !chapter || !heroFrame || !chapterAnchor) return;
+          const xray = document.getElementById("raio-x");
+          const xrayAnchor = xray?.querySelector<HTMLElement>('[data-can-anchor="raio-x"]');
+          if (!stage || !can || !hero || !chapter || !heroFrame || !chapterAnchor || !xray || !xrayAnchor) return;
 
           // A lata do capítulo é conduzida pelo stage enquanto o movimento estiver ligado.
           document.documentElement.setAttribute("data-can-stage", "");
@@ -49,18 +51,20 @@ export function CanStage({ products }: { products: readonly Product[] }) {
             const r = heroFrame.getBoundingClientRect();
             return { x: r.left + r.width / 2, y: r.top + r.height / 2, scale: 1 };
           };
-          // Âncora do capítulo medida dentro da seção: vale com a seção fixada (pin).
-          const chapterPose = (): Pose => {
-            const s = chapter.getBoundingClientRect();
-            const a = chapterAnchor.getBoundingClientRect();
+          // Âncora medida dentro da seção: vale com a seção fixada (pin).
+          const poseIn = (section: HTMLElement, anchor: HTMLElement): Pose => {
+            const sr = section.getBoundingClientRect();
+            const a = anchor.getBoundingClientRect();
             return {
-              x: a.left - s.left + a.width / 2,
-              y: a.top - s.top + a.height / 2,
-              scale: chapterAnchor.offsetHeight / can.offsetHeight,
+              x: a.left - sr.left + a.width / 2,
+              y: a.top - sr.top + a.height / 2,
+              scale: anchor.offsetHeight / can.offsetHeight,
             };
           };
-          // Posição da hero no fim da fase A: a seção entra, mas a lata mira onde ela ficará fixada.
-          const pin = () => (window.matchMedia(MQ.desktop).matches ? CHAPTER.pinDesktop : CHAPTER.pinMobile);
+          const chapterPose = (): Pose => poseIn(chapter, chapterAnchor);
+          const xrayPose = (): Pose => poseIn(xray, xrayAnchor);
+          const desktop = () => window.matchMedia(MQ.desktop).matches;
+          const pinPx = (pct: { d: number; m: number }) => (desktop() ? pct.d : pct.m) / 100 * window.innerHeight;
 
           // Fase A · rolagem da hero: a lata viaja da hero até a âncora do capítulo.
           gsap
@@ -94,44 +98,67 @@ export function CanStage({ products }: { products: readonly Product[] }) {
             .fromTo(stage, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, ease: "none" }, 0)
             .to(heroFrame, { autoAlpha: 0, duration: 0.04, ease: "none" }, 0);
 
-          // Fase B · capítulo fixado: a lata gira; no fim sai para cima.
-          // Valores de partida explícitos + immediateRender:false: a fase B não depende da A.
-          const exit = 0.8;
-          const hold = () => {
-            const c = chapterPose();
-            return { x: c.x, y: c.y, scale: c.scale };
-          };
+          // Fases B, C e D usam valores de partida explícitos + immediateRender:false:
+          // nenhuma depende de a anterior ter renderizado (recarregar no meio da página).
+          const at = (pose: () => Pose, dy = 0, k = 1) => ({
+            x: () => pose().x,
+            y: () => pose().y + dy,
+            scale: () => pose().scale * k,
+          });
+
+          // Fase B · capítulo fixado: a lata gira.
           gsap
             .timeline({
               defaults: { immediateRender: false },
               scrollTrigger: sceneTrigger({
                 trigger: chapter,
                 start: "top top",
-                end: () => `+=${(pin() / 100) * window.innerHeight}`,
+                end: () => `+=${pinPx({ d: CHAPTER.pinDesktop, m: CHAPTER.pinMobile })}`,
+                scrub: 0.6,
+              }),
+            })
+            .fromTo(can, { ...at(chapterPose), rotation: 0 }, { ...at(chapterPose), rotation: CHAPTER.spin, ease: "none" }, 0);
+
+          // Fase C · o capítulo sai e o Raio-X entra: a lata vai da âncora do capítulo à do Raio-X.
+          gsap
+            .timeline({
+              defaults: { immediateRender: false },
+              scrollTrigger: sceneTrigger({
+                trigger: xray,
+                start: "top bottom",
+                end: "top top",
                 scrub: 0.6,
               }),
             })
             .fromTo(
               can,
-              { x: () => hold().x, y: () => hold().y, scale: () => hold().scale, rotation: 0 },
-              {
-                x: () => hold().x,
-                y: () => hold().y,
-                scale: () => hold().scale,
-                rotation: CHAPTER.spin,
-                ease: "none",
-                duration: exit,
-              },
+              { ...at(chapterPose), rotation: CHAPTER.spin },
+              { ...at(xrayPose), rotation: 0, ease: "power1.inOut" },
               0,
-            )
+            );
+
+          // Fase D · Raio-X fixado: a lata sobe e desce devagar e, no fim, sai para cima (F7 a recebe).
+          const exit = 0.8;
+          const bob = desktop() ? -22 : -8;
+          gsap
+            .timeline({
+              defaults: { immediateRender: false },
+              scrollTrigger: sceneTrigger({
+                trigger: xray,
+                start: "top top",
+                end: () => `+=${pinPx({ d: XRAY.pinDesktop, m: XRAY.pinMobile })}`,
+                scrub: 0.6,
+              }),
+            })
+            .fromTo(can, { ...at(xrayPose), rotation: 0 }, { ...at(xrayPose, bob), rotation: -4, ease: "sine.inOut", duration: exit / 2 }, 0)
+            .fromTo(can, { ...at(xrayPose, bob), rotation: -4 }, { ...at(xrayPose), rotation: 0, ease: "sine.inOut", duration: exit / 2 }, exit / 2)
             .fromTo(
               can,
-              { x: () => hold().x, y: () => hold().y, scale: () => hold().scale, rotation: CHAPTER.spin },
+              { ...at(xrayPose), rotation: 0 },
               {
-                x: () => hold().x,
-                y: () => hold().y - window.innerHeight * 0.9,
-                scale: () => hold().scale * 0.7,
-                rotation: CHAPTER.spin + 25,
+                y: () => xrayPose().y - window.innerHeight * 0.9,
+                scale: () => xrayPose().scale * 0.7,
+                rotation: 25,
                 ease: "power2.in",
                 duration: 1 - exit,
               },

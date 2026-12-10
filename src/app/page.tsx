@@ -7,6 +7,7 @@ import { LineBand } from "@/components/LineBand";
 import { LinesIntro } from "@/components/LinesIntro";
 import { Manifesto } from "@/components/Manifesto";
 import { ProductGrid } from "@/components/ProductGrid";
+import { Xray } from "@/components/Xray";
 import { UniverseGrid } from "@/components/UniverseGrid";
 import { FAVORITE_IDS } from "@/data/favorites";
 import { LINES, LINE_ORDER } from "@/data/lines";
@@ -19,6 +20,7 @@ export default function Home() {
       <Intro />
       <Hero products={heroLineup()} />
       <Manifesto products={heroLineup()} />
+      <Xray products={heroLineup()} />
       <LinesIntro />
       {LINE_ORDER.map((id, i) => (
         <LineBand

@@ -228,6 +228,7 @@ html[data-intro="1"] .intro-ui {
 }
 
 /* CanStage (F5): com o stage ativo, a lata estática do capítulo fica oculta (o stage a conduz). */
-html[data-can-stage] [data-can-anchor="original"] > * {
+html[data-can-stage] [data-can-anchor="original"] > *,
+html[data-can-stage] [data-can-anchor="raio-x"] > * {
   visibility: hidden;
 }
