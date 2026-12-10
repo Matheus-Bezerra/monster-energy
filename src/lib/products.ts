@@ -1,4 +1,5 @@
 import { FAVORITE_IDS } from "@/data/favorites";
+import { HERO_LINEUP } from "@/data/hero-lineup";
 import { LINES, LINE_ORDER, lineByPath } from "@/data/lines";
 import { officialProductUrl } from "@/data/links";
 import { PRODUCTS } from "@/data/products";
@@ -12,6 +13,10 @@ export const isFavorite = (p: Product): boolean => FAVORITE_IDS.includes(p.id);
 
 export const favorites = (): Product[] =>
   FAVORITE_IDS.map((id) => BY_ID.get(id)).filter((p): p is Product => Boolean(p));
+
+/** Latas do seletor da hero, na ordem de HERO_LINEUP. */
+export const heroLineup = (): Product[] =>
+  HERO_LINEUP.map((id) => BY_ID.get(id)).filter((p): p is Product => Boolean(p));
 
 export const productsOfLine = (line: LineId): Product[] => PRODUCTS.filter((p) => p.line === line);
 

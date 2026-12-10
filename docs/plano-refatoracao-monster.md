@@ -183,15 +183,19 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F2 Assets em alta | F0 (paralela a F1) | 🔵 |
 | F3 Abertura | F1, F4 | 🔵 |
 | F4 Hero nova | F1, F2 (Original Green) | 🔵 |
-| F5 CanStage + capítulo Original | F4 | ⬜ |
-| F6 Raio-X | F5 | ⬜ |
-| F7 Explorador de linhas (desktop) | F5 | ⬜ |
+| F4a Hero com seletor · dados e estado | F4 | 🔵 |
+| F4b Hero com seletor · composição estática | F4a | 🟡 |
+| F4c Hero com seletor · troca animada | F4b | ⬜ |
+| F4d Hero com seletor · contrato com a rolagem | F4c | ⬜ |
+| F5 CanStage + capítulo Original (lê `selectedId`) | F4d | ⬜ |
+| F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | ⬜ |
+| F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | ⬜ |
 | F8 Explorador de linhas (mobile) | F7 | ⬜ |
 | F9 Momento Dragon Tea | F1 (F2 ideal) | ⬜ |
-| F10 Favoritos recomposto | F1 | ⬜ |
+| F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | ⬜ |
 | F11 Parede de latas + catálogo em /produtos | F1 | ⬜ |
 | F12 Universo compacto | F1 | ⬜ |
-| F13 Fechamento | F7 | ⬜ |
+| F13 Fechamento (`selectedId` no centro do leque) | F7 | ⬜ |
 | F14 Transições e polimento | F3–F13 | ⬜ |
 | F15 QA (a11y, reduzido, desempenho, dispositivos) | F14 | ⬜ |
 | F16 Modo vitrine para Reels (opcional) | F15 | ⬜ |
@@ -240,6 +244,13 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Pronto quando:** composição validada em 1440, 1024, 768, 390; LCP < 2,5 s.
 
 - **Feito (10/12/2026):** palavra gigante (`HERO.ghost`), 3 camadas de parallax (faíscas e gotas em código, pausam fora da tela), brilho em máscara (ativado depois da entrada), lata em `CanAnchor id="hero"`, hero em `sceneMedia`/`sceneTrigger`, entrada sem `opacity:0` na lata. **Lighthouse mobile (build local):** com throttling real (devtools) perf 88 · LCP 2,0 s · CLS 0,01 · TBT 410 ms; no modo simulado padrão perf ~77 · LCP 3,6 s · CLS 0,24, mas esse CLS é artefato do emulador (primeiro paint com a faixa de aviso numa linha só; num layout real de 412 px o header não se move — medido em iframe). Desktop 99 · LCP 0,9 s · CLS 0.
+
+### F4a–F4d · Hero com seletor de latas (inserida em 10/12/2026, antes da F5)
+- **Origem:** nova referência (site conceitual "Brisa": lata central, seletor de sabores na hero, atmosfera inteira trocando com o produto). Decisões de Matheus: seleção **atravessa a rolagem até o Raio-X** (sem dados conferidos → Original Green como lata-guia, com flash); **4 latas, uma por linha** (Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão); **Favoritos (F10) recompostos** como outra coisa; **textos só com dados reais** (nome oficial, frase da linha, fatos conferidos).
+- **Estado:** `src/lib/selection.ts` (`selectedId`, `useSelectedId`) e `src/data/hero-lineup.ts`. Consumidores: Hero (F4b–c), CanStage (F5), Linhas (F7), Fechamento (F13).
+- **F4a:** dados e estado, sem mudança visual. **F4b:** layout desktop/mobile com seletor (troca simples, sem animação; miniaturas são links para a página do produto sem JS). **F4c:** troca animada (tema, lata, onda, motivo, info, pré-carga, teclado, swipe). **F4d:** parallax de scroll coerente e âncora lendo `selectedId`; atualizar HANDOFF.
+- **F4a feito (10/12/2026):** `hero-lineup.ts`, `selection.ts`, `heroLineup()` em `lib/products.ts`. Auditoria de resolução (foto do card, largura × altura): Original Green 286×716 (HD 591×1440), Ultra Watermelon 358×901, Mango Loco 286×714, Ice Tea Limão 400×934. Numa lata de ~76svh (≈ 680 px) só a Original Green fica nítida em tela 2×; as outras ficam suaves (aceito até chegarem as fotos em alta).
+- **Assets (opcional):** só a Original Green tem versão em alta. Para nitidez em retina: Ultra Watermelon, Mango Loco e Ice Tea Limão com ≥ 1400 px de altura e fundo transparente (IA só com aprovação).
 
 ### F5 · CanStage + capítulo Original
 - **Objetivo:** a lata atravessa hero → capítulo.
