@@ -99,7 +99,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
             )
             // Crossfade curto: a lata da hero some e a do stage assume.
             .fromTo(stage, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, ease: "none" }, 0)
-            .to(heroFrame, { autoAlpha: 0, duration: 0.04, ease: "none" }, 0);
+            .fromTo(heroFrame, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.04, ease: "none", immediateRender: false }, 0);
 
           // Fases B, C e D usam valores de partida explícitos + immediateRender:false:
           // nenhuma depende de a anterior ter renderizado (recarregar no meio da página).

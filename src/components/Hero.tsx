@@ -320,8 +320,22 @@ export function Hero({ products }: { products: Product[] }) {
             .to(".hero-ln:nth-child(2)", { xPercent: 12 }, 0)
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
             .to(".hero-ghost", { yPercent: 14, scale: 1.06 }, 0)
-            .to(".hero-glow", { scale: 1.5, opacity: 0.85 }, 0)
-            .to(".hero-meta, .hero-pick, .hero-side, .hero-hint", { autoAlpha: 0, y: -40 }, 0);
+            // Estados de partida explícitos + immediateRender:false: a entrada anima estes mesmos
+            // elementos (opacity 0 → 1). Sem isso, o tween de rolagem gravava o estado "meio da
+            // entrada" como início e, ao voltar ao topo (página restaurada rolada, abertura),
+            // seletor, dica e brilho ficavam invisíveis.
+            .fromTo(
+              ".hero-glow",
+              { scale: 1, opacity: 0.5 },
+              { scale: 1.5, opacity: 0.85, immediateRender: false },
+              0,
+            )
+            .fromTo(
+              ".hero-meta, .hero-pick, .hero-side, .hero-hint",
+              { autoAlpha: 1, y: 0 },
+              { autoAlpha: 0, y: -40, immediateRender: false },
+              0,
+            );
 
           return () => {
             motionOn.current = false;
