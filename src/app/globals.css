@@ -187,3 +187,22 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Hero · palavra gigante e brilho na lata (F4) */
+@layer components {
+  .hero-ghost {
+    color: color-mix(in srgb, var(--fg) 5%, transparent);
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  /* Brilho: faixa clara que passa só sobre os pixels da lata (máscara = a própria foto). */
+  .hero-shine {
+    -webkit-mask-image: var(--can-mask, none);
+    mask-image: var(--can-mask, none);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}

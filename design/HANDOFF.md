@@ -272,3 +272,4 @@ Compra, carrinho, login, backend, busca por localização, formulários, conteú
 - **Substitui a navegação do §protótipo:** "Produtos", "Explorar latas", CTA da hero e "Abrir catálogo" apontam para `/produtos` (antes `/#produtos`). A home passa a ser narrativa (ver `docs/plano-refatoracao-monster.md`).
 - **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Linhas → Favoritos → catálogo (temporário até a F11) → Universo → Fim.
 - **Lata da hero:** versão em alta (`HD_IMAGES`, gerada por IA a partir do packshot, aprovada) em vez do packshot de varejo; cards e catálogo seguem com o packshot.
+- **Hero (F4):** substitui a abertura do protótipo. Palavra gigante "MONSTER" (decorativa) atrás da lata, camadas de parallax (riscos, faíscas, gotas desenhadas em código), brilho que passa na lata (máscara com a própria foto) e lata que entra só com transform (sem `opacity:0`, por causa do LCP). Título, CTAs, cursor e surpresa mantidos.

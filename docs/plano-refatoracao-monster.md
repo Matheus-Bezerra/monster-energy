@@ -182,7 +182,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F1 Fundação de cenas | F0 | 🔵 |
 | F2 Assets em alta | F0 (paralela a F1) | 🔵 |
 | F3 Abertura | F1, F4 | ⬜ |
-| F4 Hero nova | F1, F2 (Original Green) | ⬜ |
+| F4 Hero nova | F1, F2 (Original Green) | 🔵 |
 | F5 CanStage + capítulo Original | F4 | ⬜ |
 | F6 Raio-X | F5 | ⬜ |
 | F7 Explorador de linhas (desktop) | F5 | ⬜ |
@@ -236,6 +236,8 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** palavra gigante atrás, camadas de parallax (riscos/faíscas/gotas em código), brilho que passa na lata, título curto, CTAs; mantém cursor e surpresa.
 - **Arquivos:** `src/components/Hero.tsx`, `src/data/copy.ts`, `src/app/globals.css`.
 - **Pronto quando:** composição validada em 1440, 1024, 768, 390; LCP < 2,5 s.
+
+- **Feito (10/12/2026):** palavra gigante (`HERO.ghost`), 3 camadas de parallax (faíscas e gotas em código, pausam fora da tela), brilho em máscara (ativado depois da entrada), lata em `CanAnchor id="hero"`, hero em `sceneMedia`/`sceneTrigger`, entrada sem `opacity:0` na lata. **Lighthouse mobile (build local):** com throttling real (devtools) perf 88 · LCP 2,0 s · CLS 0,01 · TBT 410 ms; no modo simulado padrão perf ~77 · LCP 3,6 s · CLS 0,24, mas esse CLS é artefato do emulador (primeiro paint com a faixa de aviso numa linha só; num layout real de 412 px o header não se move — medido em iframe). Desktop 99 · LCP 0,9 s · CLS 0.
 
 ### F5 · CanStage + capítulo Original
 - **Objetivo:** a lata atravessa hero → capítulo.

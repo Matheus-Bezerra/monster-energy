@@ -50,6 +50,8 @@ export const NAV = {
 
 export const HERO = {
   title: ["Entre no", "universo", "Monster."],
+  /** Palavra gigante decorativa atrás da lata (2 linhas no celular, 1 no desktop). */
+  ghost: ["MON", "STER"],
   titleLabel: "Entre no universo Monster.",
   eyebrow: "Monster Energy · Original Green",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
