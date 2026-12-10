@@ -546,17 +546,20 @@ export function Hero({ products }: { products: Product[] }) {
       {/* Palavra gigante (decorativa) */}
       <div
         aria-hidden="true"
-        className="hero-ghost pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+52px)] text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:top-1/2 dk:-translate-y-[52%] dk:text-[25vw] dk:leading-none"
+        className="pointer-events-none absolute inset-x-0 top-[calc(215px+(100svh-433px)/2)] -translate-y-1/2 dk:top-1/2 dk:-translate-y-[52%]"
       >
-        {HERO.ghost.map((part) => (
-          <span key={part} className="block dk:inline">
-            {Array.from(part).map((ch, i) => (
-              <span key={`${ch}-${i}`} className="hero-ghost-ch inline-block">
-                {ch}
-              </span>
-            ))}
-          </span>
-        ))}
+        {/* Invólucro posiciona (translate do CSS); `.hero-ghost` recebe só as transformações do GSAP. */}
+        <div className="hero-ghost text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:text-[25vw] dk:leading-none">
+          {HERO.ghost.map((part) => (
+            <span key={part} className="block dk:inline">
+              {Array.from(part).map((ch, i) => (
+                <span key={`${ch}-${i}`} className="hero-ghost-ch inline-block">
+                  {ch}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Camadas de parallax: faíscas e gotas (decorativas) */}
@@ -632,7 +635,7 @@ export function Hero({ products }: { products: Product[] }) {
             burst();
           }
         }}
-        className="absolute top-[calc(215px+(100svh-469px-var(--hero-can-h))/2)] left-1/2 z-2 h-(--hero-can-h) -translate-x-1/2 cursor-pointer touch-pan-y [--hero-can-h:min(40svh,calc(100svh-469px))] dk:top-[51%] dk:h-[76svh] dk:-translate-y-1/2"
+        className="absolute top-[calc(215px+(100svh-433px-var(--hero-can-h))/2)] left-1/2 z-2 h-(--hero-can-h) -translate-x-1/2 cursor-pointer touch-pan-y [--hero-can-h:min(46svh,calc(100svh-433px))] dk:top-[51%] dk:h-[76svh] dk:-translate-y-1/2"
       >
         <div className="hero-can-in h-full">
           <div className="hero-can-float h-full">
@@ -680,7 +683,7 @@ export function Hero({ products }: { products: Product[] }) {
       <div className="hero-ui pointer-events-none absolute inset-0 z-3">
         <p
           aria-hidden="true"
-          className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)]"
+          className="hero-hint absolute top-[calc(215px+(100svh-433px)/2)] right-3 z-3 flex max-w-[8ch] items-center gap-2 text-right font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:hidden before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)] dk:max-w-none dk:text-left dk:before:block"
         >
           {HERO.hint}
         </p>
@@ -706,7 +709,7 @@ export function Hero({ products }: { products: Product[] }) {
           </div>
         </div>
 
-        <div className="hero-pick pointer-events-auto absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:top-[36%] dk:right-(--gutter) dk:bottom-auto dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
+        <div className="hero-pick pointer-events-auto absolute inset-x-5 bottom-[calc(104px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:top-[36%] dk:right-(--gutter) dk:bottom-auto dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
           <nav aria-label={HERO.picker.group}>
             <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
               {products.map((p, i) => {
@@ -749,13 +752,13 @@ export function Hero({ products }: { products: Product[] }) {
           </nav>
 
           <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
-            <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
+            <p className="hidden font-mono text-[11px] tracking-label text-fg/70 uppercase dk:block">
               {HERO.picker.label} · {HERO.picker.index(index, products.length)}
             </p>
             <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
               {product.short}
             </p>
-            <p className="font-mono text-[11px] tracking-label text-accent uppercase">
+            <p className="hidden font-mono text-[11px] tracking-label text-accent uppercase dk:block">
               {line.name}
             </p>
             {facts.length > 0 && (
@@ -807,16 +810,19 @@ export function Hero({ products }: { products: Product[] }) {
           data-half="b"
           className="hero-intro-half absolute inset-y-0 right-0 w-[calc(50%+1px)] bg-bg"
         />
-        <div className="hero-m absolute top-1/2 left-1/2 aspect-[300/360] h-[46svh] -translate-1/2">
-          {CLAW_M.strokes.map((d) => (
-            <svg
-              key={d}
-              viewBox={CLAW_M.viewBox}
-              className="hero-m-claw absolute inset-0 size-full origin-top fill-accent"
-            >
-              <path d={d} />
-            </svg>
-          ))}
+        {/* Invólucro centraliza (translate do CSS); `.hero-m` recebe só as transformações do GSAP. */}
+        <div className="absolute top-1/2 left-1/2 aspect-[300/360] w-[min(78vw,38svh)] -translate-1/2 dk:h-[46svh] dk:w-auto">
+          <div className="hero-m relative size-full">
+            {CLAW_M.strokes.map((d) => (
+              <svg
+                key={d}
+                viewBox={CLAW_M.viewBox}
+                className="hero-m-claw absolute inset-0 size-full origin-top fill-accent"
+              >
+                <path d={d} />
+              </svg>
+            ))}
+          </div>
         </div>
       </div>
 
