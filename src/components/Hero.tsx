@@ -7,6 +7,7 @@ import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { applyTheme, gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { HERO_ENTRY } from "@/data/story";
 import { productHref } from "@/lib/products";
 import { selectProduct, useSelectedId } from "@/lib/selection";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -316,6 +317,8 @@ export function Hero({ products }: { products: Product[] }) {
               { x: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power3.out" },
               0.7,
             );
+          // Tudo já está no estado inicial da entrada: libera a ocultação do primeiro paint
+          document.documentElement.removeAttribute(HERO_ENTRY.attr);
 
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");

@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { MobileDock } from "@/components/MobileDock";
 import { MenuProvider, MobileMenu } from "@/components/MobileMenu";
 import { NAV, SITE } from "@/data/copy";
+import { HERO_ENTRY_SCRIPT } from "@/data/story";
 import "./globals.css";
 
 const anton = Anton({
@@ -65,6 +66,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HERO_ENTRY_SCRIPT }} />
+      </head>
       <body>
         <CanDefs />
         <a

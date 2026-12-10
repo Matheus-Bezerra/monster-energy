@@ -39,6 +39,16 @@ export const SCENES: readonly Scene[] = [
 
 export const SCENE_IDS = SCENES.map((s) => s.id);
 
+/**
+ * Entrada da hero: enquanto <html data-hero-pending> existir, os itens da hero ficam ocultos
+ * (CSS), para não aparecerem montados antes da animação. A própria entrada remove o atributo
+ * depois de posicionar tudo no estado inicial. Sem movimento reduzido apenas.
+ */
+export const HERO_ENTRY = { attr: "data-hero-pending" } as const;
+
+/** Script inline (antes do primeiro paint) que liga `HERO_ENTRY.attr`. */
+export const HERO_ENTRY_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute(${JSON.stringify(HERO_ENTRY.attr)},"")}catch(e){}`;
+
 /** Capítulo Original (F5): extensão do pin, em % da altura da tela. Compartilhada pelo capítulo e pelo CanStage. */
 export const CHAPTER = {
   pinDesktop: 170,

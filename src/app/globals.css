@@ -208,6 +208,32 @@
   }
 }
 
+/* Entrada da hero: oculta os itens até a timeline posicioná-los (ver HERO_ENTRY em story.ts).
+   Rede de segurança: se o JS não rodar, tudo reaparece sozinho em 2,5 s. */
+html[data-hero-pending]
+  :is(
+    .hero-ln > span,
+    .hero-can-in,
+    .hero-ghost,
+    .hero-glow,
+    .hero-layer,
+    .hero-chip,
+    .hero-pick-info > *,
+    .hero-hint,
+    .hero-meta-eyebrow,
+    .hero-meta-lead,
+    .hero-cta > *,
+    .hero-side > span
+  ) {
+  visibility: hidden;
+  animation: hero-entry-failsafe 0s linear 2.5s forwards;
+}
+@keyframes hero-entry-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
 /* Evita salto lateral quando a barra de rolagem aparece/some. */
 html {
   scrollbar-gutter: stable;
