@@ -7,7 +7,6 @@ import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { applyTheme, gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { INTRO } from "@/data/story";
 import { productHref } from "@/lib/products";
 import { selectProduct, useSelectedId } from "@/lib/selection";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -26,6 +25,15 @@ const LAYERS = [
   { name: "front", depth: 70 },
 ] as const;
 type LayerName = (typeof LAYERS)[number]["name"];
+
+/** Faixas da entrada (desenho próprio): posição horizontal e largura, em vw. */
+const SLASHES = [
+  { x: -6, w: 22 },
+  { x: 14, w: 9 },
+  { x: 34, w: 26 },
+  { x: 60, w: 11 },
+  { x: 76, w: 24 },
+] as const;
 
 /** Faíscas (traços) e gotas de condensação desenhadas em código. Posições fixas (sem Math.random: SSR estável). */
 const SPARKS: readonly { l: number; t: number; h: number; r: number; layer: LayerName }[] = [
@@ -221,44 +229,93 @@ export function Hero({ products }: { products: Product[] }) {
           const el = root.current;
           if (!el) return;
 
-          // Entrada (a lata sobe só com transform: nunca fica em opacity 0, por causa do LCP)
+          // Entrada (~1,4 s, toda vez que a hero monta). A lata só se move com transform:
+          // nunca fica em opacity 0, por causa do LCP. Tudo usa `from`, então o estado
+          // final é o do HTML (sem JS ou com movimento reduzido, a composição já está pronta).
           const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-          tl.from(".hero-ln > span", { yPercent: 115, duration: 1.2, stagger: 0.09 })
+          // Faixas verdes atravessam a tela de cima para baixo e revelam a cena
+          tl.set(".hero-slashes", { autoAlpha: 1 })
+            .fromTo(
+              ".hero-slash",
+              { yPercent: -120, skewX: -14 },
+              { yPercent: 120, duration: 0.75, stagger: 0.05, ease: "power3.inOut" },
+              0,
+            )
+            .set(".hero-slashes", { autoAlpha: 0 })
+            .from(".hero-ln > span", { yPercent: 115, duration: 0.9, stagger: 0.07 }, 0.18)
             .from(
               ".hero-can-in",
-              { yPercent: -130, rotate: -30, duration: 1.3, ease: "back.out(1.3)" },
-              0.2,
+              { yPercent: -120, rotate: -24, duration: 1, ease: "back.out(1.4)" },
+              0.12,
             )
             .from(
               ".hero-ghost > span",
-              { yPercent: 30, opacity: 0, duration: 1.6, stagger: 0.12 },
+              { yPercent: 30, opacity: 0, duration: 1.1, stagger: 0.1 },
               0.1,
             )
             .fromTo(
               ".hero-shock",
               { scale: 0.2, opacity: 1 },
-              { scale: 1.5, opacity: 0, duration: 1.1, ease: "power2.out" },
-              "-=.7",
+              { scale: 1.5, opacity: 0, duration: 0.9, ease: "power2.out" },
+              0.55,
             )
-            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.6 }, "<")
-            .from(".hero-layer", { opacity: 0, duration: 1.4, stagger: 0.15 }, "<")
+            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.1 }, 0.4)
+            .from(".hero-layer", { opacity: 0, duration: 0.9, stagger: 0.1 }, 0.45)
+            // Seletor: bolinhas entram da direita, uma por uma, com giro e leve salto
             .from(
-              ".hero-meta > *, .hero-pick, .hero-side, .hero-hint",
-              { y: 26, opacity: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" },
+              ".hero-chip",
+              {
+                x: 70,
+                scale: 0.4,
+                rotate: 90,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.06,
+                ease: "back.out(1.7)",
+              },
+              0.2,
+            )
+            .from(
+              ".hero-pick-info > *",
+              { x: 40, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power3.out" },
+              0.35,
+            )
+            .from(".hero-hint", { x: -30, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.6)
+            // Textos e botões da esquerda: selo, texto (revelado por máscara) e cada botão
+            .from(
+              ".hero-meta-eyebrow",
+              { x: -30, opacity: 0, duration: 0.5, ease: "power3.out" },
               0.4,
+            )
+            .from(
+              ".hero-meta-lead",
+              {
+                y: 18,
+                opacity: 0,
+                clipPath: "inset(0 0 100% 0)",
+                duration: 0.7,
+                ease: "power3.out",
+                clearProps: "clipPath",
+              },
+              0.48,
+            )
+            .from(
+              ".hero-cta > *",
+              {
+                y: 22,
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                ease: "back.out(1.8)",
+              },
+              0.6,
+            )
+            .from(
+              ".hero-side > span",
+              { x: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power3.out" },
+              0.7,
             );
-
-          // Com a abertura ativa, a entrada espera o overlay se abrir (ou ser pulado)
-          if (document.documentElement.hasAttribute(INTRO.attr)) {
-            tl.pause(0);
-            const go = () => {
-              window.removeEventListener(INTRO.revealEvent, go);
-              window.removeEventListener(INTRO.endEvent, go);
-              tl.play();
-            };
-            window.addEventListener(INTRO.revealEvent, go);
-            window.addEventListener(INTRO.endEvent, go);
-          }
 
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");
@@ -551,11 +608,13 @@ export function Hero({ products }: { products: Product[] }) {
         </p>
 
         <div className="hero-meta pointer-events-auto absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
-          <Eyebrow>{HERO.eyebrow}</Eyebrow>
-          <p className="max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
+          <div className="hero-meta-eyebrow">
+            <Eyebrow>{HERO.eyebrow}</Eyebrow>
+          </div>
+          <p className="hero-meta-lead max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
             {HERO.lead}
           </p>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="hero-cta flex flex-wrap gap-2.5">
             <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
             <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
               {HERO.ctaSecondary.label}
@@ -569,7 +628,7 @@ export function Hero({ products }: { products: Product[] }) {
               {products.map((p, i) => {
                 const active = i === index;
                 return (
-                  <li key={p.id}>
+                  <li key={p.id} className="hero-chip">
                     <Link
                       href={productHref(p)}
                       aria-current={active ? "true" : undefined}
@@ -648,6 +707,20 @@ export function Hero({ products }: { products: Product[] }) {
             <span key={s}>{s}</span>
           ))}
         </div>
+      </div>
+
+      {/* Faixas da entrada: invisíveis por padrão; só a timeline de entrada as mostra. */}
+      <div
+        aria-hidden="true"
+        className="hero-slashes pointer-events-none invisible absolute inset-0 z-4 overflow-hidden"
+      >
+        {SLASHES.map((sl) => (
+          <i
+            key={sl.x}
+            className="hero-slash absolute -top-[15%] block h-[130%] bg-accent will-change-transform"
+            style={{ left: `${sl.x}vw`, width: `${sl.w}vw` }}
+          />
+        ))}
       </div>
 
       <div ref={fxRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-70" />

@@ -208,23 +208,9 @@
   }
 }
 
-/* Abertura (F3): só aparece com <html data-intro="1"> (definido por script inline). */
+/* Evita salto lateral quando a barra de rolagem aparece/some. */
 html {
   scrollbar-gutter: stable;
-}
-.intro-ui {
-  display: none;
-}
-html[data-intro="1"] .intro-ui {
-  display: block;
-  /* Rede de segurança: se o JS falhar, a camada some sozinha. */
-  animation: intro-failsafe 0.01s linear 7s forwards;
-}
-@keyframes intro-failsafe {
-  to {
-    visibility: hidden;
-    pointer-events: none;
-  }
 }
 
 /* CanStage (F5): com o stage ativo, a lata estática do capítulo fica oculta (o stage a conduz). */

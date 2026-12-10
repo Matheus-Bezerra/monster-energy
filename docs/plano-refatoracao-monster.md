@@ -99,7 +99,7 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 |---|---|
 | Lata | **Foto 2D + movimento** (giro no plano, inclinação, escala, brilho, sombra via GSAP). Sem WebGL/3D. Original Green em alta **recebida** (1024×1536, PNG transparente, gerada por IA a partir do packshot; exceção aprovada e registrada em `CLAUDE.md` e `CREDITS.md`). Importação na F2. |
 | Escopo da home | **Home narrativa**; catálogo completo (17 cards + filtros) fica em `/produtos`, com atalho forte na home. |
-| Introdução | **Abertura curta (~2,5 s) que vira a própria hero**, botão "Pular", 1× por sessão (`sessionStorage`), sem bloquear o carregamento. |
+| Introdução | **Entrada da própria hero (~1,4 s), toda vez que a página carrega**: faixas verdes atravessam a cena e revelam título, lata, seletor, textos e botões. Sem overlay, sem "Pular", sem travar a rolagem (decisão de Matheus, 10/12/2026: o overlay 1× por sessão foi removido). |
 | Git | Branch **`refactor/experiencia-imersiva`** a partir da main; commits por fatia (Conventional Commits em pt-BR). Sem push. |
 | Vídeo de referência | Fica na raiz, ignorado (`*.mp4` no `.gitignore`). |
 | HANDOFF | Referência ajustável, não especificação. Este plano prevalece; o HANDOFF é atualizado junto quando algo mudar. |
@@ -236,6 +236,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Pronto quando:** LCP não piora vs. F0; recarregar na mesma sessão não repete; foco e teclado ok.
 
 - **Feito (10/12/2026):** `Intro.tsx` (overlay `fixed` abaixo do aviso/cabeçalho: riscos verdes desenhados em código por `clip-path`, preto recolhe em diagonal e libera a entrada da hero; ~2,2 s no desktop, ~1,6 s no celular). Ligada por script inline no `<head>` (`INTRO_BOOT_SCRIPT` em `story.ts`) que põe `data-intro` em `<html>` antes do primeiro paint: 1× por sessão (`sessionStorage`), nunca com movimento reduzido, `?intro` força o replay. Sem JS a camada não aparece; com JS quebrado some sozinha em 7 s (CSS). "Pular abertura" (botão ≥ 44 px) e Esc encerram na hora, destravam a rolagem e levam o foco ao `#conteudo`. A hero espera o evento `monster:intro-reveal` (ou `-end`) para rodar a entrada. `html { scrollbar-gutter: stable }` evita salto ao travar a rolagem. **Medição (build local, throttling real):** perf 83 · LCP 2,0 s · CLS 0,009 · A11y 100 (iguais à F4; o CLS 0,6 do modo simulado é o mesmo artefato do emulador, em layout real de 390 px o CLS é 0,007). Não testado: Safari iOS/Chrome Android (F15).
+- **Substituída (10/12/2026, decisão de Matheus):** o overlay rodava só 1× por sessão, travava a rolagem e atrasava a entrada da hero ("não compensa"). `Intro.tsx`, `INTRO`/`INTRO_BOOT_SCRIPT`, `INTRO_COPY` e o CSS `.intro-ui` foram removidos. As faixas verdes agora fazem parte da entrada da hero (`.hero-slashes`, só `transform`, visíveis apenas durante a timeline), que roda em todo carregamento (~1,4 s): faixas → título em máscara → lata com `back.out` e onda de choque → seletor (bolinhas entram da direita, uma por uma, com giro e salto) → informações da lata, dica, selo, texto (máscara) e cada botão em cascata. Movimento reduzido: nada anima, composição final direta.
 
 ### F4 · Hero nova
 - **Objetivo:** Original Green protagonista.

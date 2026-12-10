@@ -39,19 +39,6 @@ export const SCENES: readonly Scene[] = [
 
 export const SCENE_IDS = SCENES.map((s) => s.id);
 
-/** Abertura (F3): roda 1× por sessão; `?intro` força. Eventos sincronizam a hero. */
-export const INTRO = {
-  storageKey: "monster:intro",
-  forceParam: "intro",
-  /** Atributo em <html> enquanto a abertura está ativa. */
-  attr: "data-intro",
-  revealEvent: "monster:intro-reveal",
-  endEvent: "monster:intro-end",
-} as const;
-
-/** Script inline (antes do primeiro paint): liga a abertura só 1× por sessão e sem movimento reduzido. */
-export const INTRO_BOOT_SCRIPT = `try{var d=document.documentElement,k=${JSON.stringify(INTRO.storageKey)},f=new URLSearchParams(location.search).has(${JSON.stringify(INTRO.forceParam)});if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(f||!sessionStorage.getItem(k))){d.setAttribute(${JSON.stringify(INTRO.attr)},"1");sessionStorage.setItem(k,"1")}}catch(e){}`;
-
 /** Capítulo Original (F5): extensão do pin, em % da altura da tela. Compartilhada pelo capítulo e pelo CanStage. */
 export const CHAPTER = {
   pinDesktop: 170,
