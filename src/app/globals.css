@@ -232,3 +232,10 @@ html[data-can-stage] [data-can-anchor="original"] > *,
 html[data-can-stage] [data-can-anchor="raio-x"] > * {
   visibility: hidden;
 }
+
+/* Barra de progresso do pin: só existe com movimento ligado (sem pin não há o que medir). */
+@media (prefers-reduced-motion: no-preference) {
+  .pin-progress {
+    display: block;
+  }
+}

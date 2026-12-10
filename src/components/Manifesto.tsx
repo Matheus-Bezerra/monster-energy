@@ -11,6 +11,7 @@ import { useSelectedId } from "@/lib/selection";
 import { encodeTheme, themeStyle, themeVars } from "@/lib/theme";
 import { CanAnchor } from "./CanAnchor";
 import { CanIllustration } from "./CanIllustration";
+import { PinProgress } from "./PinProgress";
 
 /**
  * 02 · Capítulo Original (F5). Seção fixada: a lata que veio da hero (CanStage)
@@ -27,8 +28,7 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
     () => {
       const el = root.current;
       const build = (pin: number) => {
-        gsap
-          .timeline({
+        const tl = gsap.timeline({
             scrollTrigger: sceneTrigger({
               trigger: el,
               start: "top top",
@@ -37,8 +37,8 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
               pin: true,
               anticipatePin: 1,
             }),
-          })
-          .from(".mani-word", {
+          });
+        tl.from(".mani-word", {
             opacity: 0.06,
             yPercent: 45,
             scale: 0.85,
@@ -61,6 +61,7 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
             "flash+=.1",
           )
           .to(".mani-flash", { opacity: 0, duration: 0.5, ease: "power1.in" }, "flash+=.18");
+        tl.fromTo(".pin-progress-bar", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: tl.duration() }, 0);
         return () => {
           // Ao sair do modo com movimento, volta ao tema-base.
           if (el) {
@@ -94,11 +95,11 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
           background: `radial-gradient(circle at 50% 50%, #fff 0, ${SIGNAL_THEME.bg} 62%)`,
         }}
       />
-      <div className="relative grid h-full grid-rows-[30svh_1fr] items-start justify-items-center px-(--gutter) pt-[calc(var(--top-h)+84px)] text-center dk:grid-cols-[1fr_1.15fr] dk:grid-rows-1 dk:items-center dk:gap-[4vw] dk:pt-0 dk:text-left">
+      <div className="relative flex h-full flex-col items-center justify-center gap-3 px-(--gutter) pt-[calc(var(--top-h)+36px)] pb-[calc(92px+env(safe-area-inset-bottom))] text-center dk:grid dk:grid-cols-[1fr_1.15fr] dk:gap-[4vw] dk:pt-0 dk:pb-0 dk:text-left">
         <CanAnchor
           id="original"
           productId={product?.id}
-          className="h-[26svh] w-fit dk:h-[54svh] dk:justify-self-center"
+          className="h-[min(24svh,200px)] w-fit shrink-0 dk:h-[54svh] dk:justify-self-center"
         >
           {product && (
             <CanIllustration
@@ -110,13 +111,13 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
             />
           )}
         </CanAnchor>
-        <div className="pt-6 dk:pt-0">
+        <div>
           <p className="font-mono text-[12px] leading-[1.3] tracking-eyebrow uppercase opacity-80">
             {MANIFESTO.eyebrow}
           </p>
           <h2
             id="manifesto-title"
-            className="mt-3 mb-4 flex flex-col font-display text-[length:min(17vw,8.5svh)] leading-[.92] font-normal uppercase dk:mt-[18px] dk:mb-[22px] dk:text-[length:min(10.5vw,16svh)]"
+            className="mt-2 mb-3 flex flex-col font-display text-[length:min(15vw,7svh)] leading-[.92] font-normal uppercase dk:mt-[18px] dk:mb-[22px] dk:text-[length:min(10.5vw,16svh)]"
             style={{ ["--outline" as string]: "var(--fg)" }}
           >
             {MANIFESTO.words.map((w, i) => (
@@ -125,11 +126,12 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
               </span>
             ))}
           </h2>
-          <p className="mani-sub mx-auto max-w-[46ch] text-[15.5px] leading-normal opacity-85 dk:mx-0 dk:text-(length:--text-lead)">
+          <p className="mani-sub mx-auto max-w-[46ch] text-[14px] leading-normal opacity-85 dk:mx-0 dk:text-(length:--text-lead)">
             {MANIFESTO.sub}
           </p>
         </div>
       </div>
+      <PinProgress />
     </section>
   );
 }

@@ -49,7 +49,8 @@ export function CanStage({ products }: { products: readonly Product[] }) {
 
           const heroPose = (): Pose => {
             const r = heroFrame.getBoundingClientRect();
-            return { x: r.left + r.width / 2, y: r.top + r.height / 2, scale: 1 };
+            // A hero é a primeira seção: posição no documento = posição na tela com scroll 0.
+            return { x: r.left + r.width / 2, y: r.top + window.scrollY + r.height / 2, scale: heroFrame.offsetHeight / can.offsetHeight };
           };
           // Âncora medida dentro da seção: vale com a seção fixada (pin).
           const poseIn = (section: HTMLElement, anchor: HTMLElement): Pose => {
@@ -66,6 +67,15 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           const desktop = () => window.matchMedia(MQ.desktop).matches;
           const pinPx = (pct: { d: number; m: number }) => (desktop() ? pct.d : pct.m) / 100 * window.innerHeight;
 
+          // Centro da lata em (x, y): sem `translate` de CSS (o GSAP o descarta ao reiniciar a animação).
+          const cx = (pose: Pose) => pose.x - can.offsetWidth / 2;
+          const cy = (pose: Pose) => pose.y - can.offsetHeight / 2;
+          const at = (pose: () => Pose, dy = 0, k = 1) => ({
+            x: () => cx(pose()),
+            y: () => cy(pose()) + dy,
+            scale: () => pose().scale * k,
+          });
+
           // Fase A · rolagem da hero: a lata viaja da hero até a âncora do capítulo.
           gsap
             .timeline({
@@ -78,16 +88,9 @@ export function CanStage({ products }: { products: readonly Product[] }) {
             })
             .fromTo(
               can,
+              { ...at(heroPose), rotation: HERO_TILT },
               {
-                x: () => heroPose().x,
-                y: () => heroPose().y,
-                scale: 1,
-                rotation: HERO_TILT,
-              },
-              {
-                x: () => chapterPose().x,
-                y: () => chapterPose().y,
-                scale: () => chapterPose().scale,
+                ...at(chapterPose),
                 rotation: 0,
                 ease: "power1.inOut",
                 duration: 1,
@@ -100,12 +103,6 @@ export function CanStage({ products }: { products: readonly Product[] }) {
 
           // Fases B, C e D usam valores de partida explícitos + immediateRender:false:
           // nenhuma depende de a anterior ter renderizado (recarregar no meio da página).
-          const at = (pose: () => Pose, dy = 0, k = 1) => ({
-            x: () => pose().x,
-            y: () => pose().y + dy,
-            scale: () => pose().scale * k,
-          });
-
           // Fase B · capítulo fixado: a lata gira.
           gsap
             .timeline({
@@ -156,7 +153,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
               can,
               { ...at(xrayPose), rotation: 0 },
               {
-                y: () => xrayPose().y - window.innerHeight * 0.9,
+                y: () => cy(xrayPose()) - window.innerHeight * 0.9,
                 scale: () => xrayPose().scale * 0.7,
                 rotation: 25,
                 ease: "power2.in",
@@ -185,7 +182,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
     >
       <div
         ref={canRef}
-        className="h-[40svh] -translate-x-1/2 -translate-y-1/2 will-change-transform dk:h-[76svh]"
+        className="h-[40svh] will-change-transform dk:h-[76svh]"
       >
         {product && (
           <CanIllustration

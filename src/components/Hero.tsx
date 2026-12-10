@@ -405,7 +405,7 @@ export function Hero({ products }: { products: Product[] }) {
         className="hero-shock pointer-events-none absolute top-[55%] left-1/2 z-1 aspect-square w-[90vw] -translate-1/2 rounded-full border-2 border-accent opacity-0 dk:top-[51%] dk:w-[46vw]"
       />
 
-      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+104px)] z-1 text-center font-display text-[length:13vw] leading-(--leading-tight-display) uppercase dk:inset-x-auto dk:top-[26%] dk:left-(--gutter) dk:text-left dk:text-[length:min(7.8vw,14svh)]">
+      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+56px)] z-1 text-center font-display text-[length:min(11vw,6.4svh)] leading-(--leading-tight-display) uppercase dk:inset-x-auto dk:top-[26%] dk:left-(--gutter) dk:text-left dk:text-[length:min(7.8vw,14svh)]">
         {HERO.title.map((line, i) => (
           <span key={line} className="hero-ln block overflow-hidden px-[.06em] py-[.02em]">
             <span className={`inline-block ${i === HERO.title.length - 1 ? "text-outline" : ""}`}>
@@ -448,7 +448,7 @@ export function Hero({ products }: { products: Product[] }) {
             burst();
           }
         }}
-        className="absolute top-[50%] left-1/2 z-2 h-[40svh] -translate-1/2 cursor-pointer touch-pan-y dk:top-[51%] dk:h-[76svh]"
+        className="absolute top-[calc(215px+(100svh-469px-var(--hero-can-h))/2)] left-1/2 z-2 h-(--hero-can-h) -translate-x-1/2 cursor-pointer touch-pan-y [--hero-can-h:min(40svh,calc(100svh-469px))] dk:top-[51%] dk:h-[76svh] dk:-translate-y-1/2"
       >
         <div className="hero-can-in h-full">
           <div className="hero-can-float h-full">
