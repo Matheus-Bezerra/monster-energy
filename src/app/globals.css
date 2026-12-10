@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/*
+ * Tokens · Monster Energy Brasil (experiência conceitual)
+ * Fonte: design/HANDOFF.md §6. O tema de cada seção/produto é aplicado pelas
+ * cinco variáveis --bg, --bg2, --fg, --accent e --on (ver src/lib/theme.ts).
+ */
+
+@custom-variant dk (@media (width >= 761px));
+@custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
+
+@theme inline {
+  /* Tema dinâmico: resolvido no elemento, então troca por seção */
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-on: var(--on);
+
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  /* Cores fixas */
+  --color-signal: #8bea1f;
+  --color-signal-ink: #050605;
+  --color-footer: #030403;
+  --color-footer-fg: #e8ece5;
+  --color-footer-line: #1d1f1c;
+  --color-footer-stroke: #2b2e29;
+
+  /* Breakpoint do protótipo: muda em 760 px */
+  --breakpoint-dk: 47.5625rem;
+
+  /* Escala tipográfica */
+  --text-hero: 21vw;
+  --text-hero-dk: 15.6vw;
+  --text-section: clamp(52px, 9vw, 150px);
+  --text-fav: clamp(44px, 5.6vw, 92px);
+  --text-fav-name: clamp(46px, 5.6vw, 96px);
+  --text-sheet-name: clamp(48px, 5.4vw, 92px);
+  --text-band: 16.5vw;
+  --text-band-dk: 11.5vw;
+  --text-mani: 24vw;
+  --text-mani-dk: 12.5vw;
+  --text-lead: 17px;
+  --text-label: 11px;
+  --text-eyebrow: 12px;
+
+  --leading-display: 0.88;
+  --leading-tight-display: 0.8;
+
+  --tracking-label: 0.14em;
+  --tracking-eyebrow: 0.18em;
+  --tracking-button: 0.08em;
+
+  /* Forma */
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-line: 20px;
+  --radius-panel: 16px;
+
+  /* Espaço */
+  --spacing-gutter: 20px;
+  --spacing-gutter-dk: 4vw;
+  --spacing-section: 96px;
+  --spacing-section-dk: 120px;
+
+  /* Movimento */
+  --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 46s linear infinite reverse;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Tema base (Original Green) */
+:root {
+  --bg: #060806;
+  --bg2: #173a0b;
+  --fg: #eef3ea;
+  --accent: #8bea1f;
+  --on: #060806;
+  --gutter: var(--spacing-gutter);
+  --section-y: var(--spacing-section);
+  --notice-h: 32px;
+  color-scheme: dark;
+}
+
+@media (width >= 761px) {
+  :root {
+    --gutter: var(--spacing-gutter-dk);
+    --section-y: var(--spacing-section-dk);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-footer);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on);
+  }
+}
+
+@layer components {
+  /* Granulado (Energy) */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Contorno de texto (nome-fantasma e palavras vazadas) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--outline, var(--accent));
+  }
+  .text-ghost {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 16%, transparent);
+  }
+
+  /* Placeholder identificado (foto/vídeo) */
+  .ph-pattern {
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--fg) 6%, transparent) 0 10px,
+      transparent 10px 20px
+    );
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
