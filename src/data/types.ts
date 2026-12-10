@@ -20,6 +20,8 @@ export type ProductImage = {
   width: number;
   height: number;
   alt: string;
+  widths?: number[];
+  alpha?: boolean;
 };
 
 export interface Product {
@@ -71,3 +73,11 @@ export interface UniverseItem {
   title: string;
   href: string;
 }
+
+/** Saída de scripts/download-images.mjs. */
+export type GeneratedImage = ProductImage & {
+  /** Larguras geradas em WebP/AVIF ({id}-{w}.webp). */
+  widths: number[];
+  /** true = fundo transparente; false = fundo sólido. */
+  alpha: boolean;
+};

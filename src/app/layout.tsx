@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
+import { CanDefs } from "@/components/CanIllustration";
 import { Footer } from "@/components/Footer";
 import { Notice } from "@/components/Notice";
 import { NAV, SITE } from "@/data/copy";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}>
       <body>
+        <CanDefs />
         <a
           href="#conteudo"
           className="fixed top-2 left-2 z-100 -translate-y-[200%] rounded-pill bg-accent px-5 py-3 text-sm font-extrabold text-on uppercase focus:translate-y-0"

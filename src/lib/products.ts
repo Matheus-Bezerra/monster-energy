@@ -1,0 +1,42 @@
+import { FAVORITE_IDS } from "@/data/favorites";
+import { LINES, LINE_ORDER, lineByPath } from "@/data/lines";
+import { officialProductUrl } from "@/data/links";
+import { PRODUCTS } from "@/data/products";
+import type { LineId, Product } from "@/data/types";
+
+const BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
+
+export const getProduct = (id: string): Product | undefined => BY_ID.get(id);
+
+export const isFavorite = (p: Product): boolean => FAVORITE_IDS.includes(p.id);
+
+export const favorites = (): Product[] =>
+  FAVORITE_IDS.map((id) => BY_ID.get(id)).filter((p): p is Product => Boolean(p));
+
+export const productsOfLine = (line: LineId): Product[] => PRODUCTS.filter((p) => p.line === line);
+
+export const lineCount = (line: LineId): number => productsOfLine(line).length;
+
+/** Rota interna: /produtos/{linha}/{id}. */
+export const productHref = (p: Product): string => `/produtos/${LINES[p.line].path}/${p.id}`;
+
+/** Página oficial (slug inferido, ver src/data/links.ts). */
+export const productOfficialUrl = (p: Product): string =>
+  officialProductUrl(LINES[p.line].path, p.officialSlug);
+
+export function productFromParams(linePath: string, slug: string): Product | undefined {
+  const line = lineByPath(linePath);
+  const p = BY_ID.get(slug);
+  return line && p && p.line === line.id ? p : undefined;
+}
+
+export function neighbor(id: string, dir: 1 | -1): Product {
+  const i = PRODUCTS.findIndex((p) => p.id === id);
+  const n = PRODUCTS.length;
+  return PRODUCTS[(((i + dir) % n) + n) % n]!;
+}
+
+export const allProductParams = () =>
+  PRODUCTS.map((p) => ({ linha: LINES[p.line].path, slug: p.id }));
+
+export { LINE_ORDER };

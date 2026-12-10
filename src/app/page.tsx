@@ -1,8 +1,10 @@
+import { CanIllustration } from "@/components/CanIllustration";
 import { HERO } from "@/data/copy";
 import { BASE_THEME } from "@/data/lines";
+import { PRODUCTS } from "@/data/products";
 import { encodeTheme, themeStyle } from "@/lib/theme";
 
-// Fase 1: casca. As seções entram nas fases 3 a 6.
+// Fase 2: vitrine temporária das latas. As seções entram nas fases 3 a 6.
 export default function Home() {
   return (
     <section
@@ -10,12 +12,16 @@ export default function Home() {
       data-atmo={encodeTheme(BASE_THEME)}
       data-nav="inicio"
       style={themeStyle(BASE_THEME)}
-      className="relative grid min-h-svh place-items-center bg-bg text-fg"
+      className="relative min-h-svh bg-bg px-(--gutter) pt-24 text-fg"
     >
-      <div className="grain" />
-      <h1 className="text-center font-display text-(length:--text-hero) leading-(--leading-tight-display) uppercase dk:text-(length:--text-hero-dk)">
-        {HERO.titleLabel}
-      </h1>
+      <h1 className="font-display text-(length:--text-fav) uppercase">{HERO.titleLabel}</h1>
+      <div className="mt-8 flex flex-wrap gap-4">
+        {PRODUCTS.map((p) => (
+          <div key={p.id} className="h-64">
+            <CanIllustration product={p} stamp />
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
