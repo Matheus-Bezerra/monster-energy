@@ -105,7 +105,7 @@ export function Hero({ product }: { product: Product }) {
       data-atmo={encodeTheme(BASE_THEME)}
       data-nav="inicio"
       style={themeStyle(BASE_THEME)}
-      className="relative h-svh min-h-[600px] overflow-hidden bg-bg text-fg dk:min-h-[540px]"
+      className="relative h-svh min-h-[600px] overflow-clip bg-bg text-fg dk:min-h-[540px]"
     >
       <div
         aria-hidden="true"

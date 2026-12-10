@@ -1,9 +1,11 @@
 import { CanIllustration } from "@/components/CanIllustration";
+import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
+import { Manifesto } from "@/components/Manifesto";
 import { HERO } from "@/data/copy";
 import { LINES } from "@/data/lines";
 import { PRODUCTS } from "@/data/products";
-import { getProduct } from "@/lib/products";
+import { favorites, getProduct } from "@/lib/products";
 import { encodeTheme, themeStyle } from "@/lib/theme";
 
 export default function Home() {
@@ -11,7 +13,9 @@ export default function Home() {
   return (
     <>
       <Hero product={heroProduct} />
-      {/* Temporário (fase 3): vitrine para testar a troca de atmosfera. Seções reais nas fases 4 a 6. */}
+      <Manifesto />
+      <FavoritesShowcase products={favorites()} />
+      {/* Temporário: substituído por Linhas e Catálogo na fase 5. */}
       <section
         id="produtos"
         data-atmo={encodeTheme(LINES.ultra.theme)}
