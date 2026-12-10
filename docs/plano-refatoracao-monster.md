@@ -187,7 +187,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F4b Hero com seletor · composição estática | F4a | 🔵 |
 | F4c Hero com seletor · troca animada | F4b | 🔵 |
 | F4d Hero com seletor · contrato com a rolagem | F4c | 🔵 |
-| F5 CanStage + capítulo Original (lê `selectedId`) | F4d | ⬜ |
+| F5 CanStage + capítulo Original (lê `selectedId`) | F4d | 🔵 |
 | F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | ⬜ |
 | F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | ⬜ |
 | F8 Explorador de linhas (mobile) | F7 | ⬜ |
@@ -261,6 +261,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** `CanStage` interpolando entre âncoras; capítulo fixado com as palavras do manifesto e flash verde; fallback por âncoras.
 - **Arquivos:** `src/components/CanStage.tsx` (novo), `src/components/Manifesto.tsx` (vira capítulo), `src/app/page.tsx`.
 - **Pronto quando:** sem salto ao redimensionar/girar o celular; reduzido e sem JS mostram tudo; texto nunca cobre a lata.
+- **Feito (10/12/2026):** `CanStage.tsx` (camada fixa `z-39`, uma lata da `selectedId`; fase A na rolagem da hero com crossfade de 4 % e viagem até a âncora `original`; fase B no pin do capítulo com giro 0→15° e saída para cima nos últimos 20 %, decisão de Matheus). Medidas no desktop 1920×929: a lata coincide com a âncora no início do pin e some ao fim. `Manifesto` virou o capítulo (âncora, palavras empilhadas, flash verde); `CHAPTER` em `story.ts`; o Hero perdeu o tween de rolagem da lata (`data-can-frame` marca o quadro). Lint, tsc e build ok; console sem mensagens. **Não testado:** mobile real (390/360), movimento reduzido e sem JS no navegador, Lighthouse, Safari/Android. O Raio-X (F6) devolve o stage à lata no fim do capítulo.
 
 ### F6 · Raio-X
 - **Objetivo:** dados reais com encenação.

@@ -1,3 +1,4 @@
+import { CanStage } from "@/components/CanStage";
 import { EndMarquee } from "@/components/EndMarquee";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
@@ -17,7 +18,7 @@ export default function Home() {
     <>
       <Intro />
       <Hero products={heroLineup()} />
-      <Manifesto />
+      <Manifesto products={heroLineup()} />
       <LinesIntro />
       {LINE_ORDER.map((id, i) => (
         <LineBand
@@ -32,6 +33,7 @@ export default function Home() {
       <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
       <UniverseGrid />
       <EndMarquee products={PRODUCTS} />
+      <CanStage products={heroLineup()} />
     </>
   );
 }

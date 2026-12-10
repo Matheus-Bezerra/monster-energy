@@ -306,7 +306,7 @@ export function Hero({ products }: { products: Product[] }) {
           };
           window.addEventListener("pointermove", onMove, { passive: true });
 
-          // Parallax ao rolar: palavra-fantasma sobe no sentido oposto ao da lata
+          // Parallax ao rolar (a lata é conduzida pelo CanStage): palavra-fantasma sobe no sentido oposto
           gsap
             .timeline({
               scrollTrigger: sceneTrigger({
@@ -316,7 +316,6 @@ export function Hero({ products }: { products: Product[] }) {
                 scrub: 0.6,
               }),
             })
-            .to(canRef.current, { yPercent: -16, rotate: 16, scale: 0.84 }, 0)
             .to(".hero-ln:nth-child(1)", { xPercent: -16 }, 0)
             .to(".hero-ln:nth-child(2)", { xPercent: 12 }, 0)
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
@@ -422,6 +421,7 @@ export function Hero({ products }: { products: Product[] }) {
         role="button"
         tabIndex={0}
         data-cursor
+        data-can-frame
         aria-label={`${product.image?.alt ?? `Lata ilustrativa de ${product.full}`}. ${HERO.canLabel}`}
         onClick={burst}
         onPointerDown={(e) => {
