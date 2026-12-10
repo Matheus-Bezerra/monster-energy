@@ -8,7 +8,8 @@ import type { Product, Theme } from "./types";
  * - Nomes: catálogo oficial.
  * - `officialSlug`: INFERIDO, exceto Original Green e Dragon Ice Tea Limão (HANDOFF §3).
  *   TODO: validar com `pnpm links:check`.
- * - `theme` e `can`: hipóteses da v1. TODO: revisar a partir das latas reais (Fase 2).
+ * - `theme`: revisado a partir das latas reais e aprovado por Matheus (10/12/2026), exceto
+ *   Original Green, 269ML e Ice Tea Pêssego (sem foto). `can`: cores da ilustração provisória.
  * - `description` / `facts`: só o que foi conferido na página oficial.
  *   TODO: importar descrição e dados dos 14 produtos sem texto (nunca inventar).
  * - `image`: preenchido por scripts/download-images.mjs.
@@ -51,7 +52,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Zero Sugar",
     officialSlug: "monster-energy-zero-sugar",
     can: { body: "#0b0c0e", ink: "#5BB8FF" },
-    theme: T("#04080d", "#0f2d48", "#eef5fb", "#5BB8FF", "#04080d"),
+    theme: T("#050806", "#1f3a12", "#eef3ea", "#a6f04a", "#050806"),
   },
   {
     id: "absolutely-zero",
@@ -60,7 +61,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Absolutely Zero",
     officialSlug: "monster-energy-absolutely-zero",
     can: { body: "#1b1e22", ink: "#D7E0E8" },
-    theme: T("#0a0b0d", "#2d353f", "#f1f4f7", "#D7E0E8", "#0a0b0d"),
+    theme: T("#03080b", "#0b3a44", "#eef8fa", "#22d8ee", "#03080b"),
   },
   {
     id: "269ml",
@@ -80,7 +81,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Ultra White",
     officialSlug: "monster-energy-zero-ultra",
     can: { body: "#f3f4f5", ink: "#8d97a1" },
-    theme: T("#e9ecef", "#ffffff", "#0b0d11", "#0b0d11", "#ffffff"),
+    theme: T("#e6e7e8", "#ffffff", "#0b0d11", "#0b0d11", "#ffffff"),
   },
   {
     id: "ultra-violet",
@@ -89,7 +90,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Ultra Violet",
     officialSlug: "monster-energy-ultra-violet",
     can: { body: "#6a32d8", ink: "#f1eaff" },
-    theme: T("#12052a", "#5221b8", "#f6f1ff", "#b896ff", "#12052a"),
+    theme: T("#120a20", "#4a2c74", "#f4effb", "#b99cf0", "#120a20"),
   },
   {
     id: "ultra-watermelon",
@@ -98,7 +99,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Ultra Watermelon",
     officialSlug: "monster-energy-ultra-watermelon",
     can: { body: "#ff5f7e", ink: "#ffffff" },
-    theme: T("#26060f", "#c3264a", "#fff1f4", "#ff9aae", "#26060f"),
+    theme: T("#22060a", "#9e1a26", "#fff1f1", "#ff7a80", "#22060a"),
   },
   {
     id: "ultra-peachy-keen",
@@ -107,7 +108,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Ultra Peachy Keen",
     officialSlug: "monster-energy-ultra-peachy-keen",
     can: { body: "#ffc4a6", ink: "#ffffff" },
-    theme: T("#ffe8dc", "#ffb38c", "#2b1206", "#c9521c", "#ffffff"),
+    theme: T("#ffe9e2", "#fd937c", "#2b1206", "#9c3416", "#ffffff"),
   },
   {
     id: "fiesta-mango",
@@ -116,7 +117,7 @@ const CATALOG: Product[] = [
     full: "Fiesta Mango",
     officialSlug: "monster-ultra-fiesta",
     can: { body: "#ffcf4a", ink: "#ffffff" },
-    theme: T("#241600", "#d98500", "#fff7e6", "#ffd23d", "#241600"),
+    theme: T("#021614", "#03706d", "#eafffd", "#ff9a3c", "#021614"),
   },
   {
     id: "strawberry-dreams",
@@ -125,7 +126,7 @@ const CATALOG: Product[] = [
     full: "Strawberry Dreams",
     officialSlug: "monster-ultra-strawberry-dreams",
     can: { body: "#f6c3de", ink: "#ffffff" },
-    theme: T("#2a0a22", "#a8327f", "#ffeef8", "#ff9ccf", "#2a0a22"),
+    theme: T("#241020", "#8a4a72", "#fff0f8", "#f0b0d4", "#241020"),
   },
   {
     id: "pacific-punch",
@@ -134,7 +135,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Juice Pacific Punch",
     officialSlug: "monster-energy-juice-pacific-punch",
     can: { body: "#2340c4", ink: "#ff7a2e", ink2: "#ff3d7f" },
-    theme: T("#080d2c", "#2a40d0", "#ffffff", "#ff7a2e", "#080d2c"),
+    theme: T("#1e0a08", "#7a1820", "#fbecd6", "#ff4a5e", "#1e0a08"),
   },
   {
     id: "mango-loco",
@@ -143,7 +144,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Juice Mango Loco",
     officialSlug: "monster-energy-juice-mango-loco",
     can: { body: "#14a5c2", ink: "#ffb000", ink2: "#ff4f8b" },
-    theme: T("#03191f", "#0f8aa3", "#f2fdff", "#ffb000", "#03191f"),
+    theme: T("#021a26", "#036f9c", "#effaff", "#fcb606", "#021a26"),
   },
   {
     id: "khaotic",
@@ -152,7 +153,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Juice Khaotic",
     officialSlug: "monster-energy-juice-khaotic",
     can: { body: "#ff8a00", ink: "#2a1400", ink2: "#ffd000" },
-    theme: T("#241000", "#ff6a00", "#fff4e6", "#ffd000", "#241000"),
+    theme: T("#221002", "#9a4a02", "#fff6e6", "#fdc703", "#221002"),
   },
   {
     id: "pipeline-punch",
@@ -161,7 +162,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Juice Pipeline Punch",
     officialSlug: "monster-energy-juice-pipeline-punch",
     can: { body: "#ff6fa8", ink: "#2a0016", ink2: "#ffd1e4" },
-    theme: T("#2a0718", "#d93f7a", "#fff0f6", "#ffd1e4", "#2a0718"),
+    theme: T("#24070c", "#8f2232", "#fff0f2", "#ff8a98", "#24070c"),
   },
   {
     id: "rio-punch",
@@ -170,7 +171,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Juice Rio Punch",
     officialSlug: "monster-energy-juice-rio-punch",
     can: { body: "#ffd400", ink: "#0a6b40", ink2: "#00a86b" },
-    theme: T("#05200f", "#0e7a43", "#fffbe6", "#ffd400", "#05200f"),
+    theme: T("#06201a", "#0f6a61", "#fffbe0", "#f7db17", "#06201a"),
     // TODO: confirmar se o produto segue ativo.
     warning: "Página oficial do produto retornou erro na consulta; cores e status a confirmar.",
   },
@@ -181,7 +182,7 @@ const CATALOG: Product[] = [
     full: "Monster Energy Dragon Ice Tea Limão",
     officialSlug: "monster-energy-dragon-ice-tea-limão",
     can: { body: "#0e2b20", ink: "#e9f25a" },
-    theme: T("#05140e", "#1f5236", "#f3efe2", "#e9f25a", "#05140e"),
+    theme: T("#0a1a06", "#356b1d", "#f3f7e8", "#8fd65a", "#0a1a06"),
     description:
       "Segundo a página oficial: bebida energética no estilo chá gelado, sem gás, com um toque sutil de limão e inspiração nas antigas tradições chinesas do chá.",
     facts: [
