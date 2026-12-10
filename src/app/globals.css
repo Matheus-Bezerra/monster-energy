@@ -209,7 +209,7 @@
 }
 
 /* Entrada da hero: oculta os itens até a timeline posicioná-los (ver HERO_ENTRY em story.ts).
-   Rede de segurança: se o JS não rodar, tudo reaparece sozinho em 2,5 s. */
+   Rede de segurança: se o JS não rodar, tudo reaparece sozinho em 5 s. */
 html[data-hero-pending]
   :is(
     .hero-ln > span,
@@ -226,11 +226,26 @@ html[data-hero-pending]
     .hero-side > span
   ) {
   visibility: hidden;
-  animation: hero-entry-failsafe 0s linear 2.5s forwards;
+  animation: hero-entry-failsafe 0s linear 5s forwards;
 }
 @keyframes hero-entry-failsafe {
   to {
     visibility: visible;
+  }
+}
+
+/* Abertura da hero: garras começam ocultas (a timeline as risca de cima para baixo). */
+.hero-m-claw {
+  clip-path: inset(0 0 100% 0);
+}
+/* Antes do JS: o fundo da abertura já cobre a hero (sem o N), para nada aparecer montado. */
+html[data-hero-pending] .hero-intro {
+  visibility: visible;
+  animation: hero-intro-failsafe 0s linear 5s forwards;
+}
+@keyframes hero-intro-failsafe {
+  to {
+    visibility: hidden;
   }
 }
 

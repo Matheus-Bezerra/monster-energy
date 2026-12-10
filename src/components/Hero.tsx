@@ -7,6 +7,7 @@ import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { applyTheme, gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { CLAW_M } from "@/data/brand";
 import { HERO_ENTRY } from "@/data/story";
 import { productHref } from "@/lib/products";
 import { selectProduct, useSelectedId } from "@/lib/selection";
@@ -26,15 +27,6 @@ const LAYERS = [
   { name: "front", depth: 70 },
 ] as const;
 type LayerName = (typeof LAYERS)[number]["name"];
-
-/** Faixas da entrada (desenho próprio): posição horizontal e largura, em vw. */
-const SLASHES = [
-  { x: -6, w: 22 },
-  { x: 14, w: 9 },
-  { x: 34, w: 26 },
-  { x: 60, w: 11 },
-  { x: 76, w: 24 },
-] as const;
 
 /** Faíscas (traços) e gotas de condensação desenhadas em código. Posições fixas (sem Math.random: SSR estável). */
 const SPARKS: readonly { l: number; t: number; h: number; r: number; layer: LayerName }[] = [
@@ -230,38 +222,101 @@ export function Hero({ products }: { products: Product[] }) {
           const el = root.current;
           if (!el) return;
 
-          // Entrada (~1,4 s, toda vez que a hero monta). A lata só se move com transform:
-          // nunca fica em opacity 0, por causa do LCP. Tudo usa `from`, então o estado
-          // final é o do HTML (sem JS ou com movimento reduzido, a composição já está pronta).
-          const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-          // Faixas verdes atravessam a tela de cima para baixo e revelam a cena
-          tl.set(".hero-slashes", { autoAlpha: 1 })
+          // Entrada (~2,3 s, toda vez que a hero monta). 1) O M de garra é riscado em três
+          // golpes sobre o fundo escuro e dá um tranco; 2) as garras se esticam e somem enquanto
+          // o fundo se abre ao meio e a lata cai pela abertura; 3) "MONSTER" nasce letra por
+          // letra e o resto monta em cascata. A lata só se move com transform (nunca opacity 0,
+          // por causa do LCP). Tudo usa `from`: sem JS ou com movimento reduzido, o HTML já é o fim.
+          const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+          const R = 1; // instante em que o fundo abre e a hero começa a montar
+          gsap.set(".hero-intro", { autoAlpha: 1 });
+          tl.fromTo(
+            ".hero-m-claw",
+            { clipPath: "inset(0% 0% 100% 0%)", y: -14 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              duration: 0.32,
+              stagger: 0.14,
+              ease: "power2.in",
+            },
+            0.05,
+          )
+            // Tranco: o M cresce e treme ao terminar o último risco
             .fromTo(
-              ".hero-slash",
-              { yPercent: -120, skewX: -14 },
-              { yPercent: 120, duration: 0.75, stagger: 0.05, ease: "power3.inOut" },
-              0,
+              ".hero-m",
+              { scale: 1 },
+              { scale: 1.06, duration: 0.3, ease: "back.out(3)" },
+              0.66,
             )
-            .set(".hero-slashes", { autoAlpha: 0 })
-            .from(".hero-ln > span", { yPercent: 115, duration: 0.9, stagger: 0.07 }, 0.18)
+            .to(
+              ".hero-m",
+              {
+                keyframes: [
+                  { x: -6, duration: 0.04 },
+                  { x: 6, duration: 0.05 },
+                  { x: -3, duration: 0.04 },
+                  { x: 0, duration: 0.05 },
+                ],
+              },
+              0.66,
+            )
+            // Abertura: garras se esticam e somem; o fundo se parte ao meio
+            .to(
+              ".hero-m-claw",
+              { scaleY: 1.5, opacity: 0, duration: 0.45, stagger: 0.05, ease: "power3.in" },
+              R - 0.1,
+            )
+            .to(
+              ".hero-intro-half[data-half='a']",
+              { xPercent: -101, duration: 0.8, ease: "power3.inOut" },
+              R,
+            )
+            .to(
+              ".hero-intro-half[data-half='b']",
+              { xPercent: 101, duration: 0.8, ease: "power3.inOut" },
+              R,
+            )
+            .set(".hero-intro", { autoAlpha: 0 })
             .from(
               ".hero-can-in",
               { yPercent: -120, rotate: -24, duration: 1, ease: "back.out(1.4)" },
-              0.12,
+              R + 0.08,
             )
+            // "MONSTER" nasce letra por letra, do centro para as pontas
             .from(
-              ".hero-ghost > span",
-              { yPercent: 30, opacity: 0, duration: 1.1, stagger: 0.1 },
-              0.1,
+              ".hero-ghost-ch",
+              {
+                yPercent: 110,
+                opacity: 0,
+                rotate: (i: number) => (i % 2 ? 9 : -9),
+                duration: 0.9,
+                stagger: { each: 0.06, from: "center" },
+                ease: "back.out(1.6)",
+              },
+              R - 0.05,
+            )
+            // Título: cada linha entra por um corte inclinado
+            .from(
+              ".hero-ln > span",
+              {
+                x: -40,
+                clipPath: "polygon(0% 0%, 0% 0%, -25% 100%, -25% 100%)",
+                duration: 0.8,
+                stagger: 0.09,
+                ease: "power3.out",
+                clearProps: "clipPath",
+              },
+              R + 0.15,
             )
             .fromTo(
               ".hero-shock",
               { scale: 0.2, opacity: 1 },
               { scale: 1.5, opacity: 0, duration: 0.9, ease: "power2.out" },
-              0.55,
+              R + 0.5,
             )
-            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.1 }, 0.4)
-            .from(".hero-layer", { opacity: 0, duration: 0.9, stagger: 0.1 }, 0.45)
+            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.1 }, R + 0.3)
+            .from(".hero-layer", { opacity: 0, duration: 0.9, stagger: 0.1 }, R + 0.35)
             // Seletor: bolinhas entram da direita, uma por uma, com giro e leve salto
             .from(
               ".hero-chip",
@@ -274,19 +329,19 @@ export function Hero({ products }: { products: Product[] }) {
                 stagger: 0.06,
                 ease: "back.out(1.7)",
               },
-              0.2,
+              R + 0.2,
             )
             .from(
               ".hero-pick-info > *",
               { x: 40, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power3.out" },
-              0.35,
+              R + 0.35,
             )
-            .from(".hero-hint", { x: -30, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.6)
+            .from(".hero-hint", { x: -30, opacity: 0, duration: 0.6, ease: "power3.out" }, R + 0.6)
             // Textos e botões da esquerda: selo, texto (revelado por máscara) e cada botão
             .from(
               ".hero-meta-eyebrow",
               { x: -30, opacity: 0, duration: 0.5, ease: "power3.out" },
-              0.4,
+              R + 0.4,
             )
             .from(
               ".hero-meta-lead",
@@ -298,7 +353,7 @@ export function Hero({ products }: { products: Product[] }) {
                 ease: "power3.out",
                 clearProps: "clipPath",
               },
-              0.48,
+              R + 0.48,
             )
             .from(
               ".hero-cta > *",
@@ -310,15 +365,28 @@ export function Hero({ products }: { products: Product[] }) {
                 stagger: 0.08,
                 ease: "back.out(1.8)",
               },
-              0.6,
+              R + 0.6,
             )
+            // Brilho que atravessa o botão principal quando ele assenta
+            .fromTo(
+              ".hero-cta-shine",
+              { xPercent: -130, opacity: 1 },
+              { xPercent: 420, duration: 0.7, ease: "power2.inOut" },
+              R + 1.05,
+            )
+            .set(".hero-cta-shine", { opacity: 0 })
             .from(
               ".hero-side > span",
               { x: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power3.out" },
-              0.7,
+              R + 0.7,
             );
           // Tudo já está no estado inicial da entrada: libera a ocultação do primeiro paint
           document.documentElement.removeAttribute(HERO_ENTRY.attr);
+          // Só dispara quando a hidratação do resto da página terminar: as tarefas longas do
+          // primeiro carregamento (outras cenas, ScrollTriggers) faziam a entrada engasgar.
+          const start = () => tl.play();
+          const idle = window.requestIdleCallback?.(start, { timeout: 350 });
+          const fallback = idle === undefined ? window.setTimeout(start, 120) : 0;
 
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");
@@ -431,6 +499,9 @@ export function Hero({ products }: { products: Product[] }) {
 
           return () => {
             motionOn.current = false;
+            if (idle !== undefined) window.cancelIdleCallback(idle);
+            window.clearTimeout(fallback);
+            tl.kill();
             gate.kill();
             window.removeEventListener("pointermove", onMove);
             shine?.style.removeProperty("--can-mask");
@@ -479,7 +550,11 @@ export function Hero({ products }: { products: Product[] }) {
       >
         {HERO.ghost.map((part) => (
           <span key={part} className="block dk:inline">
-            {part}
+            {Array.from(part).map((ch, i) => (
+              <span key={`${ch}-${i}`} className="hero-ghost-ch inline-block">
+                {ch}
+              </span>
+            ))}
           </span>
         ))}
       </div>
@@ -618,7 +693,13 @@ export function Hero({ products }: { products: Product[] }) {
             {HERO.lead}
           </p>
           <div className="hero-cta flex flex-wrap gap-2.5">
-            <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
+            <ButtonLink href={HERO.ctaPrimary.href}>
+              <span
+                aria-hidden="true"
+                className="hero-cta-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)] opacity-0"
+              />
+              {HERO.ctaPrimary.label}
+            </ButtonLink>
             <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
               {HERO.ctaSecondary.label}
             </ButtonLink>
@@ -712,18 +793,31 @@ export function Hero({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      {/* Faixas da entrada: invisíveis por padrão; só a timeline de entrada as mostra. */}
+      {/* Abertura da hero: fundo em duas metades e o M de garra (provisório, ver CLAW_M).
+          Invisível por padrão; só a timeline de entrada a mostra. */}
       <div
         aria-hidden="true"
-        className="hero-slashes pointer-events-none invisible absolute inset-0 z-4 overflow-hidden"
+        className="hero-intro pointer-events-none invisible absolute inset-0 z-4 overflow-hidden"
       >
-        {SLASHES.map((sl) => (
-          <i
-            key={sl.x}
-            className="hero-slash absolute -top-[15%] block h-[130%] bg-accent will-change-transform"
-            style={{ left: `${sl.x}vw`, width: `${sl.w}vw` }}
-          />
-        ))}
+        <div
+          data-half="a"
+          className="hero-intro-half absolute inset-y-0 left-0 w-[calc(50%+1px)] bg-bg"
+        />
+        <div
+          data-half="b"
+          className="hero-intro-half absolute inset-y-0 right-0 w-[calc(50%+1px)] bg-bg"
+        />
+        <div className="hero-m absolute top-1/2 left-1/2 aspect-[300/360] h-[46svh] -translate-1/2">
+          {CLAW_M.strokes.map((d) => (
+            <svg
+              key={d}
+              viewBox={CLAW_M.viewBox}
+              className="hero-m-claw absolute inset-0 size-full origin-top fill-accent"
+            >
+              <path d={d} />
+            </svg>
+          ))}
+        </div>
       </div>
 
       <div ref={fxRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-70" />
