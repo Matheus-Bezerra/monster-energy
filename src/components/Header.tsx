@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { NAV } from "@/data/copy";
+import { NAV, NEW_TAB } from "@/data/copy";
 import { EXTERNAL, OFFICIAL } from "@/data/links";
 import { useAtmosphere } from "./AtmosphereProvider";
 import { BrandMark } from "./BrandMark";
@@ -16,6 +16,22 @@ export function Header() {
   const active = useAtmosphere();
   const [solid, setSolid] = useState(false);
   const progRef = useRef<HTMLDivElement>(null);
+
+  // A faixa de aviso pode quebrar em mais linhas: mede a altura real e
+  // atualiza --notice-h (usada pelo menu, painel e espaçamentos).
+  useEffect(() => {
+    const notice = document.querySelector<HTMLElement>("[data-notice]");
+    if (!notice) return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() =>
+      root.style.setProperty("--notice-h", `${Math.ceil(notice.offsetHeight)}px`),
+    );
+    ro.observe(notice);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--notice-h");
+    };
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -82,7 +98,7 @@ export function Header() {
           className="group relative px-3.5 py-2.5 text-[13px] font-semibold tracking-[0.06em] uppercase"
         >
           {NAV.official}
-          <span className="sr-only"> (abre em nova aba)</span>
+          <span className="sr-only">{NEW_TAB}</span>
           <span
             aria-hidden="true"
             className="absolute inset-x-3.5 bottom-1 h-0.5 origin-right scale-x-0 bg-accent transition-transform duration-350 group-hover:origin-left group-hover:scale-x-100"

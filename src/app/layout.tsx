@@ -52,7 +52,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+  modal,
+}: {
+  children: ReactNode;
+  /** Slot @modal: detalhe do produto em painel (rota interceptada). */
+  modal: ReactNode;
+}) {
   return (
     <html lang="pt-BR" className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}>
       <body>
@@ -78,6 +85,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        {modal}
       </body>
     </html>
   );

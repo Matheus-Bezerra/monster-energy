@@ -5,6 +5,7 @@ export function Notice() {
   return (
     <p
       role="note"
+      data-notice
       className="bg-footer px-(--gutter) py-1.5 text-center font-mono text-[10.5px] leading-[1.45] tracking-[0.04em] text-footer-fg/80"
     >
       {NOTICE}

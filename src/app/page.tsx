@@ -1,9 +1,11 @@
+import { EndMarquee } from "@/components/EndMarquee";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
 import { LineBand } from "@/components/LineBand";
 import { LinesIntro } from "@/components/LinesIntro";
 import { Manifesto } from "@/components/Manifesto";
 import { ProductGrid } from "@/components/ProductGrid";
+import { UniverseGrid } from "@/components/UniverseGrid";
 import { HERO } from "@/data/copy";
 import { FAVORITE_IDS } from "@/data/favorites";
 import { LINES, LINE_ORDER } from "@/data/lines";
@@ -28,6 +30,8 @@ export default function Home() {
         />
       ))}
       <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
+      <UniverseGrid />
+      <EndMarquee products={PRODUCTS} />
     </>
   );
 }

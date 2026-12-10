@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
 import { BASE_THEME } from "@/data/lines";
 import { useActiveSection, type ActiveSection } from "@/hooks/useActiveSection";
-import { applyTheme } from "@/lib/gsap";
+import { applyTheme, ScrollTrigger } from "@/lib/gsap";
 import { themeStyle } from "@/lib/theme";
 
 const AtmosphereContext = createContext<ActiveSection | null>(null);
@@ -28,6 +28,19 @@ export function AtmosphereProvider({ children }: { children: ReactNode }) {
     applyTheme(ref.current, active.theme, first.current ? 0 : 0.6);
     first.current = false;
   }, [active]);
+
+  // Link direto com âncora (/#universo): as seções fixadas só ganham altura
+  // depois do primeiro refresh do ScrollTrigger, então realinha uma vez.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const onRefresh = () => {
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+    };
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+    return () => ScrollTrigger.removeEventListener("refresh", onRefresh);
+  }, []);
 
   return (
     <AtmosphereContext.Provider value={active}>

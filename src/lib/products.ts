@@ -36,6 +36,15 @@ export function neighbor(id: string, dir: 1 | -1): Product {
   return PRODUCTS[(((i + dir) % n) + n) % n]!;
 }
 
+/** id do título no painel (único por produto: o Next mantém rotas ocultas no DOM). */
+export const sheetTitleId = (id: string): string => `sheet-title-${id}`;
+
+/** Produto a partir de um caminho /produtos/{linha}/{id}. */
+export function productFromPath(path: string): Product | undefined {
+  const [, root, linha, slug] = path.split("/");
+  return root === "produtos" && linha && slug ? productFromParams(linha, slug) : undefined;
+}
+
 export const allProductParams = () =>
   PRODUCTS.map((p) => ({ linha: LINES[p.line].path, slug: p.id }));
 

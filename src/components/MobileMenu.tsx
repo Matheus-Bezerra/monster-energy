@@ -11,7 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { NAV } from "@/data/copy";
+import { NAV, NEW_TAB } from "@/data/copy";
 import { LINES, LINE_ORDER } from "@/data/lines";
 import { EXTERNAL, OFFICIAL } from "@/data/links";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -99,7 +99,7 @@ export function MobileMenu() {
         ))}
         <a className={big} href={OFFICIAL.home} {...EXTERNAL} onClick={onNavigate}>
           {NAV.official}
-          <span className="sr-only"> (abre em nova aba)</span>
+          <span className="sr-only">{NEW_TAB}</span>
         </a>
       </nav>
       <button

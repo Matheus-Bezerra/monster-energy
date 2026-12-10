@@ -106,6 +106,9 @@ export const CATALOG = {
   note: "Disponibilidade pode variar por região. Fonte: monsterenergy.com/pt-br/products, consultado em 10/12/2026.",
 } as const;
 
+/** Sufixo lido por leitores de tela em links externos. */
+export const NEW_TAB = " (abre em nova aba)";
+
 export const DETAIL = {
   close: "Fechar detalhes",
   back: "Voltar ao catálogo",
@@ -135,6 +138,7 @@ export const UNIVERSE = {
   placeholder: ["Foto / vídeo oficial", "direitos de imagem a verificar"],
   readHeadline: "Ler no site oficial ↗",
   readPlaceholder: "Fonte: site oficial ↗",
+  count: (n: number) => `${n} ${n === 1 ? "item" : "itens"}`,
 } as const;
 
 export const END = {
