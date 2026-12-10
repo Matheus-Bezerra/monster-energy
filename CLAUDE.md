@@ -30,7 +30,10 @@ React Bits só com motivo claro e depois de perguntar.
 
 ## Comandos
 pnpm dev · pnpm lint · pnpm tsc --noEmit · pnpm build
+Para conferir uma mudança, basta `pnpm tsc --noEmit` e `pnpm lint` (e o dev já rodando). `pnpm build` só quando eu pedir.
 
 ## Git
+SÓ fazer commit com minha aprovação explícita no chat. Ao terminar uma mudança, mostrar o que mudou, propor a mensagem
+de commit e esperar meu "ok". Nada de commit automático.
 Conventional Commits (tipo(escopo): descrição em português, imperativo, minúsculas). Branch própria, commits por fase ou menores.
 NUNCA git push, nem alterar remotes ou abrir PR: o push é manual. Sem --force nem reescrever histórico.
