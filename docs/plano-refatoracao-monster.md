@@ -184,7 +184,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F3 Abertura | F1, F4 | 🔵 |
 | F4 Hero nova | F1, F2 (Original Green) | 🔵 |
 | F4a Hero com seletor · dados e estado | F4 | 🔵 |
-| F4b Hero com seletor · composição estática | F4a | 🟡 |
+| F4b Hero com seletor · composição estática | F4a | 🔵 |
 | F4c Hero com seletor · troca animada | F4b | ⬜ |
 | F4d Hero com seletor · contrato com a rolagem | F4c | ⬜ |
 | F5 CanStage + capítulo Original (lê `selectedId`) | F4d | ⬜ |
@@ -250,6 +250,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Estado:** `src/lib/selection.ts` (`selectedId`, `useSelectedId`) e `src/data/hero-lineup.ts`. Consumidores: Hero (F4b–c), CanStage (F5), Linhas (F7), Fechamento (F13).
 - **F4a:** dados e estado, sem mudança visual. **F4b:** layout desktop/mobile com seletor (troca simples, sem animação; miniaturas são links para a página do produto sem JS). **F4c:** troca animada (tema, lata, onda, motivo, info, pré-carga, teclado, swipe). **F4d:** parallax de scroll coerente e âncora lendo `selectedId`; atualizar HANDOFF.
 - **F4a feito (10/12/2026):** `hero-lineup.ts`, `selection.ts`, `heroLineup()` em `lib/products.ts`. Auditoria de resolução (foto do card, largura × altura): Original Green 286×716 (HD 591×1440), Ultra Watermelon 358×901, Mango Loco 286×714, Ice Tea Limão 400×934. Numa lata de ~76svh (≈ 680 px) só a Original Green fica nítida em tela 2×; as outras ficam suaves (aceito até chegarem as fotos em alta).
+- **F4b feito (10/12/2026):** `Hero` recebe `products` (lista da F4a) e lê `useSelectedId`. Desktop: título à esquerda (menor), lata ao centro, seletor à direita (4 miniaturas redondas, contador, nome, linha, até 2 fatos conferidos com "Segundo a página oficial", "Ver lata"). Mobile: lata menor, miniaturas + nome + linha acima do dock; o parágrafo de apoio e os CTAs da hero ficam só no desktop (o dock já tem o CTA). Troca ainda **sem animação** (tema e lata mudam direto, `data-atmo` atualizado, cabeçalho segue). Miniaturas são `<a href>` para a página da lata (sem JS navegam; com JS selecionam; ctrl/cmd-clique abre normalmente). **Desvio do plano:** lista de links com `aria-current`, não tablist; setas de teclado entram na F4c. `HERO.productId` removido; `HERO.eyebrow` virou "Catálogo Brasil". Verificado em ~440 px e em iframe 1440×900; lint, tsc e build ok. Pendente: conferir 1024/768/360 e Lighthouse na F4c.
 - **Assets (opcional):** só a Original Green tem versão em alta. Para nitidez em retina: Ultra Watermelon, Mango Loco e Ice Tea Limão com ≥ 1400 px de altura e fundo transparente (IA só com aprovação).
 
 ### F5 · CanStage + capítulo Original

@@ -53,16 +53,25 @@ export const HERO = {
   /** Palavra gigante decorativa atrás da lata (2 linhas no celular, 1 no desktop). */
   ghost: ["MON", "STER"],
   titleLabel: "Entre no universo Monster.",
-  eyebrow: "Monster Energy · Original Green",
+  eyebrow: "Catálogo Brasil",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
   ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
   hint: "Toque na lata",
-  side: ["Original Green · 473 ml", "Role ↓"],
+  side: ["Role ↓"],
   canLabel: "Ative para uma surpresa.",
   pops: ["Pssst!", "Crack!", "Bora!"],
-  /** Produto da abertura. */
-  productId: "original-green",
+  /** Seletor de latas (F4b). */
+  picker: {
+    label: "Escolha a lata",
+    group: "Latas da primeira tela",
+    index: (i: number, total: number) =>
+      `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
+    detail: "Ver lata",
+    live: (name: string) => `Lata selecionada: ${name}.`,
+    chip: (name: string) => `Escolher ${name}`,
+    factsSource: "Segundo a página oficial",
+  },
 } as const;
 
 export const INTRO_COPY = {

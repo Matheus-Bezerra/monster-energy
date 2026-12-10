@@ -1,12 +1,15 @@
 "use client";
 
-import { useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { HERO } from "@/data/copy";
 import { HD_IMAGES } from "@/data/hd-images.generated";
-import { BASE_THEME } from "@/data/lines";
+import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { INTRO } from "@/data/story";
+import { productHref } from "@/lib/products";
+import { selectProduct, useSelectedId } from "@/lib/selection";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
 import { encodeTheme, themeStyle } from "@/lib/theme";
 import { ButtonLink } from "./Button";
@@ -49,13 +52,31 @@ const DROPS: readonly { l: number; t: number; s: number; layer: LayerName }[] = 
  * camadas de parallax (riscos, faíscas, gotas) e brilho que passa na lata.
  * Sem movimento ou sem JS: composição completa e estática.
  */
-export function Hero({ product }: { product: Product }) {
+export function Hero({ products }: { products: Product[] }) {
+  const selectedId = useSelectedId();
+  const index = Math.max(
+    0,
+    products.findIndex((p) => p.id === selectedId),
+  );
+  const product = products[index]!;
+  const line = LINES[product.line];
+  const facts = (product.facts ?? []).filter((f) => f.value).slice(0, 2);
   const root = useRef<HTMLElement>(null);
   const canRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const fxRef = useRef<HTMLDivElement>(null);
   const motionOn = useRef(false);
   const maskSrc = (HD_IMAGES[product.id] ?? product.image)?.src.split("?")[0];
+  const maskRef = useRef(maskSrc);
+
+  // Troca de lata: o brilho em máscara acompanha a imagem atual (só depois de ligado pela entrada).
+  useEffect(() => {
+    maskRef.current = maskSrc;
+    const shine = root.current?.querySelector<HTMLElement>(".hero-shine");
+    if (motionOn.current && shine?.style.getPropertyValue("--can-mask") && maskSrc) {
+      shine.style.setProperty("--can-mask", `url(${maskSrc})`);
+    }
+  }, [maskSrc]);
 
   useGSAP(
     () => {
@@ -79,7 +100,7 @@ export function Hero({ product }: { product: Product }) {
             .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.6 }, "<")
             .from(".hero-layer", { opacity: 0, duration: 1.4, stagger: 0.15 }, "<")
             .from(
-              ".hero-meta > *, .hero-side, .hero-hint",
+              ".hero-meta > *, .hero-pick, .hero-side, .hero-hint",
               { y: 26, opacity: 0, stagger: 0.07, duration: 0.9 },
               "-=1",
             );
@@ -99,8 +120,8 @@ export function Hero({ product }: { product: Product }) {
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");
           const bar = el.querySelector<HTMLElement>(".hero-shine-bar");
-          if (shine && bar && maskSrc) {
-            shine.style.setProperty("--can-mask", `url(${maskSrc})`);
+          if (shine && bar && maskRef.current) {
+            shine.style.setProperty("--can-mask", `url(${maskRef.current})`);
             gsap.set(shine, { opacity: 1 });
           }
           const sweep = gsap.timeline({ repeat: -1, repeatDelay: 4.5, delay: 1.6, paused: true });
@@ -170,7 +191,7 @@ export function Hero({ product }: { product: Product }) {
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
             .to(".hero-ghost", { yPercent: 14, scale: 1.06 }, 0)
             .to(".hero-glow", { scale: 1.5, opacity: 0.85 }, 0)
-            .to(".hero-meta, .hero-side, .hero-hint", { opacity: 0, y: -40 }, 0);
+            .to(".hero-meta, .hero-pick, .hero-side, .hero-hint", { opacity: 0, y: -40 }, 0);
 
           return () => {
             motionOn.current = false;
@@ -193,9 +214,9 @@ export function Hero({ product }: { product: Product }) {
     <section
       ref={root}
       id="inicio"
-      data-atmo={encodeTheme(BASE_THEME)}
+      data-atmo={encodeTheme(product.theme)}
       data-nav="inicio"
-      style={themeStyle(BASE_THEME)}
+      style={themeStyle(product.theme)}
       className="relative h-svh min-h-[600px] overflow-clip bg-bg text-fg dk:min-h-[540px]"
     >
       <div
@@ -250,7 +271,7 @@ export function Hero({ product }: { product: Product }) {
         className="hero-shock pointer-events-none absolute top-[55%] left-1/2 z-1 aspect-square w-[90vw] -translate-1/2 rounded-full border-2 border-accent opacity-0 dk:top-[51%] dk:w-[46vw]"
       />
 
-      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--notice-h)+104px)] z-1 text-center font-display text-(length:--text-hero) leading-(--leading-tight-display) uppercase dk:top-[46%] dk:-translate-y-[54%] dk:text-(length:--text-hero-dk)">
+      <h1 className="pointer-events-none absolute inset-x-0 top-[calc(var(--notice-h)+104px)] z-1 text-center font-display text-[length:13vw] leading-(--leading-tight-display) uppercase dk:inset-x-auto dk:top-[26%] dk:left-(--gutter) dk:text-left dk:text-[length:min(7.8vw,14svh)]">
         {HERO.title.map((line, i) => (
           <span key={line} className="hero-ln block overflow-hidden px-[.06em] py-[.02em]">
             <span className={`inline-block ${i === HERO.title.length - 1 ? "text-outline" : ""}`}>
@@ -274,7 +295,7 @@ export function Hero({ product }: { product: Product }) {
             burst();
           }
         }}
-        className="absolute top-[55%] left-1/2 z-2 h-[50svh] -translate-1/2 cursor-pointer dk:top-[51%] dk:h-[76svh]"
+        className="absolute top-[50%] left-1/2 z-2 h-[40svh] -translate-1/2 cursor-pointer dk:top-[51%] dk:h-[76svh]"
       >
         <div className="hero-can-in h-full">
           <div className="hero-can-float h-full">
@@ -284,7 +305,7 @@ export function Hero({ product }: { product: Product }) {
                   product={product}
                   stamp
                   decorative
-                  priority
+                  priority={product.id === products[0]?.id}
                   hd
                   sizes="(min-width: 761px) 32vh, 22vh"
                   className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
@@ -303,22 +324,87 @@ export function Hero({ product }: { product: Product }) {
 
       <p
         aria-hidden="true"
-        className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[30%] dk:right-auto dk:left-[calc(50%+11vw)]"
+        className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)]"
       >
         {HERO.hint}
       </p>
 
-      <div className="hero-meta absolute inset-x-5 bottom-24 z-3 grid gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:max-w-[min(560px,40vw)] dk:gap-3.5">
+      <div className="hero-meta absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
         <Eyebrow>{HERO.eyebrow}</Eyebrow>
-        <p className="max-w-[44ch] text-[15px] leading-normal text-fg/85 dk:text-(length:--text-lead)">
+        <p className="max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
           {HERO.lead}
         </p>
-        <div className="hidden flex-wrap gap-2.5 dk:flex">
+        <div className="flex flex-wrap gap-2.5">
           <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
           <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
             {HERO.ctaSecondary.label}
           </ButtonLink>
         </div>
+      </div>
+
+      <div className="hero-pick absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:right-(--gutter) dk:bottom-auto dk:top-[36%] dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
+        <nav aria-label={HERO.picker.group}>
+          <ul className="flex gap-2.5">
+            {products.map((p, i) => {
+              const active = i === index;
+              return (
+                <li key={p.id}>
+                  <Link
+                    href={productHref(p)}
+                    aria-current={active ? "true" : undefined}
+                    aria-label={HERO.picker.chip(p.full)}
+                    data-cursor
+                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      selectProduct(p.id);
+                    }}
+                    className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                      active
+                        ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
+                        : "opacity-70 hover:opacity-100"
+                    }`}
+                    style={{ background: p.theme.bg2 }}
+                  >
+                    <span className="absolute top-[4%] left-1/2 block h-[118px] -translate-x-1/2 rotate-[22deg]">
+                      <CanIllustration product={p} decorative sizes="40px" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
+          <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
+            {HERO.picker.label} · {HERO.picker.index(index, products.length)}
+          </p>
+          <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
+            {product.short}
+          </p>
+          <p className="font-mono text-[11px] tracking-label text-accent uppercase">{line.name}</p>
+          {facts.length > 0 && (
+            <dl className="hidden gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase dk:grid">
+              {facts.map((f) => (
+                <div key={f.label} className="flex gap-2">
+                  <dt className="text-fg/60">{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+              <p className="mt-1 text-[10px] text-fg/50 normal-case">{HERO.picker.factsSource}</p>
+            </dl>
+          )}
+          <Link
+            href={productHref(product)}
+            className="hidden min-h-11 items-center gap-2 font-mono text-[12px] tracking-label text-accent uppercase underline-offset-4 hover:underline focus-visible:underline dk:inline-flex"
+          >
+            {HERO.picker.detail} →
+          </Link>
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {HERO.picker.live(product.full)}
+        </p>
       </div>
 
       <div
