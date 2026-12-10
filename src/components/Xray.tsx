@@ -5,7 +5,7 @@ import { XRAY as COPY } from "@/data/copy";
 import { BASE_THEME } from "@/data/lines";
 import { XRAY } from "@/data/story";
 import type { Product } from "@/data/types";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { xrayProductFor } from "@/lib/products";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
 import { useSelectedId } from "@/lib/selection";
@@ -48,19 +48,32 @@ export function Xray({ products }: { products: readonly Product[] }) {
   const facts = (product.facts ?? []).filter((f): f is { label: string; value: string } => Boolean(f.value));
   const theme = { ...BASE_THEME, accent: product.theme.accent };
 
+  // Pin: criado uma vez só. Refazê-lo ao trocar a lata deixava a seção fixada na posição errada.
+  useGSAP(
+    () => {
+      sceneMedia({
+        desktop: () => {
+          ScrollTrigger.create(
+            sceneTrigger({ trigger: root.current, start: "top top", end: `+=${XRAY.pinDesktop}%`, pin: true, anticipatePin: 1 }),
+          );
+        },
+        mobile: () => {
+          ScrollTrigger.create(
+            sceneTrigger({ trigger: root.current, start: "top top", end: `+=${XRAY.pinMobile}%`, pin: true, anticipatePin: 1 }),
+          );
+        },
+      });
+    },
+    { scope: root },
+  );
+
+  // Conteúdo: depende dos dados da lata, então é refeito ao trocá-la (sem tocar no pin).
   useGSAP(
     () => {
       const el = root.current;
       const build = (pin: number) => {
         const tl = gsap.timeline({
-          scrollTrigger: sceneTrigger({
-            trigger: el,
-            start: "top top",
-            end: `+=${pin}%`,
-            scrub: 0.5,
-            pin: true,
-            anticipatePin: 1,
-          }),
+          scrollTrigger: sceneTrigger({ trigger: el, start: "top top", end: `+=${pin}%`, scrub: 0.5 }),
         });
         tl.from(".xray-head > *", { y: 24, opacity: 0, stagger: 0.12, duration: 0.5 })
           // Varredura: anéis se expandem do centro da lata e colchetes fecham o enquadramento.
@@ -68,7 +81,9 @@ export function Xray({ products }: { products: readonly Product[] }) {
           .from(".xray-corner", { scale: 2.2, opacity: 0, duration: 0.45, ease: "power3.out" }, "<+=.2");
 
         // Um dado por vez: linha se desenha, ponto acende, número conta e o rótulo aparece.
-        const counters: { node: HTMLElement; text: string }[] = [];
+        // O número que conta é um elemento à parte (`.xray-num-live`), sem filhos do React:
+        // o texto exato do dado (`.xray-num-final`) continua no DOM para leitor de tela e sem JS.
+        const lives: { live: HTMLElement; final: HTMLElement }[] = [];
         el?.querySelectorAll<HTMLElement>(".xray-fact").forEach((fact, i) => {
           const at = `fact${i}`;
           tl.addLabel(at, i === 0 ? "+=.15" : `fact${i - 1}+=.45`);
@@ -78,9 +93,13 @@ export function Xray({ products }: { products: readonly Product[] }) {
             .from(fact.querySelector(".xray-flash"), { opacity: 0, scale: 0.4, duration: 0.2 }, `${at}+=.3`)
             .to(fact.querySelector(".xray-flash"), { opacity: 0, scale: 2.2, duration: 0.4 }, `${at}+=.5`);
           const num = fact.querySelector<HTMLElement>(".xray-num");
-          const parsed = num?.dataset.value ? parseValue(num.dataset.value) : null;
-          if (num && parsed) {
-            counters.push({ node: num, text: num.dataset.value ?? "" });
+          const live = num?.querySelector<HTMLElement>(".xray-num-live");
+          const final = num?.querySelector<HTMLElement>(".xray-num-final");
+          const parsed = final?.textContent ? parseValue(final.textContent) : null;
+          if (num && live && final && parsed) {
+            lives.push({ live, final });
+            gsap.set(final, { opacity: 0 }); // ocupa o espaço, mas quem aparece é o contador
+            gsap.set(live, { opacity: 1 });
             const o = { v: 0 };
             tl.fromTo(
               o,
@@ -90,7 +109,7 @@ export function Xray({ products }: { products: readonly Product[] }) {
                 duration: 0.7,
                 ease: "power2.out",
                 onUpdate: () => {
-                  num.textContent = fmt(o.v, parsed.dec, parsed.comma, parsed.unit);
+                  live.textContent = fmt(o.v, parsed.dec, parsed.comma, parsed.unit);
                 },
               },
               `${at}+=.3`,
@@ -104,8 +123,12 @@ export function Xray({ products }: { products: readonly Product[] }) {
         tl.fromTo(".pin-progress-bar", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: tl.duration() }, 0);
 
         return () => {
-          // Fora do modo com movimento: devolve o texto exato do dado.
-          for (const c of counters) c.node.textContent = c.text;
+          // Fora do modo com movimento (ou ao refazer): o dado exato volta a ser o que se vê.
+          for (const { live, final } of lives) {
+            live.textContent = "";
+            gsap.set(live, { opacity: 0 });
+            gsap.set(final, { clearProps: "opacity" });
+          }
         };
       };
       sceneMedia({
@@ -113,7 +136,8 @@ export function Xray({ products }: { products: readonly Product[] }) {
         mobile: () => build(XRAY.pinMobile),
       });
     },
-    { scope: root, dependencies: [product.id] },
+    // revertOnUpdate: sem isso o useGSAP mantém a animação anterior viva ao mudar a dependência (duas timelines no mesmo elemento).
+    { scope: root, dependencies: [product.id], revertOnUpdate: true },
   );
 
   return (
@@ -207,14 +231,10 @@ export function Xray({ products }: { products: readonly Product[] }) {
                   }`}
                 />
                 <span className="xray-label font-mono text-[11px] tracking-label text-fg/70 uppercase">{f.label}</span>
-                <span
-                  aria-hidden="true"
-                  data-value={f.value}
-                  className="xray-num font-display text-[length:min(11vw,5.5svh)] leading-none text-accent dk:text-[length:min(4.2vw,8svh)]"
-                >
-                  {f.value}
+                <span className="xray-num grid font-display text-[length:min(11vw,5.5svh)] leading-none text-accent dk:text-[length:min(4.2vw,8svh)]">
+                  <span className="xray-num-final [grid-area:1/1]">{f.value}</span>
+                  <span aria-hidden="true" className="xray-num-live opacity-0 [grid-area:1/1]" />
                 </span>
-                <span className="sr-only">{f.value}</span>
               </li>
             );
           })}
