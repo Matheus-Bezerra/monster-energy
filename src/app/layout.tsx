@@ -3,7 +3,11 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
 import { CanDefs } from "@/components/CanIllustration";
+import { CursorDot } from "@/components/CursorDot";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { MobileDock } from "@/components/MobileDock";
+import { MenuProvider, MobileMenu } from "@/components/MobileMenu";
 import { Notice } from "@/components/Notice";
 import { NAV, SITE } from "@/data/copy";
 import "./globals.css";
@@ -60,9 +64,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {NAV.skip}
         </a>
         <AtmosphereProvider>
-          <div className="fixed inset-x-0 top-0 z-40">
-            <Notice />
-          </div>
+          <MenuProvider>
+            <div className="fixed inset-x-0 top-0 z-40">
+              <Notice />
+              <Header />
+            </div>
+            <MobileDock />
+            <MobileMenu />
+          </MenuProvider>
+          <CursorDot label={NAV.cursor} />
         </AtmosphereProvider>
         <main id="conteudo" tabIndex={-1} className="outline-none">
           {children}

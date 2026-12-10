@@ -36,7 +36,7 @@
 
   /* Escala tipográfica */
   --text-hero: 21vw;
-  --text-hero-dk: 15.6vw;
+  --text-hero-dk: min(15.6vw, 25svh);
   --text-section: clamp(52px, 9vw, 150px);
   --text-fav: clamp(44px, 5.6vw, 92px);
   --text-fav-name: clamp(46px, 5.6vw, 96px);
@@ -91,7 +91,7 @@
   --on: #060806;
   --gutter: var(--spacing-gutter);
   --section-y: var(--spacing-section);
-  --notice-h: 32px;
+  --notice-h: 44px;
   color-scheme: dark;
 }
 
@@ -99,6 +99,13 @@
   :root {
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);
+    --notice-h: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

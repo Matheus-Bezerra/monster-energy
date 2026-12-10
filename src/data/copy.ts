@@ -31,6 +31,7 @@ export const NAV = {
     { id: "universo", label: "Universo", href: "/#universo" },
   ],
   official: "Oficial ↗",
+  cursor: "Ver",
   cta: "Explorar latas",
   ctaHref: "/#produtos",
   dock: { label: "Navegação rápida", openMenu: "Abrir menu", favorites: "Favoritos dos fãs" },
