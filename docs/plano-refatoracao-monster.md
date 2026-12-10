@@ -178,7 +178,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 | Fatia | Depende de | Estado |
 |---|---|---|
-| F0 Preparação | — | ⬜ |
+| F0 Preparação | — | 🔵 |
 | F1 Fundação de cenas | F0 | ⬜ |
 | F2 Assets em alta | F0 (paralela a F1) | ⬜ |
 | F3 Abertura | F1, F4 | ⬜ |
@@ -201,6 +201,15 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** branch `refactor/experiencia-imersiva`; commit do `.gitignore` e deste doc; medição inicial (Lighthouse mobile/desktop da home atual) anotada aqui.
 - **Arquivos:** `.gitignore`, `docs/plano-refatoracao-monster.md`.
 - **Pronto quando:** branch criada, vídeo ignorado, números de base registrados.
+- **Feito (10/12/2026):** branch `refactor/experiencia-imersiva` criada, commit `5ea1094` (plano, `.gitignore`, `CLAUDE.md`, HANDOFF, CREDITS). O PNG da Original Green em alta segue sem versionar em `public/img/products/` até a F2 (importação).
+- **Base da home atual** (Lighthouse CLI, build de produção local, headless, throttling padrão):
+
+| | Performance | A11y | Boas práticas | LCP | CLS | TBT | FCP | Peso |
+|---|---|---|---|---|---|---|---|---|
+| Mobile | **38** | 100 | 96 | 5,9 s | **0,236** | 1.790 ms | 0,9 s | 1.117 KiB |
+| Desktop | 99 | 100 | 96 | 0,7 s | 0 | 110 ms | 0,2 s | 427 KiB |
+
+  Leitura: o mobile já está **abaixo** da meta (≥ 90 / LCP < 2,5 s / CLS < 0,1) antes da refatoração. Candidatos prováveis: GSAP + muitas seções carregadas de uma vez (TBT), imagens da hero e deslocamento de layout. Investigar na F3/F4 (LCP e CLS) e reduzir o peso inicial com a home narrativa (catálogo em `/produtos`, F11). Metas das fatias passam a ser medidas contra esta base.
 
 ### F1 · Fundação de cenas
 - **Objetivo:** padrão comum para cenas com rolagem.
