@@ -1,15 +1,16 @@
+import { HD_IMAGES } from "./hd-images.generated";
 import { LINES } from "./lines";
 import { PRODUCT_IMAGES } from "./product-images.generated";
 import type { Product, Theme } from "./types";
 
 /**
- * Catálogo Brasil · 17 produtos (monsterenergy.com/pt-br/products, 10/12/2026).
+ * Catálogo Brasil · 16 produtos (monsterenergy.com/pt-br/products, 10/12/2026; o 269ML foi removido em 11/12/2026 por decisão de Matheus: sem foto oficial).
  *
  * - Nomes: catálogo oficial.
  * - `officialSlug`: INFERIDO, exceto Original Green e Dragon Ice Tea Limão (HANDOFF §3).
  *   TODO: validar com `pnpm links:check`.
  * - `theme`: revisado a partir das latas reais e aprovado por Matheus (10/12/2026), exceto
- *   Original Green, 269ML e Ice Tea Pêssego (sem foto). `can`: cores da ilustração provisória.
+ *   Original Green e Ice Tea Pêssego (foto enviada em 11/12/2026, tema ainda a revisar). `can`: cores da ilustração provisória.
  * - `description` / `facts`: só o que foi conferido na página oficial.
  *   TODO: importar descrição e dados dos 12 produtos sem texto (nunca inventar).
  * - `image`: preenchido por scripts/download-images.mjs.
@@ -62,17 +63,6 @@ const CATALOG: Product[] = [
     officialSlug: "monster-energy-absolutely-zero",
     can: { body: "#1b1e22", ink: "#D7E0E8" },
     theme: T("#03080b", "#0b3a44", "#eef8fa", "#22d8ee", "#03080b"),
-  },
-  {
-    id: "269ml",
-    line: "energy",
-    short: "269ML",
-    full: "Monster Energy 269ML",
-    officialSlug: "monster-energy-269ml",
-    small: true,
-    // TODO: confirmar sabor e arte da lata menor.
-    can: { body: "#0b0c0b", ink: "#8BEA1F" },
-    theme: LINES.energy.theme,
   },
   {
     id: "ultra-white",
@@ -236,11 +226,12 @@ const CATALOG: Product[] = [
       { label: "Calorias", value: "33 kcal" },
       { label: "Cafeína", value: "137 mg" },
       { label: "Açúcares totais", value: "6 g" },
-      { label: "Volume", value: null },
+      // Volume: 473 ml confirmado por Matheus (11/12/2026) e impresso na lata da foto; a página oficial consultada não o exibia.
+      { label: "Volume", value: "473 ml" },
     ],
-    // TODO: reconfirmar valores; volume não informado na página.
+    // TODO: reconfirmar calorias, cafeína e açúcares na página oficial.
     factsNote:
-      "Valores exibidos na página oficial (cópia de out/2026). Volume não informado na página. Reconfirmar antes de publicar.",
+      "Calorias, cafeína e açúcares: página oficial (cópia de out/2026). Volume de 473 ml informado por Matheus. Reconfirmar antes de publicar.",
     ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-10",
   },
@@ -248,6 +239,7 @@ const CATALOG: Product[] = [
 
 /** Catálogo com `image` preenchido a partir das fotos oficiais baixadas/importadas. */
 export const PRODUCTS: readonly Product[] = CATALOG.map((p) => {
-  const image = PRODUCT_IMAGES[p.id];
+  // Sem foto de catálogo, usa a versão importada em alta (ex.: Ice Tea Pêssego, enviada por Matheus).
+  const image = PRODUCT_IMAGES[p.id] ?? HD_IMAGES[p.id];
   return image ? { ...p, image } : p;
 });

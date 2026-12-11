@@ -23,7 +23,7 @@ const themeFor = (f: CatalogFilter): Theme =>
   f === "all" || f === "fav" ? BASE_THEME : LINES[f].theme;
 
 /**
- * 05 · Catálogo: 17 cards, filtro por linha ou "Favoritos" (seleção) com Flip,
+ * 05 · Catálogo: 16 cards, filtro por linha ou "Favoritos" (seleção) com Flip,
  * contador ao vivo e inclinação 3D com o mouse. Filtro refletido em `?linha=`.
  */
 export function ProductGrid({
