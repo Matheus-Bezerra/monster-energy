@@ -127,7 +127,7 @@ Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **la
 | 2 | Capítulo Original `#original` [pin][scrub] | Contar a marca pela lata | Lata desliza para a esquerda, encolhe ~30 % e gira; à direita entram em sequência as palavras "Pista. Onda. Palco. Rua." (texto aprovado) e a frase do território. No fim, flash para o verde-sinal (herda o Manifesto). | Esquerda, média, gira 0→15° |
 | 3 | Raio-X `#raio-x` [scrub] | Dar profundidade com dados reais | Fundo preto, lata centralizada; linhas-guia desenham até os 4 dados conferidos (170 kcal, 156 mg cafeína, 40 g açúcares, 473 ml), com nota "segundo a página oficial". Inspiração: "Leia o que vai no seu shake". | Centro, de frente, sobe e desce |
 | 4 | Linhas `#linhas` [pin no desktop] | Explorar as 4 linhas | Abas Original · Ultra · Juice · Dragon Tea. Ao trocar: lata atual sai girando, nova entra (direção conforme ordem), fundo/motivo/palavra-fantasma/acento interpolam; chips com as latas da linha trocam a lata em destaque; botão "Ver linha no catálogo" (`/produtos?linha=`). Ultra é o momento claro. | A Original Green "pousa" aqui e vira a primeira lata do explorador |
-| 5 | Dragon Tea `#dragon-tea` | Momento especial | Fundo verde-floresta "enche" de baixo como chá (clip-path em onda), ideograma 茶 se desenha, dourado. Lata gira devagar; dados conferidos de Limão/Pêssego; selo circular com texto girando ("Chá gelado · sem gás", só o que é oficial). | Própria, mais lenta |
+| 5 | ~~Dragon Tea `#dragon-tea`~~ (removida em 11/12/2026, decisão de Matheus) | Momento especial | Fundo verde-floresta "enche" de baixo como chá (clip-path em onda), ideograma 茶 se desenha, dourado. Lata gira devagar; dados conferidos de Limão/Pêssego; selo circular com texto girando ("Chá gelado · sem gás", só o que é oficial). | Própria, mais lenta |
 | 6 | Favoritos `#favoritos` | Seleção dos fãs | Reaproveita `FavoritesShowcase` com composição nova: lata grande, nome-fantasma gigante, troca de atmosfera com flash curto (ref. hero Growth). | Local da seção |
 | 7 | Parede de latas `#todas` | Ponte para o catálogo | 17 latas em fileira/parede colorida (ref. cards coloridos), entrada em lote; CTA "Abrir catálogo" → `/produtos`. | Local |
 | 8 | Universo `#universo` | Território | Faixa marquee inclinada + 3 manchetes reais + placeholders identificados; link para o oficial. | — |
@@ -172,7 +172,7 @@ Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **la
 
 ## 9. Checklist de fatias
 
-Estados: ⬜ pendente · 🟡 em andamento · 🔵 implementado (aguarda revisão de Matheus) · ✅ aprovado por Matheus. **Só Matheus marca ✅.**
+Estados: ⬜ pendente · 🟡 em andamento · ⛔ removida · 🔵 implementado (aguarda revisão de Matheus) · ✅ aprovado por Matheus. **Só Matheus marca ✅.**
 
 Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano específico → aguardar aprovação → implementar → `pnpm lint`, `pnpm tsc --noEmit`, `pnpm build` → explicar como testar e limitações → atualizar estado aqui **e, se algo do HANDOFF mudou, atualizar o `design/HANDOFF.md`**.
 
@@ -191,7 +191,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | 🔵 |
 | F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | 🔵 |
 | F8 Explorador de linhas (mobile) | F7 | 🔵 |
-| F9 Momento Dragon Tea | F1 (F2 ideal) | 🔵 |
+| F9 Momento Dragon Tea (removido em 11/12/2026) | F1 (F2 ideal) | ⛔ |
 | F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | 🔵 |
 | F11 Parede de latas + catálogo em /produtos | F1 | ⬜ |
 | F12 Universo compacto | F1 | ⬜ |
@@ -290,6 +290,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Arquivos:** `src/components/DragonTeaMoment.tsx` (novo), `src/data/lines.ts`/`story.ts`.
 - **Pronto quando:** reduzido mostra estado final; contraste AA no dourado.
 - **Feito (11/12/2026):** `DragonTeaMoment.tsx` (`#dragon-tea`, `data-nav="linhas"`, tema da linha Dragon) entre o explorador e os Favoritos; `DRAGON` em `copy.ts` e `DRAGON_TEA` em `story.ts`; cena marcada `built`. Decisões de Matheus: infusão + ideograma (P5), Limão + Pêssego (a foto do Pêssego chegou depois, em 11/12/2026) com chips que trocam a lata e os dados, selo "Chá gelado · sem gás · 473 ml" (o Pêssego também tem 473 ml, informado por Matheus em 11/12/2026). Infusão: camada de chá com `clip-path: polygon` em onda (nível sobe, onda se acalma no topo). Ideograma 茶: contorno revelado por `clip-path` de cima para baixo e depois o preenchimento (só clip-path/opacity, sem `stroke-dashoffset`). Lata própria balança em `rotation`; selo gira devagar (36 s/volta) só com a cena na tela. Desktop: pin de 80 % (a infusão começa com a cena entrando, a 55 % da tela; encurtado em 11/12/2026 a pedido de Matheus); celular: sem pin, infusão presa à entrada. Dados: os do catálogo (cópia de out/2026) com nota "a reconfirmar" na cena. Título "Chá gelado, sem gás" marcado como texto provisório (TODO). Testado no dev (desktop 1920 e iframe 390): infusão, glyph, troca de sabor, sem overflow lateral, console limpo. **Não testado:** movimento reduzido no navegador, 360 px, Safari/Android, Lighthouse, sem JS. **Pendente:** foto do Limão em alta (P1). Pêssego com foto (enviada em 11/12/2026) e 269ML removido do catálogo (16 produtos).
+- **Removida (11/12/2026, decisão de Matheus):** a seção exclusiva do Dragon Tea saiu da home. Apagados `DragonTeaMoment.tsx`, `DRAGON` (`copy.ts`), `DRAGON_TEA` e a cena `dragon-tea` (`story.ts`). A linha Dragon Tea continua no explorador de linhas, no catálogo e nas páginas de produto; os dados de Limão e Pêssego seguem em `products.ts`. O componente pode ser recuperado do commit `efd8ed8`.
 
 ### F10 · Favoritos recomposto
 - **Resultado:** `FavoritesShowcase` com nova composição e flash de troca; comportamento de tablist mantido.
