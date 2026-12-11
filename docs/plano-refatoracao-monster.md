@@ -192,7 +192,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | 🔵 |
 | F8 Explorador de linhas (mobile) | F7 | 🔵 |
 | F9 Momento Dragon Tea | F1 (F2 ideal) | 🔵 |
-| F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | ⬜ |
+| F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | 🔵 |
 | F11 Parede de latas + catálogo em /produtos | F1 | ⬜ |
 | F12 Universo compacto | F1 | ⬜ |
 | F13 Fechamento (`selectedId` no centro do leque) | F7 | ⬜ |
@@ -294,6 +294,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 ### F10 · Favoritos recomposto
 - **Resultado:** `FavoritesShowcase` com nova composição e flash de troca; comportamento de tablist mantido.
 - **Pronto quando:** sem regressão de teclado/arraste.
+- **Feito (11/12/2026):** decisões de Matheus: **Faixa no desktop e Vitrine no celular** (primeiro houve um alternador visível com os dois modos; Matheus preferiu a mistura e o alternador saiu), **sem pin**. As duas composições vão no HTML e o CSS (`dk:`) mostra uma só (funciona sem JS e sem salto na hidratação). `FavoritesShowcase` é o contêiner: estado comum `index/dir/n/src`, fila que guarda só o último pedido durante a troca animada (só no celular), setas e contador comuns, fundo por lata revelado por `clip-path: circle()` a partir da lata/cartão visível + lampejo curto no acento; cores por `applyTheme` no meio do corte. `FavoritesStrip` (desktop): 6 cartões com o tema da própria lata, lata saindo do topo, tag/número/nome embaixo (texto nunca sobre a lata); ativo por hover (70 ms, só mouse) e foco; setas/teclado (← →) rolam o trilho só quando a troca vem da navegação; arraste com mouse (cancela o clique); cada cartão abre a lata. `FavoritesStage` (celular): lata com sombra de chão, nome-fantasma em contorno, informações, miniaturas em tablist (grade de colunas iguais, `grid-flow-col auto-cols-fr`: a primeira na borda esquerda e a última alinhada à seta da direita, qualquer que seja a quantidade; sem rolagem); troca: a antiga cai, a nova sobe com `back.out`, fantasma no sentido oposto; swipe e toque na lata mantidos. A lista-índice com hover da Vitrine no desktop foi descartada junto com o alternador. **Desvios do plano da fatia:** cartões inativos não ficam a 70 % de opacidade (contraste do texto); só a lata fica a 80 % e o cartão encolhe (`scale .93`); sem `aria-current` nos cartões. **Cuidado registrado:** `drop-shadow` grande nas latas dentro do trilho com `overflow` aparecia como faixa retangular sobre fundo claro (Ultra White); desfoque reduzido. Testado no dev (desktop 1470×802 e iframe 390×844): hover e setas na Faixa, troca animada na Vitrine, atmosfera do cabeçalho, sem rolagem lateral, console sem erros do app. **Não testado:** fila com toques muito rápidos medida quadro a quadro, movimento reduzido no navegador, 360 px, toque real, Safari/Android, Lighthouse, sem JS.
 
 ### F11 · Parede de latas + catálogo em /produtos
 - **Resultado:** cena com as 17 latas e CTA; `ProductGrid` só em `/produtos`; links `/#produtos` atualizados em todo o site (Header, Dock, Menu, Footer, detalhe).

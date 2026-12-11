@@ -115,6 +115,7 @@ export const FAVORITES = {
   detail: "Ver detalhes",
   line: "Ver a linha",
   roledescription: "vitrine",
+  stripLabel: "Favoritos em faixa",
 } as const;
 
 export const LINES_COPY = {

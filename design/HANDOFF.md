@@ -119,7 +119,7 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 | — | Cabeçalho | Início · Produtos · Linhas · Universo · Oficial ↗ + botão "Explorar latas". No mobile: dock inferior (menu · Explorar latas · Favoritos) e menu em tela cheia. | proposta |
 | 1 | `#inicio` | Original Green ilustrada, título "Entre no universo Monster.", CTAs "Explorar produtos" e "Ver as linhas". Clique na lata: surpresa (partículas e onomatopeia). | título provisório |
 | 2 | `#manifesto` | Seção fixada: "Pista. Onda. Palco. Rua." + frase curta. O fundo vira verde ao rolar. | texto provisório |
-| 3 | `#favoritos` | Vitrine das 6 latas: lista (desktop), miniaturas (mobile), setas, teclado, arrastar. Troca nome, descrição, cor, brilho e nome-fantasma. | catálogo oficial |
+| 3 | `#favoritos` | **(F10, 11/12/2026)** Sem pin. Desktop: Faixa com 6 cartões coloridos (tema de cada lata) em trilho com scroll-snap; hover/foco ativam o cartão e trocam a atmosfera; cada cartão é link para a lata. Celular: Vitrine com lata grande, sombra de chão, nome-fantasma em contorno, informações e miniaturas. Setas e contador comuns. | catálogo oficial |
 | 4 | `#linhas` + `#linha-{energy,ultra,juice,dragon}` | Quatro atalhos + um universo em tela cheia por linha, com leque de latas, chips de produtos e botão que filtra o catálogo. | frases provisórias |
 | 5 | `#produtos` | Catálogo: 16 cards, filtros (Todos, 4 linhas, ★ Favoritos), contador, nota de fonte. | catálogo oficial |
 | 6 | Detalhe (`#produto/{id}`) | Painel: nome, nome oficial, linha, descrição, 4 dados, ingredientes, advertências, mais da linha, anterior/próximo, link oficial. | página oficial quando houver |
@@ -172,7 +172,7 @@ Biblioteca do protótipo: GSAP 3.12.5 + ScrollTrigger + Flip. Na implementação
 | Abertura | Título em máscara sobe por linha. A lata entra de cima com rotação e `back.out`, seguida de onda de choque. Flutuação contínua. A lata acompanha o cursor (até ±20 px de deslocamento e ±12° de giro). Ao rolar, a lata sobe, gira e encolhe e os títulos deslizam em sentidos opostos (scrub 0,6). |
 | Surpresa | Clique ou Enter/Espaço na lata: tremor, onomatopeia ("Pssst!", "Crack!", "Bora!") e 26 partículas. Só com movimento ligado. |
 | Transição | `#manifesto` fixado (`pin`, +170%). As quatro palavras surgem em sequência (scrub 0,5); no fim o fundo interpola para `#8BEA1F` e o texto para `#050605`. |
-| Troca de lata (Favoritos) | A nova lata entra deslocada e girada (`expo.out`, 1 s); a antiga sai (0,55 s). Nome, descrição e ghost entram em cascata; o brilho (`.fav-bloom`) cresce. As variáveis do tema são interpoladas em 0,9 s. |
+| Troca de lata (Favoritos) | **Substituído na F10 (11/12/2026):** a antiga cai e some (0,35 s), a nova sobe de baixo com tranco (`back.out(1.4)`, 0,7 s), a sombra de chão pulsa e o nome-fantasma desliza no sentido oposto. O fundo da lata nova é revelado por `clip-path: circle()` a partir da lata/cartão ativo, com lampejo curto no acento; as cores do texto trocam no meio do corte (`applyTheme` 0,3 s). Durante a troca só o último pedido é guardado. |
 | Cabeçalho por universo | IntersectionObserver define o tema do cabeçalho, do dock, da barra de progresso e do cursor conforme a seção. |
 | Linhas | As latas do leque sobem em cascata; título, leque e motivo têm parallax em scrub; abertura em leque com sobreposição calculada pela quantidade de latas (`--n`). |
 | Catálogo | Filtro com **Flip** (cards se reorganizam, entram e saem). Card: preenchimento de cor por baixo no hover, lata inclina e sobe, inclinação 3D com o mouse (±5°). Entrada em lote ao rolar (`ScrollTrigger.batch`). |
@@ -200,15 +200,15 @@ O protótipo muda de layout em **760 px** (largura do dispositivo simulado).
 
 | Faixa | Mudanças |
 |---|---|
-| ≥ 761 px | Menu horizontal com botão de ação. Favoritos em 3 colunas (lista, lata, informações). Catálogo em grade `auto-fill` (mín. 210 px). Linhas em 2 colunas (texto e leque). Universo em grade de 12 colunas (card grande ocupa 8). |
-| ≤ 760 px | Dock inferior flutuante e menu em tela cheia. Abertura com título no topo e lata central. Favoritos em 1 coluna com lata maior, miniaturas roláveis (a lista some) e informações centralizadas. Linhas em 1 coluna com o leque acima do texto. Filtros em linha rolável. Catálogo em 2 colunas. Detalhe em tela cheia com barra de ações fixa na base. Universo em carrossel. Rodapé em 2 colunas. |
+| ≥ 761 px | Menu horizontal com botão de ação. Favoritos em faixa de cartões (F10). Catálogo em grade `auto-fill` (mín. 210 px). Linhas em 2 colunas (texto e leque). Universo em grade de 12 colunas (card grande ocupa 8). |
+| ≤ 760 px | Dock inferior flutuante e menu em tela cheia. Abertura com título no topo e lata central. Favoritos em vitrine: 1 coluna com lata, informações centralizadas e miniaturas roláveis (F10). Linhas em 1 coluna com o leque acima do texto. Filtros em linha rolável. Catálogo em 2 colunas. Detalhe em tela cheia com barra de ações fixa na base. Universo em carrossel. Rodapé em 2 colunas. |
 
 Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões principais com 54–56 px). Usar `100svh`, `safe-area-inset-bottom` no dock e na barra do detalhe.
 
 ## 11. Acessibilidade
 
 - Menu mobile (`role="dialog"`, `aria-modal`), painel de detalhe com foco preso, Esc para fechar e retorno do foco ao elemento de origem.
-- Favoritos como `tablist` com setas (← → ↑ ↓); o painel da lata tem `aria-live`.
+- Favoritos: no celular (Vitrine), miniaturas em `tablist` com setas e Home/End; informações com `aria-live`. No desktop (Faixa), lista de links (← → movem o foco).
 - Filtros como `toolbar` com `aria-pressed`; contadores com `aria-live`.
 - Latas ilustradas com `role="img"` e `aria-label`; nomes-fantasma e decorações com `aria-hidden`.
 - A esteira repete as latas com `aria-hidden` e `tabindex="-1"`.
@@ -222,7 +222,7 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - **React Bits:** não é necessário para a v1. Só considerar para um efeito pontual (por exemplo texto ou fundo animado) se houver motivo claro, **perguntar antes de adicionar**, e conferir a licença do componente.
 - **Rotas (proposta):** `/` (home completa), `/produtos` (catálogo), `/produtos/[linha]/[slug]` (página do produto, com SEO e compartilhamento) e a rota interceptada (`@modal`) para abrir o mesmo conteúdo como painel quando o usuário vem da home ou do catálogo. Filtro do catálogo em `?linha=`.
 - **Atmosfera:** um provedor de tema por seção que aplica as cinco variáveis do universo e anima a troca com GSAP; o cabeçalho lê a seção ativa (IntersectionObserver).
-- **Componentes:** Header (pílula flutuante; a faixa Notice foi removida), MobileDock, MobileMenu, Hero, Manifesto, FavoritesShowcase, LinesExplorer (F7 desktop com pin; F8 celular sem pin, com abas e trilho com swipe; substituiu LinesIntro e LineBand, removidos), CatalogFilters, ProductCard, ProductGrid, ProductDetail, UniverseGrid, EndMarquee, Footer, CanIllustration (placeholder em SVG, trocável por imagem oficial via `product.image`), CursorDot.
+- **Componentes:** Header (pílula flutuante; a faixa Notice foi removida), MobileDock, MobileMenu, Hero, Manifesto, FavoritesShowcase (F10: contêiner + FavoritesStage e FavoritesStrip), LinesExplorer (F7 desktop com pin; F8 celular sem pin, com abas e trilho com swipe; substituiu LinesIntro e LineBand, removidos), CatalogFilters, ProductCard, ProductGrid, ProductDetail, UniverseGrid, EndMarquee, Footer, CanIllustration (placeholder em SVG, trocável por imagem oficial via `product.image`), CursorDot.
 - **Latas:** `CanIllustration` é o ponto único de troca. Quando houver fotos liberadas, `product.image` passa a ter prioridade e a ilustração sai.
 - **Dados:** `src/data/` (produtos, linhas, universo, textos provisórios), tipados. Pendências marcadas com `TODO` nos dados.
 - **Performance:** a abertura deve carregar rápido no 4G. As latas em SVG são leves, mas o protótipo repete muitos SVGs com gradientes; na versão final, usar `<symbol>`/`<use>` ou imagens otimizadas, e carregar o catálogo e o Universo de forma preguiçosa. Metas: Lighthouse mobile 90+ em Performance e 95+ nos demais; LCP < 2,5 s e CLS < 0,1.
