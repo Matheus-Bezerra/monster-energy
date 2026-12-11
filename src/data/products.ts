@@ -105,11 +105,11 @@ const CATALOG: Product[] = [
       { label: "Calorias", value: "10 kcal" },
       { label: "Cafeína", value: "147 mg" },
       { label: "Açúcares totais", value: "0 g" },
-      { label: "Volume", value: null },
+      { label: "Volume", value: "473 ml" },
     ],
-    // TODO: confirmar volume e porção de referência (não constam no texto conferido).
+    // TODO: confirmar a porção de referência dos valores.
     factsNote:
-      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026). Volume e porção de referência não informados: confirmar antes de publicar.",
+      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026; volume informado por Matheus em 11/12/2026). Confirmar a porção de referência antes de publicar.",
     ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-10",
   },
@@ -163,11 +163,11 @@ const CATALOG: Product[] = [
       { label: "Calorias", value: "237 kcal" },
       { label: "Cafeína", value: "147 mg" },
       { label: "Açúcares totais", value: "57 g" },
-      { label: "Volume", value: null },
+      { label: "Volume", value: "473 ml" },
     ],
-    // TODO: confirmar volume e porção de referência (não constam no texto conferido).
+    // TODO: confirmar a porção de referência dos valores.
     factsNote:
-      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026). Volume e porção de referência não informados: confirmar antes de publicar.",
+      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026; volume informado por Matheus em 11/12/2026). Confirmar a porção de referência antes de publicar.",
     ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-10",
   },
