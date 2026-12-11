@@ -65,7 +65,8 @@ export const XRAY = {
 
 /** Explorador de linhas (F7, desktop): extensão do pin (% da altura) e duração da troca (s). */
 export const LINES_EXPLORER = {
-  pinDesktop: 300,
+  /** Rolagem do pin (% da altura): ~60 % por linha, com snap. */
+  pinDesktop: 180,
   swap: 0.9,
   /** Rotação final da lata ao pousar (graus). Compartilhada com o CanStage. */
   tilt: -6,

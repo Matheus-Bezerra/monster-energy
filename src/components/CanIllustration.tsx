@@ -23,6 +23,8 @@ type Props = {
   priority?: boolean;
   /** Usa a versão em alta (HD_IMAGES) quando existir; senão, a foto do card. */
   hd?: boolean;
+  /** Carrega já (sem lazy): para latas que aparecem por troca e não podem piscar ao entrar. */
+  eager?: boolean;
   sizes?: string;
   className?: string;
 };
@@ -35,6 +37,7 @@ export function CanIllustration({
   decorative = false,
   priority = false,
   hd = false,
+  eager = false,
   sizes = "(min-width: 761px) 20vw, 40vw",
   className = "",
 }: Props) {
@@ -50,6 +53,7 @@ export function CanIllustration({
         alt={decorative ? "" : alt}
         sizes={sizes}
         priority={priority}
+        loading={eager && !priority ? "eager" : undefined}
         className={`block h-full w-auto max-w-none object-contain ${className}`}
         draggable={false}
       />

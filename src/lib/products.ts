@@ -32,7 +32,6 @@ export const heroLineup = (): Product[] =>
 
 export const productsOfLine = (line: LineId): Product[] => PRODUCTS.filter((p) => p.line === line);
 
-export const lineCount = (line: LineId): number => productsOfLine(line).length;
 
 /** Rota interna: /produtos/{linha}/{id}. */
 export const productHref = (p: Product): string => `/produtos/${LINES[p.line].path}/${p.id}`;

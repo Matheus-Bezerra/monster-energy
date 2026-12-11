@@ -260,8 +260,11 @@ html[data-can-stage] [data-can-anchor="raio-x"] > * {
   visibility: hidden;
 }
 /* F7: a lata do explorador só aparece depois que o stage pousou (o explorador liga data-can-landed). */
-html[data-can-stage]:not([data-can-landed]) [data-can-anchor="linhas"] > * {
+html[data-can-stage]:not([data-can-landed]) [data-can-anchor="linhas"] > *,
+html[data-can-stage]:not([data-can-landed]) [data-can-anchor="linhas-m"] > * {
   visibility: hidden;
+  /* Sem transição ao esconder: o stage reaparece no mesmo quadro (senão as duas latas coexistem por 0,9 s). */
+  transition: none !important;
 }
 
 /* Barra de progresso do pin: só existe com movimento ligado (sem pin não há o que medir). */

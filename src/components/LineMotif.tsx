@@ -1,6 +1,6 @@
 import type { Line } from "@/data/types";
 
-/** Motivo gráfico de uma linha (riscos, anéis, manchas, ideograma). Decorativo; usado pelo LineBand e pelo explorador. */
+/** Motivo gráfico de uma linha (riscos, anéis, manchas, ideograma). Decorativo; usado pelo explorador de linhas. */
 export function LineMotif({ line }: { line: Line }) {
   const { kind, colors = [], glyph } = line.motif;
   const base = "band-deco pointer-events-none absolute -inset-y-[10%] inset-x-0";

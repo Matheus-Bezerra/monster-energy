@@ -104,11 +104,9 @@ export const FAVORITES = {
 export const LINES_COPY = {
   eyebrow: "4 linhas · catálogo Brasil",
   title: ["Explore", "as linhas"],
-  count: (n: number) => `${n} produtos →`,
   index: (i: number, total: number) =>
     `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} · Linha`,
   cta: (n: number) => `Ver as ${n} latas`,
-  fanItem: (full: string) => `Ver ${full}`,
   /** Explorador (F7). */
   tabsLabel: "Linhas",
   chipsLabel: (name: string) => `Latas da linha ${name}`,

@@ -31,8 +31,8 @@ export function CanStage({ products }: { products: readonly Product[] }) {
 
   useGSAP(
     () => {
-      // `lines`: no desktop o explorador de linhas (F7) recebe a lata; no celular ela some no fim do Raio-X.
-      const build = (lines: boolean) => {
+      // O explorador de linhas recebe a lata (F7 desktop, F8 celular: âncora `linhas-m`, 1º painel).
+      const build = () => {
           const stage = root.current;
           const can = canRef.current;
           const hero = document.getElementById("inicio");
@@ -42,7 +42,9 @@ export function CanStage({ products }: { products: readonly Product[] }) {
           const xray = document.getElementById("raio-x");
           const xrayAnchor = xray?.querySelector<HTMLElement>('[data-can-anchor="raio-x"]');
           const explorer = document.getElementById("linhas-explorer");
-          const explorerAnchor = explorer?.querySelector<HTMLElement>('[data-can-anchor="linhas"]');
+          const explorerAnchor = explorer?.querySelector<HTMLElement>(
+            `[data-can-anchor="${window.matchMedia(MQ.desktop).matches ? "linhas" : "linhas-m"}"]`,
+          );
           if (!stage || !can || !hero || !chapter || !heroFrame || !chapterAnchor || !xray || !xrayAnchor) return;
 
           // A lata do capítulo é conduzida pelo stage enquanto o movimento estiver ligado.
@@ -164,13 +166,14 @@ export function CanStage({ products }: { products: readonly Product[] }) {
               },
               exit,
             );
-          if (!lines || !explorer || !explorerAnchor) {
+          if (!explorer || !explorerAnchor) {
             stageExit.fromTo(stage, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: "none" }, 0.94);
           } else {
             // Fase E · o explorador de linhas entra: a lata cai da saída do Raio-X até a âncora dele.
             // No fim (pin do explorador começa) o stage some e a lata do explorador assume.
             const land = (): Pose => explorerPose() ?? xrayPose();
-            gsap
+            const html = document.documentElement;
+            const landing = gsap
               .timeline({
                 defaults: { immediateRender: false },
                 scrollTrigger: sceneTrigger({
@@ -192,14 +195,21 @@ export function CanStage({ products }: { products: readonly Product[] }) {
                 0,
               )
               .set(stage, { autoAlpha: 0 }, 1);
+            // A lata do explorador assume no mesmo quadro em que o stage some (e não pela rolagem
+            // crua, que anda à frente do scrub): evita duas latas ao mesmo tempo.
+            landing.eventCallback("onUpdate", () => {
+              if (landing.progress() >= 1) html.setAttribute("data-can-landed", "");
+              else html.removeAttribute("data-can-landed");
+            });
           }
 
           return () => {
             document.documentElement.removeAttribute("data-can-stage");
+            document.documentElement.removeAttribute("data-can-landed");
             gsap.set(heroFrame, { clearProps: "visibility,opacity" });
           };
       };
-      sceneMedia({ desktop: () => build(true), mobile: () => build(false) });
+      sceneMedia({ desktop: build, mobile: build });
       ScrollTrigger.refresh();
     },
     { scope: root },
