@@ -89,7 +89,7 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 
 **Limitações de assets:**
 - Fotos são packshots de varejo, frente apenas, **máx. 286–426 px de largura / ~716–1071 px de altura**. Servem para cards; **ficam borradas** numa hero com a lata a 70 % da altura em tela retina.
-- Sem foto: **Dragon Ice Tea Pêssego** e **269ML** (usam SVG provisório).
+- Sem foto: nenhuma. **269ML** foi removido do catálogo (11/12/2026, sem foto oficial); a foto do **Dragon Ice Tea Pêssego** foi enviada por Matheus em 11/12/2026.
 - Sem mídia de atletas/eventos/música (placeholders, por regra).
 
 ## 4. Decisões
@@ -191,7 +191,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F6 Raio-X (regra: sem dados conferidos → Original Green) | F5 | 🔵 |
 | F7 Explorador de linhas (desktop; abre na linha de `selectedId`) | F5 | 🔵 |
 | F8 Explorador de linhas (mobile) | F7 | 🔵 |
-| F9 Momento Dragon Tea | F1 (F2 ideal) | ⬜ |
+| F9 Momento Dragon Tea | F1 (F2 ideal) | 🔵 |
 | F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | ⬜ |
 | F11 Parede de latas + catálogo em /produtos | F1 | ⬜ |
 | F12 Universo compacto | F1 | ⬜ |
@@ -289,6 +289,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** cena "infusão" + ideograma + selo girando; dados conferidos; lata própria.
 - **Arquivos:** `src/components/DragonTeaMoment.tsx` (novo), `src/data/lines.ts`/`story.ts`.
 - **Pronto quando:** reduzido mostra estado final; contraste AA no dourado.
+- **Feito (11/12/2026):** `DragonTeaMoment.tsx` (`#dragon-tea`, `data-nav="linhas"`, tema da linha Dragon) entre o explorador e os Favoritos; `DRAGON` em `copy.ts` e `DRAGON_TEA` em `story.ts`; cena marcada `built`. Decisões de Matheus: infusão + ideograma (P5), Limão + Pêssego (a foto do Pêssego chegou depois, em 11/12/2026) com chips que trocam a lata e os dados, selo "Chá gelado · sem gás · 473 ml" (o Pêssego também tem 473 ml, informado por Matheus em 11/12/2026). Infusão: camada de chá com `clip-path: polygon` em onda (nível sobe, onda se acalma no topo). Ideograma 茶: contorno revelado por `clip-path` de cima para baixo e depois o preenchimento (só clip-path/opacity, sem `stroke-dashoffset`). Lata própria balança em `rotation`; selo gira devagar (36 s/volta) só com a cena na tela. Desktop: pin de 80 % (a infusão começa com a cena entrando, a 55 % da tela; encurtado em 11/12/2026 a pedido de Matheus); celular: sem pin, infusão presa à entrada. Dados: os do catálogo (cópia de out/2026) com nota "a reconfirmar" na cena. Título "Chá gelado, sem gás" marcado como texto provisório (TODO). Testado no dev (desktop 1920 e iframe 390): infusão, glyph, troca de sabor, sem overflow lateral, console limpo. **Não testado:** movimento reduzido no navegador, 360 px, Safari/Android, Lighthouse, sem JS. **Pendente:** foto do Limão em alta (P1). Pêssego com foto (enviada em 11/12/2026) e 269ML removido do catálogo (16 produtos).
 
 ### F10 · Favoritos recomposto
 - **Resultado:** `FavoritesShowcase` com nova composição e flash de troca; comportamento de tablist mantido.

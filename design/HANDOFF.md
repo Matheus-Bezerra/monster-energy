@@ -41,17 +41,17 @@
 | Fonte | Resultado |
 |---|---|
 | Site oficial BR (monsterenergy.com/pt-br/) | Acessado. Navegação, destaques, notícias e rodapé usados como base. |
-| Catálogo BR (/pt-br/products/) | Acessado. 17 produtos em 4 linhas, filtros "Todos os Produtos, Monster Energy, Monster Ultra, Dragon Tea, Juice Monster, Os preferidos dos nossos fãs". |
+| Catálogo BR (/pt-br/products/) | Acessado. 16 produtos em 4 linhas, filtros "Todos os Produtos, Monster Energy, Monster Ultra, Dragon Tea, Juice Monster, Os preferidos dos nossos fãs". |
 | Favoritos | Original Green, Zero Sugar, Ultra White, Mango Loco, Fiesta Mango, Rio Punch. Confere com o briefing. |
 | Página Original Green | 170 kcal, 156 mg de cafeína, 40 g de açúcares totais, 473 ml. Sem ingredientes. |
 | Página Dragon Ice Tea Limão | 33 kcal, 137 mg de cafeína, 6 g de açúcares totais, 473 ml. Sem ingredientes. Lida de uma cópia em cache (out/2026). |
-| Página Dragon Ice Tea Pêssego | Mesmos valores (33 kcal, 137 mg, 6 g) conforme a cópia consultada; volume não informado. |
+| Página Dragon Ice Tea Pêssego | Mesmos valores (33 kcal, 137 mg, 6 g) conforme a cópia consultada; volume não informado na página (473 ml informado por Matheus em 11/12/2026, igual ao da lata). |
 | Página Rio Punch | **Retornou erro.** Status do produto a confirmar. |
 | Universo | Atletas citados no site: Gabriel Medina, Yago Dora, Mia Brookes, Dusty Henricksen. Eventos: Fiji Pro 2026, Vivo Rio Pro 2026, X Games New Orleans 2026. Esportes: surf, skate, BMX, Moto X. **Sem conteúdo de música.** |
 | Instagram | **Não consultado** (bloqueia leitura automática). Perfil correto a confirmar. |
 | Fotos das latas | **Não consegui ver as imagens oficiais.** Por isso as latas são ilustrações e as cores são hipóteses. |
 
-**Atenção às URLs de produto:** o link "Página oficial" de cada produto no protótipo é montado a partir de um padrão (`/pt-br/energy-drinks/{linha}/{slug}/`). Só confirmei os endereços do Original Green e do Dragon Ice Tea Limão. Os demais slugs são **inferidos** e podem estar errados. Validar os 17 links antes de publicar.
+**Atenção às URLs de produto:** o link "Página oficial" de cada produto no protótipo é montado a partir de um padrão (`/pt-br/energy-drinks/{linha}/{slug}/`). Só confirmei os endereços do Original Green e do Dragon Ice Tea Limão. Os demais slugs são **inferidos** e podem estar errados. Validar os 16 links antes de publicar.
 
 ## 4. Arquivos do pacote
 
@@ -108,7 +108,7 @@ Escala usada no protótipo: título de seção `clamp(52px, 9cqi, 150px)` (Favor
 - Altura de seção cheia usa `--vh` (altura real do contêiner). Na implementação, `100svh`.
 
 ### Contraste (a auditar)
-Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono pequenos com opacidade 0,6–0,7, nome-fantasma (contorno) como decoração (ok se `aria-hidden`), e o acento de cada produto sobre o seu fundo (principalmente Ultra White, Peachy Keen e Pipeline Punch). Auditar todos os 17 temas contra AA e ajustar os tokens se preciso.
+Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono pequenos com opacidade 0,6–0,7, nome-fantasma (contorno) como decoração (ok se `aria-hidden`), e o acento de cada produto sobre o seu fundo (principalmente Ultra White, Peachy Keen e Pipeline Punch). Auditar todos os 16 temas contra AA e ajustar os tokens se preciso.
 
 ## 7. Estrutura da página
 
@@ -121,7 +121,7 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 | 2 | `#manifesto` | Seção fixada: "Pista. Onda. Palco. Rua." + frase curta. O fundo vira verde ao rolar. | texto provisório |
 | 3 | `#favoritos` | Vitrine das 6 latas: lista (desktop), miniaturas (mobile), setas, teclado, arrastar. Troca nome, descrição, cor, brilho e nome-fantasma. | catálogo oficial |
 | 4 | `#linhas` + `#linha-{energy,ultra,juice,dragon}` | Quatro atalhos + um universo em tela cheia por linha, com leque de latas, chips de produtos e botão que filtra o catálogo. | frases provisórias |
-| 5 | `#produtos` | Catálogo: 17 cards, filtros (Todos, 4 linhas, ★ Favoritos), contador, nota de fonte. | catálogo oficial |
+| 5 | `#produtos` | Catálogo: 16 cards, filtros (Todos, 4 linhas, ★ Favoritos), contador, nota de fonte. | catálogo oficial |
 | 6 | Detalhe (`#produto/{id}`) | Painel: nome, nome oficial, linha, descrição, 4 dados, ingredientes, advertências, mais da linha, anterior/próximo, link oficial. | página oficial quando houver |
 | 7 | `#universo` | Grade editorial com filtro (Surf, Skate·BMX·Moto X, Vídeos, Atletas, Música). Cards com manchetes reais do site e **placeholders** de foto/vídeo. | site oficial, 10/12/2026 |
 | 8 | `#fim` | Duas esteiras de latas, "Encontre seu próximo favorito.", "Abrir catálogo" e "Me surpreenda ✦" (produto aleatório). | provisório |
@@ -158,7 +158,7 @@ interface Product {
 
 Para incluir um produto novo basta uma entrada. Nenhum componente deve ter nome, texto ou link fixo.
 
-**Estado dos 17 produtos na v1:** só Original Green, Ice Tea Limão e Ice Tea Pêssego têm descrição e dados. Os outros 14 mostram "Descrição oficial a importar" e campos "a importar da página oficial". Essa sinalização deve continuar visível, e nunca ser preenchida com texto inventado.
+**Estado dos 16 produtos na v1:** só Original Green, Ice Tea Limão e Ice Tea Pêssego têm descrição e dados. Os outros 14 mostram "Descrição oficial a importar" e campos "a importar da página oficial". Essa sinalização deve continuar visível, e nunca ser preenchida com texto inventado.
 
 ## 9. Interações e movimento
 
@@ -246,14 +246,14 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - [ ] Paletas reais por lata e por linha.
 - [ ] Descrições oficiais dos 14 produtos sem texto.
 - [ ] Dados nutricionais: porção de referência dos valores exibidos, ingredientes e advertências obrigatórias do rótulo.
-- [ ] Validar os 17 links de "Página oficial" (slugs inferidos).
+- [ ] Validar os 16 links de "Página oficial" (slugs inferidos).
 - [ ] Rio Punch: página com erro; confirmar se segue ativo.
-- [ ] 269ML: confirmar sabor e arte da lata menor.
+- [x] 269ML: removido do catálogo em 11/12/2026 (sem foto oficial; decisão de Matheus). Catálogo com 16 produtos.
 - [ ] Perfil oficial correto no Instagram e conteúdos de referência.
 - [ ] Universo: conteúdo de música (não há no site BR consultado) e mídia de atletas e eventos.
 - [ ] Confirmar os textos provisórios (seção 13).
 - [ ] Decidir o tratamento do logotipo no case.
-- [ ] Auditar contraste dos 17 temas.
+- [ ] Auditar contraste dos 16 temas.
 - [ ] Reconferir catálogo, favoritos e disponibilidade na data da publicação.
 
 ## 15. Fora do escopo desta fase
