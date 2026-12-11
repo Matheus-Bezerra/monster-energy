@@ -1,4 +1,5 @@
 import { CanStage } from "@/components/CanStage";
+import { DragonTeaMoment } from "@/components/DragonTeaMoment";
 import { EndMarquee } from "@/components/EndMarquee";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
@@ -25,6 +26,7 @@ export default function Home() {
       <div id="linhas">
         <LinesExplorer products={heroLineup()} byLine={byLine} />
       </div>
+      <DragonTeaMoment products={byLine.dragon} />
       <FavoritesShowcase products={favorites()} />
       <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
       <UniverseGrid />

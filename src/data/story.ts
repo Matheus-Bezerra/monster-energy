@@ -29,7 +29,7 @@ export const SCENES: readonly Scene[] = [
   { id: "original", label: "Capítulo Original", nav: "inicio", built: true, slice: "F5" },
   { id: "raio-x", label: "Raio-X", nav: "inicio", built: true, slice: "F6" },
   { id: "linhas", label: "Linhas", nav: "linhas", built: true, slice: "F7" },
-  { id: "dragon-tea", label: "Dragon Tea", nav: "linhas", built: false, slice: "F9" },
+  { id: "dragon-tea", label: "Dragon Tea", nav: "linhas", built: true, slice: "F9" },
   { id: "favoritos", label: "Favoritos", nav: null, built: true, slice: "F10" },
   // Até a F11 o catálogo na home segue no id `produtos` (ProductGrid).
   { id: "todas", label: "Todas as latas", nav: "produtos", built: false, slice: "F11" },
@@ -61,6 +61,15 @@ export const CHAPTER = {
 export const XRAY = {
   pinDesktop: 130,
   pinMobile: 110,
+} as const;
+
+/** Momento Dragon Tea (F9): extensão do pin no desktop (% da altura). No celular a cena não é fixada. */
+export const DRAGON_TEA = {
+  pinDesktop: 80,
+  /** Onde a animação começa (a seção ainda entrando): % da altura da tela abaixo do topo. */
+  startDesktop: 55,
+  /** Duração (s) de uma volta do selo. */
+  sealTurn: 36,
 } as const;
 
 /** Explorador de linhas (F7, desktop): extensão do pin (% da altura) e duração da troca (s). */

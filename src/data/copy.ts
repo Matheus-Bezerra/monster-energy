@@ -89,6 +89,22 @@ export const XRAY = {
   listLabel: (name: string) => `Dados conferidos de ${name}`,
 } as const;
 
+/** Momento Dragon Tea (F9). Base: resumo das páginas oficiais do produto. */
+export const DRAGON = {
+  eyebrow: "Dragon Tea",
+  /** TODO: texto provisório, derivado do resumo oficial ("chá gelado e sem gás"); Matheus aprova. */
+  title: ["Chá gelado,", "sem gás"],
+  glyphLabel: "茶, ideograma chinês para chá",
+  /** Partes fixas do selo giratório; o volume entra quando o produto tem o dado. */
+  seal: ["Chá gelado", "sem gás"],
+  flavorsLabel: "Escolha o sabor",
+  listLabel: (name: string) => `Dados conferidos de ${name}`,
+  /** Nota de fonte: os valores vêm de cópia em cache e pedem reconfirmação (TODO no dado). */
+  source: (monthYear: string) =>
+    `Segundo a página oficial do produto (cópia de ${monthYear}). Valores a reconfirmar antes de publicar.`,
+  cta: "Ver a linha no catálogo",
+} as const;
+
 export const FAVORITES = {
   eyebrow: (n: number) => `Seleção da marca · ${n} latas`,
   title: "Favoritos dos fãs",
