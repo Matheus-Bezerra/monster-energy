@@ -139,6 +139,15 @@ export function CanStage({ products }: { products: readonly Product[] }) {
               0,
             );
 
+          // Saída do Raio-X: só um leve impulso para cima (sem sair da tela) e a lata já segue para o
+          // explorador, em vez de subir quase uma tela e descer de novo.
+          const exitPose = () => ({
+            x: () => cx(xrayPose()),
+            y: () => cy(xrayPose()) - window.innerHeight * 0.1,
+            scale: () => xrayPose().scale * 0.92,
+            rotation: 10,
+          });
+
           // Fase D · Raio-X fixado: a lata sobe e desce devagar e, no fim, sai para cima (F7 a recebe).
           const exit = 0.8;
           const bob = desktop() ? -22 : -8;
@@ -158,10 +167,8 @@ export function CanStage({ products }: { products: readonly Product[] }) {
               can,
               { ...at(xrayPose), rotation: 0 },
               {
-                y: () => cy(xrayPose()) - window.innerHeight * 0.9,
-                scale: () => xrayPose().scale * 0.7,
-                rotation: 25,
-                ease: "power2.in",
+                ...exitPose(),
+                ease: "power1.in",
                 duration: 1 - exit,
               },
               exit,
@@ -180,17 +187,14 @@ export function CanStage({ products }: { products: readonly Product[] }) {
                   trigger: explorer,
                   start: "top bottom",
                   end: "top top",
-                  scrub: 0.6,
+                  // Celular: a seção não é fixada e segue subindo depois do pouso; com atraso de scrub a
+                  // lata chegaria tarde e daria um salto ao passar para a lata do painel. Preso à rolagem.
+                  scrub: desktop() ? 0.6 : true,
                 }),
               })
               .fromTo(
                 can,
-                {
-                  x: () => cx(xrayPose()),
-                  y: () => cy(xrayPose()) - window.innerHeight * 0.9,
-                  scale: () => xrayPose().scale * 0.7,
-                  rotation: 25,
-                },
+                exitPose(),
                 { ...at(land), rotation: LINES_EXPLORER.tilt, ease: "power2.out", duration: 1 },
                 0,
               )
