@@ -116,7 +116,7 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 
 | # | Seção (id) | Conteúdo | Fonte |
 |---|---|---|---|
-| — | Cabeçalho | Início · Produtos · Linhas · Universo · Oficial ↗ + botão "Explorar latas". No mobile: dock inferior (menu · Explorar latas · Favoritos) e menu em tela cheia. | proposta |
+| — | Cabeçalho | Início · Linhas · Produtos · Universo · Oficial ↗ + botão "Explorar latas" (em `/produtos` vira "Voltar ao início"). No mobile: dock inferior (menu · Explorar latas; a estrela de Favoritos foi removida em 11/12/2026) e menu em tela cheia. | proposta |
 | 1 | `#inicio` | Original Green ilustrada, título "Entre no universo Monster.", CTAs "Explorar produtos" e "Ver as linhas". Clique na lata: surpresa (partículas e onomatopeia). | título provisório |
 | 2 | `#manifesto` | Seção fixada: "Pista. Onda. Palco. Rua." + frase curta. O fundo vira verde ao rolar. | texto provisório |
 | 3 | `#favoritos` | **(F10, 11/12/2026)** Sem pin. Desktop: Faixa com 6 cartões coloridos (tema de cada lata) em trilho com scroll-snap; hover/foco ativam o cartão e trocam a atmosfera; cada cartão é link para a lata. Celular: Vitrine com lata grande, sombra de chão, nome-fantasma em contorno, informações e miniaturas. Setas e contador comuns. | catálogo oficial |
@@ -272,7 +272,7 @@ Compra, carrinho, login, backend, busca por localização, formulários, conteú
 - **Substitui a navegação do §protótipo:** "Produtos", "Explorar latas", CTA da hero e "Abrir catálogo" apontam para `/produtos` (antes `/#produtos`). A home passa a ser narrativa (ver `docs/plano-refatoracao-monster.md`).
 - **F5 (10/12/2026):** `Manifesto` virou o capítulo Original (`#original`): lata à esquerda (âncora `original`) e palavras empilhadas à direita (desktop); lata no terço superior (mobile). Pin de 170 % (desktop) e 150 % (mobile), flash verde antes da troca de tema (substitui a descrição de §6/#manifesto). `CanStage` (lata fixa única) conduz a lata da hero até o capítulo e a faz sair para cima no fim; sem JS ou com movimento reduzido, cada âncora mostra a própria lata.
 - **F6 (10/12/2026):** nova cena `#raio-x` (`Xray`) entre o capítulo e as linhas: dados conferidos com linhas-guia até a lata, fundo escuro com acento da lata; o CanStage leva a lata do capítulo ao Raio-X e só sai no fim dele.
-- **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Raio-X → Linhas → Favoritos → catálogo (temporário até a F11) → Universo → Fim.
+- **Ordem das seções da home:** Hero → Original (ex-Manifesto) → Raio-X → Linhas → Favoritos → Parede de latas (`#todas`, F11; catálogo completo só em `/produtos`) → Universo → Fim.
 - **Lata da hero:** versão em alta (`HD_IMAGES`, gerada por IA a partir do packshot, aprovada) em vez do packshot de varejo; cards e catálogo seguem com o packshot.
 - **Hero (F4):** substitui a abertura do protótipo. Palavra gigante "MONSTER" (decorativa) atrás da lata, camadas de parallax (riscos, faíscas, gotas desenhadas em código), brilho que passa na lata (máscara com a própria foto) e lata que entra só com transform (sem `opacity:0`, por causa do LCP). Título, CTAs, cursor e surpresa mantidos.
 - **Abertura (F3):** sem overlay (removido em 10/12/2026). Riscos verdes atravessam a hero na entrada (~1,4 s), em todo carregamento; seletor, textos e botões entram em cascata. Desligada com movimento reduzido.
