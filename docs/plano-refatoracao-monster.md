@@ -194,7 +194,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F9 Momento Dragon Tea (removido em 11/12/2026) | F1 (F2 ideal) | ⛔ |
 | F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | 🔵 |
 | F11 Parede de latas + catálogo em /produtos | F1 | 🔵 |
-| F12 Universo compacto | F1 | ⬜ |
+| F12 Universo compacto | F1 | 🔵 |
 | F13 Fechamento (`selectedId` no centro do leque) | F7 | ⬜ |
 | F14 Transições e polimento | F3–F13 | ⬜ |
 | F15 QA (a11y, reduzido, desempenho, dispositivos) | F14 | ⬜ |
@@ -306,6 +306,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 ### F12 · Universo compacto
 - **Resultado:** marquee inclinada + 3 manchetes reais + placeholders; dados em `universe.ts`.
 - **Pronto quando:** placeholders identificados; nada de mídia baixada.
+- **Feito (14/12/2026):** `UniverseCompact.tsx` substitui o `UniverseGrid` (removido). Mistura decidida por Matheus após teste A/B: faixa inclinada (−2°) com as categorias, **categorias mantidas como filtro** (Todos, Surf, Skate · BMX · Moto X, Vídeos, Atletas, Música), 3 manchetes reais (Yago Dora em destaque), bloco de vídeo oficial e espaços reservados (Atletas, Música) filtráveis. **Sem botão para o site oficial** (a pedido). Vídeo: embed `youtube-nocookie` que só carrega no clique (World Drift Day, do canal global @MonsterEnergy, escolhido por Matheus). **Fotos das 3 manchetes baixadas** da página de notícias do site oficial a pedido de Matheus (1 pedido por vez, URLs lidas da página; origem em `CREDITS.md`; permissão de uso a verificar) e links dos cartões apontando para cada matéria. Capa do vídeo: miniatura oficial do YouTube (clique em qualquer ponto toca). Atletas: foto de destaque da página oficial de atletas. Música: **ilustração gerada por IA** (SVG em código, sem logo), aprovada por Matheus em 14/12/2026, porque o site brasileiro não tem conteúdo de música. Origens em `CREDITS.md`. Dados derivados de `universe.ts`. Testado no dev (desktop 1905): filtros, sem overflow, console limpo. **Não testado:** celular/360 px, movimento reduzido, Safari.
 
 ### F13 · Fechamento
 - **Resultado:** leque de 4 latas, chamada final, "Me surpreenda"; `EndMarquee` reaproveitado ou substituído.
