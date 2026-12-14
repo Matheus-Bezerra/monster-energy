@@ -74,6 +74,9 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-reverse: marquee 46s linear infinite reverse;
+  /* Fechamento: 16 latas × 4 cópias; mesma velocidade das esteiras de 8 latas × 2. */
+  --animate-marquee-long: marquee 160s linear infinite;
+  --animate-marquee-long-reverse: marquee 184s linear infinite reverse;
   --animate-tick: tick 0.55s var(--ease-out-expo) both;
 
   @keyframes tick {
