@@ -176,8 +176,24 @@ export const UNIVERSE = {
   tabsLabel: "Filtrar universo",
   placeholder: ["Foto / vídeo oficial", "direitos de imagem a verificar"],
   readHeadline: "Ler no site oficial ↗",
-  readPlaceholder: "Fonte: site oficial ↗",
   count: (n: number) => `${n} ${n === 1 ? "item" : "itens"}`,
+} as const;
+
+/** Universo compacto (F12): faixa inclinada, categorias, manchetes, vídeo e espaços reservados. */
+export const UNIVERSE_COMPACT = {
+  marqueeLabel: "Categorias do Universo Monster",
+  lead: "Manchetes e fotos do site oficial, mais um vídeo do canal oficial. Atletas e música seguem como espaço reservado.",
+  headlinesLabel: "Manchetes do site oficial",
+  reservedLabel: "Espaços reservados",
+  reservedTag: "Espaço reservado · direitos a verificar",
+  photoTag: "Foto do site oficial · seção Atletas",
+  video: {
+    title: "Vídeo do canal oficial",
+    play: "Reproduzir vídeo",
+    pending: "Espaço reservado · vídeo do canal oficial",
+    note: "Incorporado do YouTube, só carrega ao clicar.",
+    frameTitle: "Vídeo do canal oficial da Monster Energy",
+  },
 } as const;
 
 export const END = {

@@ -6,7 +6,7 @@ import { Hero } from "@/components/Hero";
 import { LinesExplorer } from "@/components/LinesExplorer";
 import { Manifesto } from "@/components/Manifesto";
 import { Xray } from "@/components/Xray";
-import { UniverseGrid } from "@/components/UniverseGrid";
+import { UniverseCompact } from "@/components/UniverseCompact";
 import { LINE_ORDER } from "@/data/lines";
 import { PRODUCTS } from "@/data/products";
 import type { LineId, Product } from "@/data/types";
@@ -26,7 +26,7 @@ export default function Home() {
       </div>
       <FavoritesShowcase products={favorites()} />
       <CanWall products={PRODUCTS} byLine={byLine} />
-      <UniverseGrid />
+      <UniverseCompact />
       <EndMarquee products={PRODUCTS} />
       <CanStage products={heroLineup()} />
     </>
