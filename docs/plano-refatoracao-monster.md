@@ -62,7 +62,7 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 | Separador próprio | B | Borda rasgada/riscada em clip-path e faixa marquee inclinada |
 | Camadas flutuando | B | Riscos, gotas de condensação e faíscas desenhadas em código (sem ingredientes) |
 | Quebra escuro → claro | A | Ultra (já é a linha clara) |
-| Trio final | A e B | Fechamento com leque das 4 linhas |
+| Trio final | A e B | Fechamento mantém as esteiras de latas (decisão de Matheus, 14/12/2026: sem leque) |
 
 ## 3. Diagnóstico do estado atual (main, 92ff5cd)
 
@@ -131,7 +131,7 @@ Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **la
 | 6 | Favoritos `#favoritos` | Seleção dos fãs | Reaproveita `FavoritesShowcase` com composição nova: lata grande, nome-fantasma gigante, troca de atmosfera com flash curto (ref. hero Growth). | Local da seção |
 | 7 | Parede de latas `#todas` | Ponte para o catálogo | 17 latas em fileira/parede colorida (ref. cards coloridos), entrada em lote; CTA "Abrir catálogo" → `/produtos`. | Local |
 | 8 | Universo `#universo` | Território | Faixa marquee inclinada + 3 manchetes reais + placeholders identificados; link para o oficial. | — |
-| 9 | Fechamento `#fim` | Fechar a história | Leque com 4 latas (uma por linha) que se abre ao entrar; "Encontre seu próximo favorito."; "Me surpreenda ✦". | Original Green volta ao centro do leque |
+| 9 | Fechamento `#fim` | Fechar a história | Mantém as duas esteiras de latas rolando em laço contínuo (cada uma com as 16 latas, sentidos opostos), sem trecho vazio em nenhuma largura; "Encontre seu próximo favorito."; "Abrir catálogo"; "Me surpreenda ✦". | Local (latas próprias; o stage não volta) |
 | — | Rodapé | — | Wordmark gigante (existe), aviso de conceito. | — |
 
 ### Como a lata atravessa (arquitetura)
@@ -195,7 +195,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F10 Favoritos recomposto (faixa/carrossel, sem repetir o palco da hero) | F1, F4c | 🔵 |
 | F11 Parede de latas + catálogo em /produtos | F1 | 🔵 |
 | F12 Universo compacto | F1 | 🔵 |
-| F13 Fechamento (`selectedId` no centro do leque) | F7 | ⬜ |
+| F13 Fechamento: esteiras sem espaço vazio (sem leque) | F1 | 🔵 |
 | F14 Transições e polimento | F3–F13 | ⬜ |
 | F15 QA (a11y, reduzido, desempenho, dispositivos) | F14 | ⬜ |
 | F16 Modo vitrine para Reels (opcional) | F15 | ⬜ |
@@ -248,7 +248,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 ### F4a–F4d · Hero com seletor de latas (inserida em 10/12/2026, antes da F5)
 - **Origem:** nova referência (site conceitual "Brisa": lata central, seletor de sabores na hero, atmosfera inteira trocando com o produto). Decisões de Matheus: seleção **atravessa a rolagem até o Raio-X** (sem dados conferidos → Original Green como lata-guia, com flash); **4 latas, uma por linha** (Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão); **Favoritos (F10) recompostos** como outra coisa; **textos só com dados reais** (nome oficial, frase da linha, fatos conferidos).
-- **Estado:** `src/lib/selection.ts` (`selectedId`, `useSelectedId`) e `src/data/hero-lineup.ts`. Consumidores: Hero (F4b–c), CanStage (F5), Linhas (F7), Fechamento (F13).
+- **Estado:** `src/lib/selection.ts` (`selectedId`, `useSelectedId`) e `src/data/hero-lineup.ts`. Consumidores: Hero (F4b–c), CanStage (F5), Linhas (F7). (O Fechamento deixou de ler `selectedId` em 14/12/2026, ver F13.)
 - **F4a:** dados e estado, sem mudança visual. **F4b:** layout desktop/mobile com seletor (troca simples, sem animação; miniaturas são links para a página do produto sem JS). **F4c:** troca animada (tema, lata, onda, motivo, info, pré-carga, teclado, swipe). **F4d:** parallax de scroll coerente e âncora lendo `selectedId`; atualizar HANDOFF.
 - **F4a feito (10/12/2026):** `hero-lineup.ts`, `selection.ts`, `heroLineup()` em `lib/products.ts`. Auditoria de resolução (foto do card, largura × altura): Original Green 286×716 (HD 591×1440), Ultra Watermelon 358×901, Mango Loco 286×714, Ice Tea Limão 400×934. Numa lata de ~76svh (≈ 680 px) só a Original Green fica nítida em tela 2×; as outras ficam suaves (aceito até chegarem as fotos em alta).
 - **F4b feito (10/12/2026):** `Hero` recebe `products` (lista da F4a) e lê `useSelectedId`. Desktop: título à esquerda (menor), lata ao centro, seletor à direita (4 miniaturas redondas, contador, nome, linha, até 2 fatos conferidos com "Segundo a página oficial", "Ver lata"). Mobile: lata menor, miniaturas + nome + linha acima do dock; o parágrafo de apoio e os CTAs da hero ficam só no desktop (o dock já tem o CTA). Troca ainda **sem animação** (tema e lata mudam direto, `data-atmo` atualizado, cabeçalho segue). Miniaturas são `<a href>` para a página da lata (sem JS navegam; com JS selecionam; ctrl/cmd-clique abre normalmente). **Desvio do plano:** lista de links com `aria-current`, não tablist; setas de teclado entram na F4c. `HERO.productId` removido; `HERO.eyebrow` virou "Catálogo Brasil". Verificado em ~440 px e em iframe 1440×900; lint, tsc e build ok. Pendente: conferir 1024/768/360 e Lighthouse na F4c.
@@ -309,7 +309,11 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Feito (14/12/2026):** `UniverseCompact.tsx` substitui o `UniverseGrid` (removido). Mistura decidida por Matheus após teste A/B: faixa inclinada (−2°) com as categorias, **categorias mantidas como filtro** (Todos, Surf, Skate · BMX · Moto X, Vídeos, Atletas, Música), 3 manchetes reais (Yago Dora em destaque), bloco de vídeo oficial e espaços reservados (Atletas, Música) filtráveis. **Sem botão para o site oficial** (a pedido). Vídeo: embed `youtube-nocookie` que só carrega no clique (World Drift Day, do canal global @MonsterEnergy, escolhido por Matheus). **Fotos das 3 manchetes baixadas** da página de notícias do site oficial a pedido de Matheus (1 pedido por vez, URLs lidas da página; origem em `CREDITS.md`; permissão de uso a verificar) e links dos cartões apontando para cada matéria. Capa do vídeo: miniatura oficial do YouTube (clique em qualquer ponto toca). Atletas: foto de destaque da página oficial de atletas. Música: **ilustração gerada por IA** (SVG em código, sem logo), aprovada por Matheus em 14/12/2026, porque o site brasileiro não tem conteúdo de música. Origens em `CREDITS.md`. Dados derivados de `universe.ts`. Testado no dev (desktop 1905): filtros, sem overflow, console limpo. **Não testado:** celular/360 px, movimento reduzido, Safari.
 
 ### F13 · Fechamento
-- **Resultado:** leque de 4 latas, chamada final, "Me surpreenda"; `EndMarquee` reaproveitado ou substituído.
+- **Decisão de Matheus (14/12/2026):** **manter** a seção final como está (duas esteiras de latas rolando para o lado, título, "Abrir catálogo" e "Me surpreenda ✦"). O leque de 4 latas com `selectedId` no centro foi descartado (testado e desfeito). A fatia vira só uma **correção**.
+- **Problema:** cada fileira tem metade do catálogo (8 latas) em 2 cópias e a animação anda 50 %. Em telas largas (~1900 px+) as 2 cópias não cobrem a tela e, ao longo do laço, sobra espaço vazio num dos lados.
+- **Resultado:** `EndMarquee` com as **16 latas em cada fileira** (a segunda em ordem invertida, sentido oposto) e a lista repetida **4×** (cada metade do laço fica maior que a tela até ~3100 px; medido no desktop: 3134 px de meia volta). Mesmo visual, mesma velocidade das latas (as durações crescem proporcionalmente: `--animate-marquee-long` 160 s e `-reverse` 184 s; as esteiras do Universo seguem com `--animate-marquee`). Cópias além da primeira ficam fora da árvore de acessibilidade e fora da ordem de tabulação; pausa no hover e `motion-reduce` mantidos.
+- **Arquivos:** `src/components/EndMarquee.tsx`, `src/app/globals.css`.
+- **Pronto quando:** em 1440, 1920 e 2560 px (e 390 px) nenhuma fileira mostra espaço vazio em qualquer ponto do laço; nada mais na seção muda; console limpo.
 
 ### F14 · Transições e polimento
 - **Resultado:** separadores (P8), ajuste de tempos e easing entre cenas, decisão P4, cursor nas novas cenas.
