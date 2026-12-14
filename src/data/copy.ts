@@ -121,6 +121,9 @@ export const CATALOG = {
   title: ["Todas", "as latas"],
   lead: "Nomes conforme o catálogo oficial brasileiro.",
   leadPending: "Latas sem foto aparecem com ilustração provisória.",
+  back: "← Voltar ao início",
+  /** Palavra gigante decorativa atrás do título. */
+  ghost: "Catálogo",
   filtersLabel: "Filtrar por linha",
   all: "Todos",
   favorites: "★ Favoritos dos fãs",

@@ -7,7 +7,7 @@ import { setCatalogFilter, type CatalogFilter } from "@/lib/catalog-filter";
 import { prefersReducedMotion } from "@/lib/gsap";
 
 const chip =
-  "inline-flex h-[46px] shrink-0 items-center gap-2 rounded-pill border border-fg/25 px-[18px] text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-300 aria-pressed:bg-fg aria-pressed:text-bg";
+  "inline-flex h-[46px] shrink-0 items-center gap-2 rounded-pill border border-fg/25 px-[18px] text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-[color,background-color,scale,translate] duration-300 ease-out hover:-translate-y-0.5 active:scale-95 aria-pressed:bg-fg aria-pressed:text-bg";
 
 /** Filtros do catálogo (toolbar com aria-pressed). */
 export function CatalogFilters({
@@ -29,7 +29,7 @@ export function CatalogFilters({
         type="button"
         aria-pressed={value === "all"}
         onClick={() => onChange("all")}
-        className={chip}
+        className={`cat-chip ${chip}`}
       >
         {CATALOG.all} <span className="opacity-60">{total}</span>
       </button>
@@ -39,7 +39,7 @@ export function CatalogFilters({
           type="button"
           aria-pressed={value === id}
           onClick={() => onChange(id)}
-          className={chip}
+          className={`cat-chip ${chip}`}
         >
           <i
             aria-hidden="true"
@@ -53,7 +53,7 @@ export function CatalogFilters({
         type="button"
         aria-pressed={value === "fav"}
         onClick={() => onChange("fav")}
-        className={`${chip} border-dashed`}
+        className={`cat-chip ${chip} border-dashed`}
       >
         {CATALOG.favorites}
       </button>

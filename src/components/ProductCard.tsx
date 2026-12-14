@@ -41,6 +41,10 @@ export function ProductCard({
         />
         <span
           aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-18deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-900 ease-out-expo group-hover:translate-x-[320%]"
+        />
+        <span
+          aria-hidden="true"
           className="absolute inset-x-0 top-[7%] flex h-[62%] justify-center transition-transform duration-600 ease-out-expo group-hover:-translate-y-2 group-hover:scale-105 group-hover:-rotate-6"
         >
           <CanIllustration

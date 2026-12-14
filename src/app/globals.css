@@ -74,6 +74,14 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-reverse: marquee 46s linear infinite reverse;
+  --animate-tick: tick 0.55s var(--ease-out-expo) both;
+
+  @keyframes tick {
+    from {
+      opacity: 0;
+      translate: 0 0.6em;
+    }
+  }
 
   @keyframes marquee {
     to {
