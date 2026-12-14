@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NAV } from "@/data/copy";
 import { Icon, ICONS } from "./Button";
 import { useMenu } from "./MobileMenu";
 
-/** Dock flutuante no alcance do polegar (≤ 760 px): menu · Explorar latas · Favoritos. */
+/** Dock flutuante no alcance do polegar (≤ 760 px): menu · Explorar latas (em /produtos vira "Voltar ao início"). */
 export function MobileDock() {
   const { open, setOpen, toggleId } = useMenu();
+  const cta = usePathname() === "/produtos" ? NAV.homeCta : { label: NAV.cta, href: NAV.ctaHref };
   return (
     <nav
       aria-label={NAV.dock.label}
@@ -25,19 +27,11 @@ export function MobileDock() {
         <Icon d={open ? ICONS.close : ICONS.menu} />
       </button>
       <Link
-        href={NAV.ctaHref}
+        href={cta.href}
         onClick={() => setOpen(false)}
         className="grid h-[52px] flex-1 place-items-center rounded-pill bg-accent text-[12.5px] font-extrabold tracking-button text-on uppercase"
       >
-        {NAV.cta}
-      </Link>
-      <Link
-        href="/#favoritos"
-        aria-label={NAV.dock.favorites}
-        onClick={() => setOpen(false)}
-        className="grid h-[52px] min-w-[52px] place-items-center rounded-pill"
-      >
-        <Icon d={ICONS.star} />
+        {cta.label}
       </Link>
     </nav>
   );

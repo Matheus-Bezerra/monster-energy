@@ -99,5 +99,4 @@ export const ICONS = {
   next: "M9 5l7 7-7 7",
   close: "M6 6l12 12M18 6L6 18",
   menu: "M4 8h16M4 16h16",
-  star: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
 } as const;

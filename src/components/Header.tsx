@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV, NEW_TAB } from "@/data/copy";
 import { EXTERNAL, OFFICIAL } from "@/data/links";
@@ -14,6 +15,7 @@ import { ButtonLink } from "./Button";
  */
 export function Header() {
   const active = useAtmosphere();
+  const cta = usePathname() === "/produtos" ? NAV.homeCta : { label: NAV.cta, href: NAV.ctaHref };
   const [solid, setSolid] = useState(false);
   const progRef = useRef<HTMLDivElement>(null);
 
@@ -90,8 +92,8 @@ export function Header() {
         </a>
       </nav>
       <div className="hidden dk:block">
-        <ButtonLink href={NAV.ctaHref} size="sm">
-          {NAV.cta}
+        <ButtonLink href={cta.href} size="sm">
+          {cta.label}
         </ButtonLink>
       </div>
     </header>

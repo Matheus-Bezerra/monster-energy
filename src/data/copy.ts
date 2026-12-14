@@ -26,22 +26,24 @@ export const NAV = {
   label: "Principal",
   items: [
     { id: "inicio", label: "Início", href: "/#inicio" },
-    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "linhas", label: "Linhas", href: "/#linhas" },
+    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "universo", label: "Universo", href: "/#universo" },
   ],
   official: "Oficial ↗",
   cursor: "Ver",
   cta: "Explorar latas",
   ctaHref: "/produtos",
-  dock: { label: "Navegação rápida", openMenu: "Abrir menu", favorites: "Favoritos dos fãs" },
+  /** CTA no lugar de "Explorar latas" quando já estamos em /produtos. */
+  homeCta: { label: "Voltar ao início", href: "/#inicio" },
+  dock: { label: "Navegação rápida", openMenu: "Abrir menu" },
   menu: {
     label: "Menu",
     close: "Fechar",
     items: [
       { label: "Início", href: "/#inicio" },
-      { label: "Favoritos", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas", lines: true },
+      { label: "Favoritos", href: "/#favoritos" },
       { label: "Produtos", href: "/produtos" },
       { label: "Universo", href: "/#universo" },
     ],
@@ -175,8 +177,8 @@ export const FOOTER = {
     title: "Explorar",
     items: [
       { label: "Início", href: "/#inicio" },
-      { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas" },
+      { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Produtos", href: "/produtos" },
       { label: "Universo Monster", href: "/#universo" },
     ],
