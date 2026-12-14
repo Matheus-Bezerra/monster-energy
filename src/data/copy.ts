@@ -134,6 +134,17 @@ export const CATALOG = {
   note: "Disponibilidade pode variar por região. Fonte: monsterenergy.com/pt-br/products, consultado em 10/12/2026.",
 } as const;
 
+/** Parede de latas (F11): ponte da home para o catálogo em /produtos. */
+export const WALL = {
+  eyebrow: (n: number) => `Catálogo Brasil · ${n} latas`,
+  title: ["Todas", "as latas"],
+  lead: "Uma faixa por linha. Passe o mouse ou o foco numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+  stripsLabel: (line: string) => `Latas da linha ${line}`,
+  /** Dica de deslize no celular. */
+  swipe: "Deslize",
+  cta: { label: "Abrir catálogo", href: "/produtos" },
+} as const;
+
 /** Sufixo lido por leitores de tela em links externos. */
 export const NEW_TAB = " (abre em nova aba)";
 

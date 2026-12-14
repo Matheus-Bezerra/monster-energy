@@ -28,9 +28,8 @@ export const SCENES: readonly Scene[] = [
   { id: "original", label: "Capítulo Original", nav: "inicio", built: true, slice: "F5" },
   { id: "raio-x", label: "Raio-X", nav: "inicio", built: true, slice: "F6" },
   { id: "linhas", label: "Linhas", nav: "linhas", built: true, slice: "F7" },
-  { id: "favoritos", label: "Favoritos", nav: null, built: true, slice: "F10" },
-  // Até a F11 o catálogo na home segue no id `produtos` (ProductGrid).
-  { id: "todas", label: "Todas as latas", nav: "produtos", built: false, slice: "F11" },
+  { id: "favoritos", label: "Favoritos", nav: "linhas", built: true, slice: "F10" },
+  { id: "todas", label: "Todas as latas", nav: "produtos", built: true, slice: "F11" },
   { id: "universo", label: "Universo", nav: "universo", built: true, slice: "F12" },
   { id: "fim", label: "Fechamento", nav: null, built: true, slice: "F13" },
 ] as const;

@@ -1,13 +1,12 @@
 import { CanStage } from "@/components/CanStage";
+import { CanWall } from "@/components/CanWall";
 import { EndMarquee } from "@/components/EndMarquee";
 import { FavoritesShowcase } from "@/components/FavoritesShowcase";
 import { Hero } from "@/components/Hero";
 import { LinesExplorer } from "@/components/LinesExplorer";
 import { Manifesto } from "@/components/Manifesto";
-import { ProductGrid } from "@/components/ProductGrid";
 import { Xray } from "@/components/Xray";
 import { UniverseGrid } from "@/components/UniverseGrid";
-import { FAVORITE_IDS } from "@/data/favorites";
 import { LINE_ORDER } from "@/data/lines";
 import { PRODUCTS } from "@/data/products";
 import type { LineId, Product } from "@/data/types";
@@ -26,7 +25,7 @@ export default function Home() {
         <LinesExplorer products={heroLineup()} byLine={byLine} />
       </div>
       <FavoritesShowcase products={favorites()} />
-      <ProductGrid products={PRODUCTS} favoriteIds={FAVORITE_IDS} />
+      <CanWall products={PRODUCTS} byLine={byLine} />
       <UniverseGrid />
       <EndMarquee products={PRODUCTS} />
       <CanStage products={heroLineup()} />

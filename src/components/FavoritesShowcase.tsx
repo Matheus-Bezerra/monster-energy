@@ -144,6 +144,7 @@ export function FavoritesShowcase({ products }: { products: Product[] }) {
       aria-roledescription={FAVORITES.roledescription}
       aria-labelledby="fav-title"
       data-atmo={encodeTheme(p.theme)}
+      data-nav="linhas"
       style={themeStyle(products[0]!.theme)}
       className="relative min-h-svh overflow-clip bg-bg px-5 pt-24 pb-[110px] text-fg dk:px-(--gutter) dk:pt-[110px] dk:pb-12"
     >
