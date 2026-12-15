@@ -102,7 +102,7 @@ export function UniverseCompact() {
       data-atmo={encodeTheme(BASE_THEME)}
       data-nav="universo"
       style={themeStyle(BASE_THEME)}
-      className="relative -mt-8 overflow-clip bg-bg px-4 pb-[110px] text-fg dk:-mt-14 dk:px-(--gutter) dk:pb-[100px]"
+      className="relative -mt-8 overflow-clip bg-bg px-4 pb-14 text-fg dk:-mt-14 dk:px-(--gutter) dk:pb-16"
     >
       {/* Faixa inclinada decorativa: os mesmos termos aparecem como texto nas manchetes. */}
       <div

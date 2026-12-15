@@ -27,7 +27,7 @@ export function EndMarquee({ products }: { products: readonly Product[] }) {
       aria-labelledby="fim-title"
       data-atmo={encodeTheme(BASE_THEME)}
       style={themeStyle(BASE_THEME)}
-      className="relative overflow-clip bg-bg pt-20 pb-[120px] text-center text-fg dk:pt-[110px]"
+      className="relative overflow-clip bg-bg pt-14 pb-[120px] text-center text-fg dk:pt-16"
     >
       <Row products={products} />
       <h2
