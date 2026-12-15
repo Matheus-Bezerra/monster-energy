@@ -12,7 +12,7 @@ import type { Product, Theme } from "./types";
  * - `theme`: revisado a partir das latas reais e aprovado por Matheus (10/12/2026), exceto
  *   Original Green e Ice Tea Pêssego (foto enviada em 11/12/2026, tema ainda a revisar). `can`: cores da ilustração provisória.
  * - `description` / `facts`: só o que foi conferido na página oficial.
- *   TODO: importar descrição e dados dos 12 produtos sem texto (nunca inventar).
+ *   TODO: importar descrição e dados dos 11 produtos sem texto (nunca inventar).
  * - `image`: preenchido por scripts/download-images.mjs.
  */
 
