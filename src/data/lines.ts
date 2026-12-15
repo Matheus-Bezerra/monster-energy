@@ -2,7 +2,7 @@ import type { Line, LineId, Theme } from "./types";
 
 /**
  * Quatro universos · HANDOFF §5 e §6.
- * Paletas = hipóteses da v1 (TODO: validar com as latas reais, ver Fase 2).
+ * Paletas definidas para o conceito (versão única do redesign).
  * Frases: decisão de Matheus em 10/12/2026 manter os textos da v1.
  */
 export const LINE_ORDER: readonly LineId[] = ["energy", "ultra", "juice", "dragon"];

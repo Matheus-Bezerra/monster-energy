@@ -5,7 +5,7 @@ import type { UniverseCategory, UniverseItem } from "./types";
  * Universo Monster · manchetes do site oficial BR (10/12/2026) e espaços reservados.
  * Manchetes e fotos das 3 notícias: página monsterenergy.com/pt-br/news (14/12/2026), links apontam
  * para cada matéria. Atletas e música seguem como espaço reservado (direito de imagem a verificar).
- * TODO: conteúdo de música (não há no site BR consultado), mídia de atletas e eventos.
+ * Música usa ilustração própria (sem conteúdo oficial); atletas e eventos ficam como espaço reservado por decisão do conceito.
  */
 export const UNIVERSE_TABS: readonly { id: "all" | UniverseCategory; label: string }[] = [
   { id: "all", label: "Todos" },
