@@ -55,7 +55,7 @@ export function ProductCard({
           />
         </span>
         {favorite && (
-          <span className="absolute top-3.5 left-3.5 rounded-pill bg-fg px-[9px] py-1.5 font-mono text-[10px] tracking-[0.12em] text-bg uppercase">
+          <span className="absolute top-3.5 left-3.5 rounded-pill bg-fg px-[9px] py-1.5 font-mono text-[11px] tracking-[0.12em] text-bg uppercase">
             {CATALOG.favoriteBadge}
           </span>
         )}

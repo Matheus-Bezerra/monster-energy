@@ -353,7 +353,7 @@ export function LinesExplorer({
         <p className={`max-w-[36ch] leading-normal opacity-90 ${mobile ? "text-base" : "text-lg"}`}>
           {l.mood}
           {l.moodSource && (
-            <small className="mt-1.5 block font-mono text-[10.5px] tracking-[0.1em] uppercase opacity-75">
+            <small className="mt-1.5 block font-mono text-[11px] tracking-[0.1em] uppercase opacity-75">
               {l.moodSource}
             </small>
           )}

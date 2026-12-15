@@ -185,14 +185,14 @@ export function UniverseCompact() {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="ph-pattern grid min-h-[160px] place-content-center gap-1 border-b border-dashed border-fg/25 p-4 text-center font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-80 dk:border-b-0"
+                  className="ph-pattern grid min-h-[160px] place-content-center gap-1 border-b border-dashed border-fg/25 p-4 text-center font-mono text-[11px] tracking-[0.12em] uppercase opacity-80 dk:border-b-0"
                 >
                   <span>{UNIVERSE.placeholder[0]}</span>
                   <span className="opacity-75">{UNIVERSE.placeholder[1]}</span>
                 </div>
               )}
               <div className="grid content-end gap-2 p-[18px] dk:p-6">
-                <span className="font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-75">
+                <span className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-75">
                   {it.kicker}
                 </span>
                 <h3
@@ -247,7 +247,7 @@ export function UniverseCompact() {
                   </>
                 )}
                 {!it.image?.src.endsWith(".svg") && (
-                  <span className="relative font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-80">
+                  <span className="relative font-mono text-[11px] tracking-[0.12em] uppercase opacity-80">
                     {it.image ? C.photoTag : C.reservedTag}
                   </span>
                 )}
@@ -305,7 +305,7 @@ function VideoBlock({ wide }: { wide: boolean }) {
             </svg>
           </span>
           <span className="absolute inset-x-0 bottom-0 grid max-w-[62%] gap-1.5 p-[18px] dk:p-6">
-            <span className="font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-85">
+            <span className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-85">
               {C.video.note}
             </span>
             <span className="font-display text-[22px] leading-[.95] uppercase dk:text-[32px]">
@@ -315,7 +315,7 @@ function VideoBlock({ wide }: { wide: boolean }) {
         </button>
       ) : (
         <div className="ph-pattern grid aspect-video place-content-center justify-items-center gap-3 p-4 text-center">
-          <span className="font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-80">
+          <span className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-80">
             {C.video.pending}
           </span>
           <span className="font-display text-[26px] leading-[.95] uppercase dk:text-[36px]">

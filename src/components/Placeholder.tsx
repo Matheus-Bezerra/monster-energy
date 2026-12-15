@@ -10,7 +10,7 @@ export function Placeholder({
     <div
       role="img"
       aria-label={lines.join(", ")}
-      className={`ph-pattern grid place-items-center border border-dashed border-fg/30 p-4 text-center font-mono text-[10.5px] leading-normal tracking-[0.12em] text-fg/70 uppercase ${className}`}
+      className={`ph-pattern grid place-items-center border border-dashed border-fg/30 p-4 text-center font-mono text-[11px] leading-normal tracking-[0.12em] text-fg/70 uppercase ${className}`}
     >
       <span>
         {lines.map((l, i) => (
