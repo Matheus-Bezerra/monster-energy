@@ -37,13 +37,13 @@ export function EndMarquee({ products }: { products: readonly Product[] }) {
         {END.title}
       </h2>
       <div className="mb-14 flex flex-wrap justify-center gap-2.5 px-(--gutter)">
-        <Link href={END.cta.href} className={buttonClass("primary", "md", "flex-1 dk:flex-none")}>
+        <Link href={END.cta.href} className={buttonClass("primary", "md", "flex-auto dk:flex-none")}>
           {END.cta.label}
         </Link>
         <button
           type="button"
           onClick={surprise}
-          className={buttonClass("ghost", "md", "flex-1 dk:flex-none")}
+          className={buttonClass("ghost", "md", "flex-auto dk:flex-none")}
         >
           {END.surprise}
         </button>
