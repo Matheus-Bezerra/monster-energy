@@ -6,6 +6,7 @@ import { LINES_COPY } from "@/data/copy";
 import { LINES, LINE_ORDER } from "@/data/lines";
 import { LINES_EXPLORER } from "@/data/story";
 import type { LineId, Product } from "@/data/types";
+import { useMatchMedia } from "@/hooks/useMatchMedia";
 import { applyTheme, gsap, MQ, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { productHref } from "@/lib/products";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -89,6 +90,8 @@ export function LinesExplorer({
     return LINE_ORDER.map((_, i) => LINE_ORDER[(s + i) % n]!);
   }, [startLine, n]);
 
+  // O painel que a aba controla muda com o layout: um só no desktop, um por linha no celular.
+  const isDesktop = useMatchMedia("(min-width: 47.5625rem)", true);
   const [index, setIndex] = useState(0);
   const [override, setOverride] = useState<Partial<Record<LineId, string>>>({});
   const line = LINES[order[index] ?? order[0]!];
@@ -464,6 +467,7 @@ export function LinesExplorer({
                 role="tab"
                 href={`/produtos?linha=${id}`}
                 aria-selected={lineId === id}
+                aria-controls={isDesktop ? "lx-panel" : `linha-${id}`}
                 tabIndex={lineId === id ? 0 : -1}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
