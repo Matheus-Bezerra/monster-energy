@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
@@ -80,9 +80,14 @@ export default function RootLayout({
         <AtmosphereProvider>
           <MenuProvider>
             <div className="fixed inset-x-0 top-0 z-40">
-              <Header />
+              {/* usePathname() precisa de Suspense em rota que não é pré-renderizada (linha inexistente). */}
+              <Suspense fallback={null}>
+                <Header />
+              </Suspense>
             </div>
-            <MobileDock />
+            <Suspense fallback={null}>
+              <MobileDock />
+            </Suspense>
             <MobileMenu />
           </MenuProvider>
           <CursorDot label={NAV.cursor} />
