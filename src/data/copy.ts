@@ -209,6 +209,16 @@ export const END = {
   surprise: "Me surpreenda ✦",
 } as const;
 
+/** Página de estado: rota inexistente. */
+export const STATES = {
+  notFound: {
+    title: "Essa lata não está aqui.",
+    lead: "O endereço não existe ou mudou de lugar. O catálogo tem todas as latas.",
+    cta: { label: "Abrir catálogo", href: "/produtos" },
+    home: { label: "Voltar ao início", href: "/#inicio" },
+  },
+} as const;
+
 export const FOOTER = {
   explore: {
     title: "Explorar",
