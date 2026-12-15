@@ -134,7 +134,7 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
               </span>
             ))}
           </h2>
-          <p className="mani-sub mx-auto max-w-[46ch] text-[14px] leading-normal opacity-85 dk:mx-0 dk:text-(length:--text-lead)">
+          <p className="mani-sub mx-auto max-w-[46ch] text-[14px] text-pretty leading-normal opacity-85 dk:mx-0 dk:text-(length:--text-lead)">
             {MANIFESTO.sub}
           </p>
         </div>

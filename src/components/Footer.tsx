@@ -66,7 +66,7 @@ export function Footer() {
           {NOTICE}
         </div>
       </div>
-      <div className="mt-11 flex flex-wrap justify-between gap-4 border-t border-footer-line pt-5 font-mono text-[11px] tracking-[0.06em] text-footer-fg/70">
+      <div className="mt-11 flex flex-wrap justify-between gap-4 border-t border-footer-line pt-5 font-mono text-[12px] tracking-[0.02em] text-footer-fg/70">
         <span>{FOOTER.credit}</span>
         <span>{FOOTER.rights}</span>
       </div>

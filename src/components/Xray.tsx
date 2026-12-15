@@ -240,7 +240,7 @@ export function Xray({ products }: { products: readonly Product[] }) {
           })}
         </ul>
 
-        <p className="xray-note font-mono text-[10px] tracking-label text-fg/60 dk:col-span-3 dk:row-start-4">
+        <p className="xray-note font-mono text-[12px] leading-[1.6] tracking-[0.02em] text-fg/65 dk:col-span-3 dk:row-start-4">
           {COPY.source(brDate(product.verifiedAt ?? ""))}
         </p>
       </div>

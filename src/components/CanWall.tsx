@@ -171,7 +171,7 @@ export function CanWall({
         <Link href={WALL.cta.href} className={buttonClass("primary", "md", "flex-1 dk:flex-none")}>
           {WALL.cta.label}
         </Link>
-        <p className="max-w-[80ch] font-mono text-[11px] leading-[1.6] tracking-[0.08em] opacity-70">
+        <p className="max-w-[80ch] font-mono text-[12px] leading-[1.6] tracking-[0.02em] opacity-75">
           {CATALOG.note}
         </p>
       </div>

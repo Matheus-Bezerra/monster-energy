@@ -218,7 +218,7 @@ export function ProductGrid({
         ))}
       </ul>
 
-      <p className="mt-[22px] max-w-[80ch] font-mono text-[11px] leading-[1.6] tracking-[0.08em] opacity-70">
+      <p className="mt-[22px] max-w-[80ch] font-mono text-[12px] leading-[1.6] tracking-[0.02em] opacity-75">
         {CATALOG.note}
       </p>
     </section>

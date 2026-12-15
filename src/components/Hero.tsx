@@ -796,7 +796,7 @@ export function Hero({ products }: { products: Product[] }) {
                     </div>
                   ))}
                 </dl>
-                <p className="font-mono text-[10px] text-fg/50">{HERO.picker.factsSource}</p>
+                <p className="font-mono text-[12px] leading-[1.5] tracking-[0.02em] text-fg/60">{HERO.picker.factsSource}</p>
               </div>
             )}
             <Link

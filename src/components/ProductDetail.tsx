@@ -61,7 +61,7 @@ export function ProductDetail({
           />
         </div>
         {!p.image && (
-          <span className="absolute bottom-[18px] left-[18px] rounded-pill border border-dashed border-fg/40 px-2.5 py-[7px] font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-80">
+          <span className="absolute bottom-[18px] left-[18px] rounded-pill border border-dashed border-fg/40 px-2.5 py-[7px] font-mono text-[11px] tracking-[0.12em] uppercase opacity-80">
             {DETAIL.provisional}
           </span>
         )}
@@ -90,7 +90,7 @@ export function ProductDetail({
         <dl className="grid grid-cols-2 gap-2.5">
           {facts.map((f) => (
             <div key={f.label} className="rounded-panel bg-fg/7 px-4 py-3.5">
-              <dt className="font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-75">
+              <dt className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-75">
                 {f.label}
               </dt>
               {f.value ? (
@@ -103,7 +103,7 @@ export function ProductDetail({
             </div>
           ))}
         </dl>
-        <p className="font-mono text-[10.5px] leading-[1.6] tracking-[0.04em] opacity-70">
+        <p className="font-mono text-[12px] leading-[1.6] tracking-[0.02em] opacity-75">
           {p.factsNote ?? DETAIL.factsNotePending}
         </p>
         <Block title={DETAIL.ingredientsTitle}>{p.ingredients ?? DETAIL.ingredientsPending}</Block>
