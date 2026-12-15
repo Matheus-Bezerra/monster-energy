@@ -18,7 +18,6 @@ export const NOTICE =
 
 export const BRAND = {
   wordmark: "Monster",
-  tag: "BR · conceito",
 } as const;
 
 export const NAV = {
