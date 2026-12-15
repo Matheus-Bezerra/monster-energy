@@ -234,9 +234,9 @@ export const FOOTER = {
   official: {
     title: "Oficial",
     items: [
-      { label: "Site oficial ↗", key: "home" },
-      { label: "Catálogo oficial ↗", key: "products" },
-      { label: "Contato (site oficial) ↗", key: "contact" },
+      { label: "Site oficial ↗", key: "home" },
+      { label: "Catálogo oficial ↗", key: "products" },
+      { label: "Contato (site oficial) ↗", key: "contact" },
     ],
   },
   noticeTitle: "Aviso",
