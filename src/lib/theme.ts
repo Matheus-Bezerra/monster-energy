@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { Theme } from "@/data/types";
+import { LINES } from "@/data/lines";
+import type { Product, Theme } from "@/data/types";
 
 export const THEME_KEYS = ["bg", "bg2", "fg", "accent", "on"] as const;
 
@@ -28,4 +29,23 @@ export function decodeTheme(s: string | undefined | null): Theme | null {
 
 export function setThemeVars(el: HTMLElement, t: Theme): void {
   for (const [k, v] of Object.entries(themeVars(t))) el.style.setProperty(k, v);
+}
+
+function luminance(hex: string): number {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * (ch[0] ?? 0) + 0.7152 * (ch[1] ?? 0) + 0.0722 * (ch[2] ?? 0);
+}
+
+/**
+ * Tema escuro da marca com o acento da lata escolhida. Se o acento da lata for escuro demais
+ * para o fundo preto (latas de tema claro), usa a cor da linha (`swatch`).
+ */
+export function darkThemeFor(base: Theme, product: Product): Theme {
+  const accent = product.theme.accent;
+  const ratio = (luminance(accent) + 0.05) / (luminance(base.bg) + 0.05);
+  return { ...base, accent: ratio >= 4.5 ? accent : LINES[product.line].swatch };
 }
