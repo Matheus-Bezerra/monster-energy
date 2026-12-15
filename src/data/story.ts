@@ -68,3 +68,12 @@ export const LINES_EXPLORER = {
   /** Rotação final da lata ao pousar (graus). Compartilhada com o CanStage. */
   tilt: -6,
 } as const;
+
+/**
+ * Borda rasgada (F14, P8): pontos do `clip-path: polygon()` do separador `tear`, em % da caixa.
+ * Dentes irregulares na borda de cima; o resto da caixa fica preenchido.
+ */
+export const TEAR = {
+  polygon:
+    "0% 100%, 0% 55%, 4% 20%, 9% 62%, 14% 8%, 20% 48%, 26% 15%, 31% 70%, 37% 25%, 43% 58%, 49% 5%, 55% 52%, 61% 22%, 67% 66%, 73% 12%, 79% 50%, 85% 18%, 91% 60%, 96% 28%, 100% 45%, 100% 100%",
+} as const;

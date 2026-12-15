@@ -107,14 +107,13 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 ### Pendentes (decidir na fatia indicada)
 | # | Tema | Opções | Recomendação | Fatia |
 |---|---|---|---|---|
-| P1 | Fotos em alta | ✔ Original Green recebida (IA, aprovada; arquivo em ~/Downloads/"Lata preta Monster Energy isolada.png"). Falta (opcional): Dragon Tea Limão e Pêssego e 1 lata por linha, ≥1400 px de altura, fundo transparente ou branco | Dragon Tea antes da F9 | F2 |
-| P2 | Textos novos dos capítulos | Reaproveitar "Pista. Onda. Palco. Rua." e frases das linhas / escrever novos (marcados provisórios) | Reaproveitar e propor 2–3 frases novas para aprovar | F5 |
-| P3 | Explorador de linhas no desktop | (a) seção fixada, rolagem passa pelas 4 linhas + abas; (b) só abas/clique | (a) com `snap` e abas que pulam | F7 |
-| P4 | Rolagem suave | Nativa / Lenis (dep. nova) / ScrollSmoother (GSAP; conferir licença e disponibilidade no pacote) | Nativa; reavaliar no polimento | F14 |
-| P5 | Momento Dragon Tea | "Infusão" (fundo enche como chá, clip-path em onda) / "pausa" (rolagem desacelera, ideograma se desenha) | Infusão + ideograma | F9 |
-| P6 | Universo na home | Faixa curta com 3 manchetes + link / remover da home | Faixa curta | F12 |
-| P7 | Modo gravação para Reels | Rolagem automática roteirizada (`?demo`) mantendo o aviso do rodapé / gravar manualmente | Opcional, no fim | F16 |
-| P8 | Separador gráfico | Borda rasgada (clip-path) / faixa de riscos / marquee inclinada | Rasgo + marquee em 2 pontos | F14 |
+| P1 | Fotos em alta | ✔ Original Green recebida (IA, aprovada). Aberto (opcional): Ultra Watermelon, Mango Loco e Ice Tea Limão em alta (≥ 1400 px de altura, fundo transparente ou branco), usadas na hero e nas cenas da lata-guia. Dragon Tea em alta deixou de ser necessário (a seção foi removida) | Opcional; decidir na F15 | F2 |
+| P2 | Textos novos dos capítulos | ✔ Resolvido na F5: reaproveitou "Pista. Onda. Palco. Rua." e as frases das linhas | — | F5 |
+| P3 | Explorador de linhas no desktop | ✔ Resolvido na F7: opção (a), seção fixada com `snap` e abas que pulam | — | F7 |
+| P4 | Rolagem suave | ✔ Resolvido na F14: rolagem nativa (Lenis/ScrollSmoother arriscam pins, scrub e medições do CanStage) | — | F14 |
+| P5 | Momento Dragon Tea | ✔ Encerrada: a seção foi removida em 11/12/2026 | — | F9 |
+| P6 | Universo na home | ✔ Resolvido na F12: faixa inclinada, categorias como filtro, 3 manchetes reais, vídeo e espaços reservados | — | F12 |
+| P8 | Separador gráfico | ✔ Resolvido na F14: rasgo em clip-path (Favoritos→Parede) + faixa marquee inclinada em 2 pontos (Linhas→Favoritos e topo do Universo) | — | F14 |
 
 ## 5. Jornada proposta
 
@@ -160,7 +159,6 @@ Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **la
 | Inclinação por giroscópio no celular | Interação marcante | Exige permissão no iOS; opcional |
 | Embaralhar letras nos títulos (SplitText) | Energia "rua" | Leitores de tela: manter texto real; conferir licença |
 | Rolagem horizontal fixada entre linhas (desktop) | Muito cinematográfico | Cansa se longa; teclado e mobile pedem alternativa |
-| Modo vitrine `?demo` para gravar Reels | Vídeos consistentes | Precisa manter o aviso visível |
 
 ## 8. Cuidados transversais
 
@@ -196,9 +194,8 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F11 Parede de latas + catálogo em /produtos | F1 | 🔵 |
 | F12 Universo compacto | F1 | 🔵 |
 | F13 Fechamento: esteiras sem espaço vazio (sem leque) | F1 | 🔵 |
-| F14 Transições e polimento | F3–F13 | ⬜ |
-| F15 QA (a11y, reduzido, desempenho, dispositivos) | F14 | ⬜ |
-| F16 Modo vitrine para Reels (opcional) | F15 | ⬜ |
+| F14 Transições e polimento | F3–F13 | 🔵 |
+| F15 Dados dos produtos + QA + fechamento com o Impeccable | F14 | ⬜ |
 
 ### F0 · Preparação
 - **Objetivo:** base limpa para a refatoração.
@@ -317,12 +314,25 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 ### F14 · Transições e polimento
 - **Resultado:** separadores (P8), ajuste de tempos e easing entre cenas, decisão P4, cursor nas novas cenas.
+- **Feito (15/12/2026):** `SceneSeam.tsx` (separadores de altura 0, `aria-hidden`, z-10 abaixo do CanStage: não mexem em layout, pins nem medições): `band` (faixa inclinada, nomes reais das linhas em `LINE_MARQUEE`) entre Linhas e Favoritos; `tear` (borda rasgada, polígono em `TEAR` no `story.ts`, cor do fundo base) no fim dos Favoritos. `BandMarquee.tsx` extraído da faixa do Universo (que passou a usá-lo). `data-cursor` nos links da Parede de latas. P4: rolagem nativa; P8: rasgo + marquee. Testado no dev (desktop): emendas ok, sem overflow lateral, console limpo. **Não testado:** celular, movimento reduzido, sem JS (F15-B). **Adiado:** crossfade do motivo da linha na hero (a hero não usa `LineMotif`; exigiria recompor a cena) e padronização de tempos em constante `MOTION` (durações atuais já coerentes: expo.out 0,9–1,2 s na entrada, power3.out 0,6 s em trocas); decidir na F15-C.
 
-### F15 · QA
-- **Resultado:** checklist de a11y (teclado, leitor de tela, foco), reduzido, sem JS, Lighthouse vs. F0, `pnpm contrast`, testes em 1440/1024/768/390/360, Safari iOS e Chrome Android, console sem warnings.
+### F15 · Dados dos produtos, QA e fechamento com o Impeccable
+Última fatia do plano. Três blocos, nesta ordem (cada um pode virar commits próprios).
 
-### F16 · Modo vitrine (opcional)
-- **Resultado:** rolagem roteirizada por `?demo` para gravar Reels 9:16, aviso de conceito visível.
+**A · Informações que faltam nos produtos**
+- **Situação:** só 5 dos 16 produtos têm descrição e dados (Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão e Ice Tea Pêssego); os outros 11 mostram "a importar da página oficial".
+- **Como:** ler a página oficial de cada produto, **1 pedido por vez, sem contornar bloqueio e sem adivinhar URL** (regra do `CLAUDE.md`; `scripts/check-official-links.mjs` confere os links). Descrição reescrita em palavras próprias, dados só conferidos (calorias, cafeína, açúcares, volume, ingredientes, avisos), `verifiedAt` e fonte preenchidos. **Nada inventado**: o que a página não trouxer continua "a importar" + TODO. Se o site bloquear (403/429/captcha), para e avisa; Matheus decide (envio manual).
+- **Arquivos:** `src/data/products.ts` (só dados), HANDOFF §8 (contagem de produtos completos).
+- **Pronto quando:** todo produto com dado conferido mostra o dado; os que ficarem sem continuam sinalizados; nenhuma cópia de texto oficial literal; Raio-X e fichas sem regressão.
+
+**B · QA**
+- **Resultado:** checklist de a11y (teclado, leitor de tela, foco), movimento reduzido, sem JS, Lighthouse vs. F0, `pnpm contrast`, testes em 1440/1024/768/390/360 (e 2560 para as esteiras do fechamento), Safari iOS e Chrome Android, console sem warnings.
+- **Pendências herdadas do que foi marcado "não testado" nas fatias F3–F13** entram aqui como itens da lista.
+
+**C · Fechamento com o Impeccable**
+- **O que é:** passar a skill `impeccable` (critique, audit e polish) sobre a home e o catálogo, depois que os blocos A e B estiverem prontos, para fechar a etapa final com uma revisão de design e de qualidade.
+- **Como:** rodar a revisão, listar os achados por prioridade e **mostrar a Matheus antes de aplicar**; cada correção respeita as regras do projeto (animar só `transform`/`opacity`/`clip-path`, tema por variáveis, sem texto fixo em componente, sem imagens novas). Mudanças que fujam do plano ou toquem o conceito visual aprovado esperam decisão.
+- **Pronto quando:** achados críticos e altos resolvidos ou decididos por Matheus; nova medição de Lighthouse e `pnpm contrast` registrada; plano e HANDOFF atualizados.
 
 ## 10. Assets
 
@@ -341,7 +351,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 ## 11. Pendências e próximos passos
 
-1. Matheus revisa este plano e responde P1–P8 quando chegar a fatia.
-2. F0: criar branch, commitar doc e `.gitignore`, medir a base.
-3. Original Green em alta recebida (IA, aprovada); importar na F2. Faltam Dragon Tea e uma lata por linha (opcional).
-4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, Rio Punch, 269ML, contraste dos 17 temas).
+1. **Decisões abertas:** P1 (fotos em alta das 3 latas restantes), opcional, na F15.
+2. **F14:** implementada (🔵); restam o crossfade do motivo na hero e a constante `MOTION`, adiados.
+3. **F15:** dados dos 11 produtos sem texto, QA e fechamento com o Impeccable.
+4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, Rio Punch, contraste dos 16 temas).

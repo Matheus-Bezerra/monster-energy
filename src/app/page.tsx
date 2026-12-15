@@ -7,7 +7,8 @@ import { LinesExplorer } from "@/components/LinesExplorer";
 import { Manifesto } from "@/components/Manifesto";
 import { Xray } from "@/components/Xray";
 import { UniverseCompact } from "@/components/UniverseCompact";
-import { LINE_ORDER } from "@/data/lines";
+import { SceneSeam } from "@/components/SceneSeam";
+import { LINE_MARQUEE, LINE_ORDER } from "@/data/lines";
 import { PRODUCTS } from "@/data/products";
 import type { LineId, Product } from "@/data/types";
 import { favorites, heroLineup, productsOfLine } from "@/lib/products";
@@ -24,7 +25,9 @@ export default function Home() {
       <div id="linhas">
         <LinesExplorer products={heroLineup()} byLine={byLine} />
       </div>
+      <SceneSeam kind="band" terms={LINE_MARQUEE} />
       <FavoritesShowcase products={favorites()} />
+      <SceneSeam kind="tear" />
       <CanWall products={PRODUCTS} byLine={byLine} />
       <UniverseCompact />
       <EndMarquee products={PRODUCTS} />

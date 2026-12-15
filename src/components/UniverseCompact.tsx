@@ -15,6 +15,7 @@ import {
 } from "@/data/universe";
 import { gsap, MQ, useGSAP } from "@/lib/gsap";
 import { encodeTheme, themeStyle } from "@/lib/theme";
+import { BandMarquee } from "./BandMarquee";
 import { Eyebrow } from "./Eyebrow";
 
 type Tab = "all" | UniverseCategory;
@@ -108,23 +109,7 @@ export function UniverseCompact() {
         aria-hidden="true"
         className="-mx-4 mb-12 overflow-clip pt-6 pb-4 dk:-mx-(--gutter) dk:mb-[64px] dk:pt-10 dk:pb-8"
       >
-        <div className="uc-band scale-x-[1.06] -rotate-2 bg-accent py-3 text-on">
-          <div className="flex w-max animate-marquee motion-reduce:animate-none">
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="flex shrink-0 items-center">
-                {UNIVERSE_MARQUEE.map((term) => (
-                  <li
-                    key={term}
-                    className="flex items-center font-display text-[clamp(30px,4.6vw,60px)] leading-none whitespace-nowrap uppercase"
-                  >
-                    <span className="px-6 dk:px-9">{term}</span>
-                    <span className="text-[.6em]">✦</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <BandMarquee terms={UNIVERSE_MARQUEE} className="uc-band -rotate-2" />
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-6">

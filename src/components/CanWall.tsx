@@ -259,6 +259,7 @@ function Strip({ line, items }: { line: LineId; items: readonly Product[] }) {
               scroll={false}
               draggable={false}
               data-wall-id={p.id}
+              data-cursor
               className="wall-item group relative grid min-h-11 [scale:var(--s,1)] justify-items-center gap-3 text-center opacity-(--o,1) dk:[scale:1] dk:opacity-100"
             >
               {/* Brilho no acento atrás da lata (hover/foco) */}

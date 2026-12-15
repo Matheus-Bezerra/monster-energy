@@ -62,3 +62,6 @@ export const SIGNAL_THEME: Theme = {
 
 export const lineByPath = (path: string): Line | undefined =>
   LINE_ORDER.map((id) => LINES[id]).find((l) => l.path === path);
+
+/** Termos da faixa entre as Linhas e os Favoritos: os nomes reais das linhas. */
+export const LINE_MARQUEE: readonly string[] = LINE_ORDER.map((id) => LINES[id].name);
