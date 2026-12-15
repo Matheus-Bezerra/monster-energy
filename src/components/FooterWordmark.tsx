@@ -34,7 +34,7 @@ export function FooterWordmark({ text }: { text: string }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="mb-10 font-display text-[21vw] leading-(--leading-tight-display) whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1.5px_var(--color-footer-stroke)]"
+      className="pointer-events-none mb-10 font-display text-[21vw] leading-(--leading-tight-display) whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1.5px_var(--color-footer-stroke)]"
     >
       {text}
     </div>
