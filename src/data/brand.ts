@@ -2,12 +2,17 @@ import type { ProductImage } from "./types";
 
 /**
  * Logotipo oficial · decisão de Matheus (10/12/2026): usar o logo do site oficial.
- * TODO: o download foi bloqueado pelo site (Cloudflare 403). Quando o arquivo for
- * enviado manualmente, salvar em public/img/brand/, registrar em public/img/CREDITS.md
- * e preencher abaixo. Enquanto for `null`, o cabeçalho usa o nome em tipografia (Anton).
+ * Arquivo enviado por Matheus em 15/12/2026 (o download automático é bloqueado pelo site),
+ * 802×363 com fundo transparente, intacto. Registrado em public/img/CREDITS.md.
  * Permissão de uso a verificar antes de publicar.
  */
-export const BRAND_LOGO: ProductImage | null = null;
+export const BRAND_LOGO: ProductImage | null = {
+  src: "/img/brand/logo-monster.png",
+  width: 802,
+  height: 363,
+  alt: "Monster Energy",
+  alpha: true,
+};
 
 /**
  * M de garra da abertura da hero. Desenho próprio (polígonos feitos à mão, inspirados no M da

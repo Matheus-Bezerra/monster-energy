@@ -65,3 +65,7 @@ Vídeo do Universo: embed (sem download) de https://www.youtube.com/watch?v=tTSu
 ## Outros materiais
 
 (nenhum)
+
+## Logotipo (15/12/2026)
+
+`public/img/brand/logo-monster.png` · logo oficial da Monster Energy (garra + "MONSTER ENERGY"), 802×363, fundo transparente, enviado manualmente por Matheus (copiado do site oficial; o download automático é bloqueado). Arquivo intacto. Usado no cabeçalho via `BRAND_LOGO` em `src/data/brand.ts`. Permissão de uso a verificar.
