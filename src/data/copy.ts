@@ -58,6 +58,8 @@ export const HERO = {
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
   ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
+  /** Botão discreto da abertura (some quando a abertura termina). */
+  skipIntro: "Esc para pular",
   hint: "Toque na lata",
   side: ["Role ↓"],
   canLabel: "Ative para uma surpresa.",

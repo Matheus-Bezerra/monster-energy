@@ -384,7 +384,28 @@ export function Hero({ products }: { products: Product[] }) {
           document.documentElement.removeAttribute(HERO_ENTRY.attr);
           // Só dispara quando a hidratação do resto da página terminar: as tarefas longas do
           // primeiro carregamento (outras cenas, ScrollTriggers) faziam a entrada engasgar.
-          const start = () => tl.play();
+          let skipped = false;
+          const start = () => {
+            if (!skipped) tl.play();
+          };
+          // Saída da abertura: botão "Pular" (só visível durante a entrada) e Esc.
+          const skipBtn = el.querySelector<HTMLElement>(".hero-skip");
+          const hideSkip = () => {
+            if (skipBtn) gsap.set(skipBtn, { autoAlpha: 0 });
+            window.removeEventListener("keydown", onSkipKey);
+          };
+          const skipIntro = () => {
+            skipped = true;
+            tl.progress(1);
+            hideSkip();
+          };
+          function onSkipKey(e: globalThis.KeyboardEvent) {
+            if (e.key === "Escape") skipIntro();
+          }
+          tl.eventCallback("onComplete", hideSkip);
+          skipBtn?.addEventListener("click", skipIntro);
+          window.addEventListener("keydown", onSkipKey);
+          if (skipBtn) gsap.set(skipBtn, { autoAlpha: 1 });
           const idle = window.requestIdleCallback?.(start, { timeout: 350 });
           const fallback = idle === undefined ? window.setTimeout(start, 120) : 0;
 
@@ -501,6 +522,9 @@ export function Hero({ products }: { products: Product[] }) {
             motionOn.current = false;
             if (idle !== undefined) window.cancelIdleCallback(idle);
             window.clearTimeout(fallback);
+            skipBtn?.removeEventListener("click", skipIntro);
+            window.removeEventListener("keydown", onSkipKey);
+            if (skipBtn) gsap.set(skipBtn, { autoAlpha: 0 });
             tl.kill();
             gate.kill();
             window.removeEventListener("pointermove", onMove);
@@ -795,6 +819,14 @@ export function Hero({ products }: { products: Product[] }) {
           ))}
         </div>
       </div>
+
+      {/* Saída da abertura: discreta, invisível (e fora do Tab) até a entrada começar. */}
+      <button
+        type="button"
+        className="hero-skip invisible fixed right-(--gutter) bottom-[calc(100px+env(safe-area-inset-bottom))] z-80 font-mono text-[11px] text-fg/60 underline-offset-4 hover:text-fg hover:underline focus-visible:text-fg focus-visible:underline dk:bottom-5"
+      >
+        {HERO.skipIntro}
+      </button>
 
       {/* Abertura da hero: fundo em duas metades e o M de garra (provisório, ver CLAW_M).
           Invisível por padrão; só a timeline de entrada a mostra. */}
