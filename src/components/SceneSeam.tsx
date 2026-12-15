@@ -30,7 +30,11 @@ export function SceneSeam({
     );
   }
   return (
-    <div aria-hidden="true" className="relative z-10 h-0" style={themeStyle(BASE_THEME)}>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative z-10 h-0"
+      style={themeStyle(BASE_THEME)}
+    >
       <div className="absolute inset-x-0 top-0 -translate-y-1/2 overflow-clip py-6">
         <BandMarquee terms={terms} reverse={reverse} className="rotate-2" />
       </div>

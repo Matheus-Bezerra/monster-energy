@@ -440,7 +440,7 @@ export function LinesExplorer({
         </div>
       ))}
 
-      <div className="relative z-2 flex min-h-svh flex-col gap-5 pt-[calc(var(--top-h)+36px)] pb-[calc(92px+env(safe-area-inset-bottom))] dk:grid dk:h-full dk:min-h-0 dk:grid-cols-[1fr_1.1fr] dk:grid-rows-[auto_1fr] dk:gap-x-[3vw] dk:gap-y-0 dk:px-(--gutter) dk:pt-[calc(var(--top-h)+72px)] dk:pb-16">
+      <div className="relative z-2 flex min-h-svh flex-col gap-5 pt-[calc(var(--top-h)+36px)] pb-[calc(92px+env(safe-area-inset-bottom))] dk:grid dk:h-full dk:min-h-0 dk:grid-cols-[1fr_1.1fr] dk:grid-rows-[auto_1fr] dk:gap-x-[3vw] dk:gap-y-0 dk:px-(--gutter) dk:pt-[calc(var(--top-h)+72px)] dk:pb-28">
         <div className="flex flex-col gap-4 px-(--gutter) dk:col-span-2 dk:flex-row dk:items-end dk:justify-between dk:gap-8 dk:px-0">
           <div className="grid gap-2">
             <Eyebrow>{LINES_COPY.eyebrow}</Eyebrow>
@@ -529,7 +529,7 @@ export function LinesExplorer({
         {/* Celular: trilho horizontal com snap; o próximo painel espia à direita. */}
         <div
           ref={trackRef}
-          className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain px-(--gutter) dk:hidden [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-3 scroll-px-(--gutter) overflow-x-auto overscroll-x-contain px-(--gutter) dk:hidden [&::-webkit-scrollbar]:hidden"
         >
           {order.map((id, i) => {
             const p = featuredOf(id);
