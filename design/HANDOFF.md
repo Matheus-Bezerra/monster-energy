@@ -158,7 +158,7 @@ interface Product {
 
 Para incluir um produto novo basta uma entrada. Nenhum componente deve ter nome, texto ou link fixo.
 
-**Estado dos 16 produtos na v1:** só Original Green, Ice Tea Limão e Ice Tea Pêssego têm descrição e dados. Os outros 14 mostram "Descrição oficial a importar" e campos "a importar da página oficial". Essa sinalização deve continuar visível, e nunca ser preenchida com texto inventado.
+**Estado dos 16 produtos na v1:** só Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão e Ice Tea Pêssego têm descrição e dados. Os outros 11 mostram "Descrição oficial a importar" e campos "a importar da página oficial". Essa sinalização deve continuar visível, e nunca ser preenchida com texto inventado.
 
 ## 9. Interações e movimento
 
@@ -244,7 +244,7 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - [ ] Verificar o fundo das fotos (transparente ou sólido) e decidir o enquadramento, já que o design depende da lata "flutuando".
 - [ ] Permissão de uso das fotos oficiais, antes de qualquer publicação.
 - [ ] Paletas reais por lata e por linha.
-- [ ] Descrições oficiais dos 14 produtos sem texto.
+- [ ] Descrições oficiais dos 11 produtos sem texto.
 - [ ] Dados nutricionais: porção de referência dos valores exibidos, ingredientes e advertências obrigatórias do rótulo.
 - [ ] Validar os 16 links de "Página oficial" (slugs inferidos).
 - [ ] Rio Punch: página com erro; confirmar se segue ativo.
