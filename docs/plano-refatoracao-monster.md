@@ -195,7 +195,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 | F12 Universo compacto | F1 | 🔵 |
 | F13 Fechamento: esteiras sem espaço vazio (sem leque) | F1 | 🔵 |
 | F14 Transições e polimento | F3–F13 | 🔵 |
-| F15 Dados dos produtos + QA + fechamento com o Impeccable | F14 | ⬜ |
+| F15 Dados dos produtos + QA + Impeccable (A concluído; B em aberto) | F14 | ⬜ |
 
 ### F0 · Preparação
 - **Objetivo:** base limpa para a refatoração.
@@ -316,8 +316,8 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Resultado:** separadores (P8), ajuste de tempos e easing entre cenas, decisão P4, cursor nas novas cenas.
 - **Feito (15/12/2026):** `SceneSeam.tsx` (separadores de altura 0, `aria-hidden`, z-10 abaixo do CanStage: não mexem em layout, pins nem medições): `band` (faixa inclinada, nomes reais das linhas em `LINE_MARQUEE`) entre Linhas e Favoritos; `tear` (borda rasgada, polígono em `TEAR` no `story.ts`, cor do fundo base) no fim dos Favoritos. `BandMarquee.tsx` extraído da faixa do Universo (que passou a usá-lo). `data-cursor` nos links da Parede de latas. P4: rolagem nativa; P8: rasgo + marquee. Testado no dev (desktop): emendas ok, sem overflow lateral, console limpo. **Não testado:** celular, movimento reduzido, sem JS (F15-B). **Adiado:** crossfade do motivo da linha na hero (a hero não usa `LineMotif`; exigiria recompor a cena) e padronização de tempos em constante `MOTION` (durações atuais já coerentes: expo.out 0,9–1,2 s na entrada, power3.out 0,6 s em trocas); decidir na F15-C.
 
-### F15 · Dados dos produtos, QA e fechamento com o Impeccable
-Última fatia do plano. Três blocos, nesta ordem (cada um pode virar commits próprios).
+### F15 · Dados dos produtos, QA e Impeccable
+Última fatia do plano. Dois blocos, nesta ordem (cada um pode virar commits próprios).
 
 **A · Informações que faltam nos produtos**
 - **Situação:** **Concluído em 15/12/2026:** os 16 produtos têm descrição e dados, colados por Matheus da página oficial (o site bloqueia leitura automática). Sem TODO de dado em `products.ts`; a porção de referência não é informada pela página.
@@ -325,14 +325,13 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 - **Arquivos:** `src/data/products.ts` (só dados), HANDOFF §8 (contagem de produtos completos).
 - **Pronto quando:** todo produto com dado conferido mostra o dado; os que ficarem sem continuam sinalizados; nenhuma cópia de texto oficial literal; Raio-X e fichas sem regressão.
 
-**B · QA**
-- **Resultado:** checklist de a11y (teclado, leitor de tela, foco), movimento reduzido, sem JS, Lighthouse vs. F0, `pnpm contrast`, testes em 1440/1024/768/390/360 (e 2560 para as esteiras do fechamento), Safari iOS e Chrome Android, console sem warnings.
-- **Pendências herdadas do que foi marcado "não testado" nas fatias F3–F13** entram aqui como itens da lista.
-
-**C · Fechamento com o Impeccable**
-- **O que é:** passar a skill `impeccable` (critique, audit e polish) sobre a home e o catálogo, depois que os blocos A e B estiverem prontos, para fechar a etapa final com uma revisão de design e de qualidade.
-- **Como:** rodar a revisão, listar os achados por prioridade e **mostrar a Matheus antes de aplicar**; cada correção respeita as regras do projeto (animar só `transform`/`opacity`/`clip-path`, tema por variáveis, sem texto fixo em componente, sem imagens novas). Mudanças que fujam do plano ou toquem o conceito visual aprovado esperam decisão.
-- **Pronto quando:** achados críticos e altos resolvidos ou decididos por Matheus; nova medição de Lighthouse e `pnpm contrast` registrada; plano e HANDOFF atualizados.
+**B · QA + Impeccable (bloco único, decidido em 15/12/2026)**
+Os antigos blocos B (QA) e C (Impeccable) foram unidos: o Impeccable também cobre acessibilidade (a11y), responsividade, contraste e usabilidade, então usamos a skill ao máximo e o QA manual cobre só o que ela não faz. Ordem:
+1. **Audit e critique do Impeccable** na home e em `/produtos` (a11y, responsividade, tema, hierarquia, usabilidade). Os achados vêm listados por prioridade e **Matheus decide antes de qualquer correção**.
+2. **Correções aprovadas** (polish do Impeccable). Respeitam as regras do projeto: animar só `transform`/`opacity`/`clip-path`, tema por variáveis, sem texto fixo em componente, sem imagens novas. Mudanças que fujam do plano ou toquem o conceito visual aprovado esperam decisão.
+3. **Verificação do que a skill não cobre**, depois das correções, para que as medições valham para a versão final: teclado, foco e leitor de tela de verdade; movimento reduzido no navegador; página sem JS; Lighthouse vs. F0; `pnpm contrast` (16 temas); larguras 1440/1024/768/390/360 (e 2560 para as esteiras do fechamento); Safari iOS e Chrome Android reais (Matheus abre nos aparelhos); console sem warnings.
+- **Pendências herdadas do que foi marcado "não testado" nas fatias F3–F13** entram na etapa 3 como itens da lista.
+- **Pronto quando:** achados críticos e altos resolvidos ou decididos por Matheus; Lighthouse e `pnpm contrast` registrados; plano e HANDOFF atualizados.
 
 ## 10. Assets
 
@@ -353,5 +352,5 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 1. **Decisões abertas:** P1 encerrada (15/12/2026, decisão de Matheus): as 3 latas restantes ficam com o packshot oficial.
 2. **F14:** implementada (🔵); restam o crossfade do motivo na hero e a constante `MOTION`, adiados.
-3. **F15:** QA e fechamento com o Impeccable.
+3. **F15-B:** QA + Impeccable em bloco único (audit, correções aprovadas, verificação manual).
 4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, contraste dos 16 temas).
