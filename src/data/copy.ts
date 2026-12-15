@@ -56,11 +56,12 @@ export const HERO = {
   titleLabel: "Entre no universo Monster.",
   eyebrow: "Catálogo Brasil",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
-  ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
+  ctaPrimary: { label: "Abrir catálogo", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
   /** Botão discreto da abertura (some quando a abertura termina). */
   skipIntro: "Esc para pular",
-  hint: "Toque na lata",
+  /** Dica ao lado da lata: celular (toque) e desktop (ponteiro). */
+  hint: { touch: "Toque na lata", pointer: "Clique na lata" },
   side: ["Role ↓"],
   canLabel: "Ative para uma surpresa.",
   pops: ["Pssst!", "Crack!", "Bora!"],
@@ -139,7 +140,12 @@ export const CATALOG = {
 export const WALL = {
   eyebrow: (n: number) => `Catálogo Brasil · ${n} latas`,
   title: ["Todas", "as latas"],
-  lead: "Uma faixa por linha. Passe o mouse ou o foco numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+  /** Texto por dispositivo: celular (toque) e desktop (mouse ou foco). */
+  lead: {
+    touch: "Uma faixa por linha. Toque numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+    pointer:
+      "Uma faixa por linha. Passe o mouse ou o foco numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+  },
   stripsLabel: (line: string) => `Latas da linha ${line}`,
   /** Dica de deslize no celular. */
   swipe: "Deslize",

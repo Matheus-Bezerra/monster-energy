@@ -117,7 +117,7 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 | # | Seção (id) | Conteúdo | Fonte |
 |---|---|---|---|
 | — | Cabeçalho | Início · Linhas · Produtos · Universo · Oficial ↗ + botão "Explorar latas" (em `/produtos` vira "Voltar ao início"). No mobile: dock inferior (menu · Explorar latas; a estrela de Favoritos foi removida em 11/12/2026) e menu em tela cheia. | proposta |
-| 1 | `#inicio` | Original Green ilustrada, título "Entre no universo Monster.", CTAs "Explorar produtos" e "Ver as linhas". Clique na lata: surpresa (partículas e onomatopeia). | título provisório |
+| 1 | `#inicio` | Original Green ilustrada, título "Entre no universo Monster.", CTAs "Abrir catálogo" e "Ver as linhas". Clique (desktop) ou toque (celular) na lata: surpresa (partículas e onomatopeia). | título provisório |
 | 2 | `#manifesto` | Seção fixada: "Pista. Onda. Palco. Rua." + frase curta. No fim, o fundo continua preto e entram brilho e riscos no acento da lata escolhida (revisto em 15/12/2026). | texto provisório |
 | 3 | `#favoritos` | **(F10, 11/12/2026)** Sem pin. Desktop: Faixa com 6 cartões coloridos (tema de cada lata) em trilho com scroll-snap; hover/foco ativam o cartão e trocam a atmosfera; cada cartão é link para a lata. Celular: Vitrine com lata grande, sombra de chão, nome-fantasma em contorno, informações e miniaturas. Setas e contador comuns. | catálogo oficial |
 | 4 | `#linhas` + `#linha-{energy,ultra,juice,dragon}` | Quatro atalhos + um universo em tela cheia por linha, com leque de latas, chips de produtos e botão que filtra o catálogo. | frases provisórias |

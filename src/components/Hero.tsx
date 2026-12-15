@@ -709,7 +709,8 @@ export function Hero({ products }: { products: Product[] }) {
           aria-hidden="true"
           className="hero-hint absolute top-[calc(215px+(100svh-433px)/2)] right-3 z-3 flex max-w-[8ch] items-center gap-2 text-right font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:hidden before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)] dk:max-w-none dk:text-left dk:before:block"
         >
-          {HERO.hint}
+          <span className="dk:hidden">{HERO.hint.touch}</span>
+          <span className="hidden dk:inline">{HERO.hint.pointer}</span>
         </p>
 
         <div className="hero-meta pointer-events-auto absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">

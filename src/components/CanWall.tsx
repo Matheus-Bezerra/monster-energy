@@ -155,7 +155,10 @@ export function CanWall({
             {WALL.title[1]}
           </h2>
         </div>
-        <p className="max-w-[38ch] text-[17px] leading-normal opacity-85">{WALL.lead}</p>
+        <p className="max-w-[38ch] text-[17px] leading-normal opacity-85">
+          <span className="dk:hidden">{WALL.lead.touch}</span>
+          <span className="hidden dk:inline">{WALL.lead.pointer}</span>
+        </p>
       </div>
 
       <div className="relative mt-12 grid grid-cols-[minmax(0,1fr)] gap-4 dk:mt-16">
