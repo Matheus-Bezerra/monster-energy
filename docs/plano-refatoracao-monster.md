@@ -107,7 +107,7 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 ### Pendentes (decidir na fatia indicada)
 | # | Tema | Opções | Recomendação | Fatia |
 |---|---|---|---|---|
-| P1 | Fotos em alta | ✔ Original Green recebida (IA, aprovada). Aberto (opcional): Ultra Watermelon, Mango Loco e Ice Tea Limão em alta (≥ 1400 px de altura, fundo transparente ou branco), usadas na hero e nas cenas da lata-guia. Dragon Tea em alta deixou de ser necessário (a seção foi removida) | Opcional; decidir na F15 | F2 |
+| P1 | Fotos em alta | ✔ Original Green recebida (IA, aprovada). Encerrada em 15/12/2026 (Matheus): Ultra Watermelon, Mango Loco e Ice Tea Limão ficam com o packshot oficial; basta para o conceito | — | F2 |
 | P2 | Textos novos dos capítulos | ✔ Resolvido na F5: reaproveitou "Pista. Onda. Palco. Rua." e as frases das linhas | — | F5 |
 | P3 | Explorador de linhas no desktop | ✔ Resolvido na F7: opção (a), seção fixada com `snap` e abas que pulam | — | F7 |
 | P4 | Rolagem suave | ✔ Resolvido na F14: rolagem nativa (Lenis/ScrollSmoother arriscam pins, scrub e medições do CanStage) | — | F14 |
@@ -320,7 +320,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 Última fatia do plano. Três blocos, nesta ordem (cada um pode virar commits próprios).
 
 **A · Informações que faltam nos produtos**
-- **Situação:** só 5 dos 16 produtos têm descrição e dados (Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão e Ice Tea Pêssego); os outros 11 mostram "a importar da página oficial".
+- **Situação:** **Concluído em 15/12/2026:** os 16 produtos têm descrição e dados, colados por Matheus da página oficial (o site bloqueia leitura automática). Sem TODO de dado em `products.ts`; a porção de referência não é informada pela página.
 - **Como:** ler a página oficial de cada produto, **1 pedido por vez, sem contornar bloqueio e sem adivinhar URL** (regra do `CLAUDE.md`; `scripts/check-official-links.mjs` confere os links). Descrição reescrita em palavras próprias, dados só conferidos (calorias, cafeína, açúcares, volume, ingredientes, avisos), `verifiedAt` e fonte preenchidos. **Nada inventado**: o que a página não trouxer continua "a importar" + TODO. Se o site bloquear (403/429/captcha), para e avisa; Matheus decide (envio manual).
 - **Arquivos:** `src/data/products.ts` (só dados), HANDOFF §8 (contagem de produtos completos).
 - **Pronto quando:** todo produto com dado conferido mostra o dado; os que ficarem sem continuam sinalizados; nenhuma cópia de texto oficial literal; Raio-X e fichas sem regressão.
@@ -351,7 +351,7 @@ Fluxo por fatia: ler este doc e os arquivos da fatia → modo Plan com plano esp
 
 ## 11. Pendências e próximos passos
 
-1. **Decisões abertas:** P1 (fotos em alta das 3 latas restantes), opcional, na F15.
+1. **Decisões abertas:** P1 encerrada (15/12/2026, decisão de Matheus): as 3 latas restantes ficam com o packshot oficial.
 2. **F14:** implementada (🔵); restam o crossfade do motivo na hero e a constante `MOTION`, adiados.
-3. **F15:** dados dos 11 produtos sem texto, QA e fechamento com o Impeccable.
-4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, Rio Punch, contraste dos 16 temas).
+3. **F15:** QA e fechamento com o Impeccable.
+4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, contraste dos 16 temas).

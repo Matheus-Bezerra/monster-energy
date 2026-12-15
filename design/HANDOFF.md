@@ -46,7 +46,7 @@
 | Página Original Green | 170 kcal, 156 mg de cafeína, 40 g de açúcares totais, 473 ml. Sem ingredientes. |
 | Página Dragon Ice Tea Limão | 33 kcal, 137 mg de cafeína, 6 g de açúcares totais, 473 ml. Sem ingredientes. Lida de uma cópia em cache (out/2026). |
 | Página Dragon Ice Tea Pêssego | Mesmos valores (33 kcal, 137 mg, 6 g) conforme a cópia consultada; volume não informado na página (473 ml informado por Matheus em 11/12/2026, igual ao da lata). |
-| Página Rio Punch | **Retornou erro.** Status do produto a confirmar. |
+| Página Rio Punch | Retornou erro numa consulta antiga; dados oficiais recebidos em 15/12/2026, produto ativo. |
 | Universo | Atletas citados no site: Gabriel Medina, Yago Dora, Mia Brookes, Dusty Henricksen. Eventos: Fiji Pro 2026, Vivo Rio Pro 2026, X Games New Orleans 2026. Esportes: surf, skate, BMX, Moto X. **Sem conteúdo de música.** |
 | Instagram | **Não consultado** (bloqueia leitura automática). Perfil correto a confirmar. |
 | Fotos das latas | **Não consegui ver as imagens oficiais.** Por isso as latas são ilustrações e as cores são hipóteses. |
@@ -158,7 +158,7 @@ interface Product {
 
 Para incluir um produto novo basta uma entrada. Nenhum componente deve ter nome, texto ou link fixo.
 
-**Estado dos 16 produtos na v1:** só Original Green, Ultra Watermelon, Mango Loco, Ice Tea Limão e Ice Tea Pêssego têm descrição e dados. Os outros 11 mostram "Descrição oficial a importar" e campos "a importar da página oficial". Essa sinalização deve continuar visível, e nunca ser preenchida com texto inventado.
+**Estado dos 16 produtos na v1:** Os 16 têm descrição e dados (texto colado por Matheus da página oficial em 15/12/2026). A sinalização "a importar da página oficial" continua no código para produtos novos, e nunca deve ser preenchida com texto inventado.
 
 ## 9. Interações e movimento
 
@@ -244,10 +244,10 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - [ ] Verificar o fundo das fotos (transparente ou sólido) e decidir o enquadramento, já que o design depende da lata "flutuando".
 - [ ] Permissão de uso das fotos oficiais, antes de qualquer publicação.
 - [ ] Paletas reais por lata e por linha.
-- [ ] Descrições oficiais dos 11 produtos sem texto.
+- [x] Descrições oficiais dos produtos (16 de 16, 15/12/2026).
 - [ ] Dados nutricionais: porção de referência dos valores exibidos, ingredientes e advertências obrigatórias do rótulo.
 - [ ] Validar os 16 links de "Página oficial" (slugs inferidos).
-- [ ] Rio Punch: página com erro; confirmar se segue ativo.
+- [x] Rio Punch: dados da página oficial recebidos em 15/12/2026 (produto ativo).
 - [x] 269ML: removido do catálogo em 11/12/2026 (sem foto oficial; decisão de Matheus). Catálogo com 16 produtos.
 - [ ] Perfil oficial correto no Instagram e conteúdos de referência.
 - [ ] Universo: conteúdo de música (não há no site BR consultado) e mídia de atletas e eventos.
