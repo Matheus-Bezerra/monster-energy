@@ -347,10 +347,3 @@ Os antigos blocos B (QA) e C (Impeccable) foram unidos: o Impeccable também cob
 | Texturas: riscos rasgados, faíscas, gotas, grão | — | Desenho próprio em SVG/CSS |
 | Separadores (borda rasgada, marquee) | — | Código |
 | Atletas, eventos, vídeo, música | Fora de escopo | Placeholders (regra) |
-
-## 11. Pendências e próximos passos
-
-1. **Decisões abertas:** P1 encerrada (15/12/2026, decisão de Matheus): as 3 latas restantes ficam com o packshot oficial.
-2. **F14:** implementada (🔵); restam o crossfade do motivo na hero e a constante `MOTION`, adiados.
-3. **F15-B:** QA + Impeccable em bloco único (audit, correções aprovadas, verificação manual).
-4. Pendências herdadas do `design/HANDOFF.md` §14 continuam válidas (permissão das fotos, descrições oficiais, links, contraste dos 16 temas).
