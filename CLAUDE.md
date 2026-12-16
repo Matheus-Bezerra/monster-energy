@@ -5,7 +5,7 @@ O aviso de conceito fica sempre no rodapé. A faixa fixa do topo foi removida po
 
 ## Fonte de verdade
 - docs/plano-refatoracao-monster.md (refatoração imersiva: jornada, decisões, checklist de fatias). Prevalece sobre o HANDOFF.
-- design/HANDOFF.md (dados, direitos, pendências; referência ajustável, não especificação: atualizar junto quando uma fatia mudar algo)
+- design/HANDOFF.md (dados e direitos; referência ajustável, não especificação: atualizar junto quando uma fatia mudar algo)
 - design/index.html (referência do protótipo v1; não copiar a "casca de protótipo")
 
 ## Stack
@@ -15,7 +15,6 @@ React Bits só com motivo claro e depois de perguntar.
 ## Regras
 - Conteúdo em src/data/, tipado. Nada de texto, link ou número fixo em componente.
 - Não inventar descrições, ingredientes, dados nutricionais, promessas de efeito, atletas, eventos ou notícias.
-  Dado não conferido = "a importar da página oficial" + TODO.
 - Imagens: só as fotos oficiais das latas, baixadas por scripts/download-images.mjs das páginas oficiais dos produtos
   (1 pedido por vez, sem contornar bloqueio, sem adivinhar URL), com origem em public/img/CREDITS.md. Não alterar as fotos.
   Atletas, eventos, vídeos, música e logo gráfico: placeholders, não baixar sem eu pedir.
