@@ -31,7 +31,7 @@ O arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 
 | Produto | Origem | Data | Dimensões / status |
 |---|---|---|---|
-| Monster Energy Dragon Ice Tea Pêssego | Arquivo enviado por Matheus no chat em 11/12/2026, descrito por ele como a imagem oficial do produto (URL de origem não informada: **TODO registrar a página de origem**). | 2026-12-11 | 1024×1536, PNG com fundo transparente · original intacto em `ice-tea-pessego-hd.png`; servidas versões recortadas 574×1484, 431×1113 e 287×742 px (`ice-tea-pessego-hd-{287,431,574}.{webp,avif}`), via `scripts/import-hd.mjs`. Só recorte da margem transparente e compressão. Também é a foto dos cards (fallback em `PRODUCTS`). |
+| Monster Energy Dragon Ice Tea Pêssego | Arquivo enviado por Matheus no chat em 11/12/2026, descrito por ele como a imagem oficial do produto (URL de origem não informada). | 2026-12-11 | 1024×1536, PNG com fundo transparente · original intacto em `ice-tea-pessego-hd.png`; servidas versões recortadas 574×1484, 431×1113 e 287×742 px (`ice-tea-pessego-hd-{287,431,574}.{webp,avif}`), via `scripts/import-hd.mjs`. Só recorte da margem transparente e compressão. Também é a foto dos cards (fallback em `PRODUCTS`). |
 
 ## Universo Monster (fotos das notícias do site oficial)
 

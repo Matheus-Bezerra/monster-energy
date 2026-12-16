@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.shortName}` },
   description: SITE.description,
   authors: [{ name: SITE.author }],
-  // TODO(publicação): remover noindex depois de verificar a permissão de uso das fotos oficiais.
+  // noindex enquanto a permissão de uso das fotos oficiais não for verificada.
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     type: "website",
