@@ -6,7 +6,7 @@
 **Hierarquia das fontes (decisão de Matheus, 10/12/2026):**
 1. Este plano é a fonte principal da refatoração. Onde ele divergir do `design/HANDOFF.md` ou do protótipo `design/index.html`, **vale este plano**.
 2. O HANDOFF e o protótipo são **referência, não especificação**: não precisam ser seguidos fielmente. Se uma fatia mudar estrutura, movimento, tokens, textos provisórios ou componentes, **atualize também o `design/HANDOFF.md`** (marcando o que foi substituído e por quê) para os dois documentos não se contradizerem.
-3. Continuam obrigatórias as regras de conteúdo e direitos (`CLAUDE.md` e HANDOFF §2, §8, §16): não inventar dados, fotos só oficiais e sem alteração, aviso de conceito, noindex.
+3. Continuam obrigatórias as regras de conteúdo e direitos (`CLAUDE.md` e HANDOFF §2, §8, §14): não inventar dados, fotos só oficiais e sem alteração, aviso de conceito, noindex.
 
 ## 1. Objetivo e direção criativa
 

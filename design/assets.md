@@ -9,7 +9,7 @@
 Não consegui acessar as imagens oficiais das latas durante a pesquisa. Por isso não há fotos nem referências de cor confirmadas.
 
 ## Fotos oficiais das latas (implementação)
-**Decisão de Matheus (10/12/2026):** na implementação, trazer as fotos oficiais das latas das páginas oficiais dos produtos do site brasileiro, por meio de `scripts/download-images.mjs` (descrito em `PROMPT_CLAUDE_CODE.md`). Só entram as fotos das latas; atletas, eventos, vídeos, música e logotipo gráfico ficam como placeholders.
+**Decisão de Matheus (10/12/2026):** na implementação, trazer as fotos oficiais das latas das páginas oficiais dos produtos do site brasileiro, por meio de `scripts/download-images.mjs`. Só entram as fotos das latas; atletas, eventos, vídeos, música e logotipo gráfico ficam como placeholders.
 
 | Item | O que fazer |
 |---|---|

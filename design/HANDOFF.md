@@ -1,7 +1,7 @@
 # Monster Energy Brasil · Experiência digital conceitual · Handoff para o Claude Code
 
 **Natureza:** redesign conceitual independente, não solicitado, sem vínculo ou aprovação da Monster Energy. Projeto de estudo e portfólio de Matheus Bezerra.
-> **Refatoração imersiva (10/12/2026):** a home está sendo refeita conforme `docs/plano-refatoracao-monster.md`, que **prevalece sobre este documento** onde divergirem. Este handoff passa a ser referência ajustável, não especificação. Seções já substituídas pelo plano: **§7** (estrutura da página), **§9** (interações e movimento da home), **§10** (responsivo da home) e **§12** (componentes e rotas da home: catálogo completo vai para `/produtos`). Continuam valendo: regras de conteúdo e dados (§2, §3, §8), direitos (§16) e pendências (§14). Ao mudar algo numa fatia, atualize aqui também, marcando o que foi substituído.
+> **Refatoração imersiva (10/12/2026):** a home está sendo refeita conforme `docs/plano-refatoracao-monster.md`, que **prevalece sobre este documento** onde divergirem. Este handoff passa a ser referência ajustável, não especificação. Seções já substituídas pelo plano: **§7** (estrutura da página), **§9** (interações e movimento da home), **§10** (responsivo da home) e **§12** (componentes e rotas da home: catálogo completo vai para `/produtos`). Continuam valendo: regras de conteúdo e dados (§2, §3, §8), direitos (§14). Ao mudar algo numa fatia, atualize aqui também, marcando o que foi substituído.
 
 **Status:** protótipo navegável **versão 1 (10/12/2026)**. Ainda não passou pela revisão de Matheus. Os itens da seção 2 marcados "a confirmar" precisam de resposta antes (ou durante) a implementação.
 
@@ -59,7 +59,6 @@
 |---|---|
 | `index.html` | Protótipo v1 (renomeado de `monster-prototipo-v1.html`). Precisa de internet por causa de fontes e GSAP. |
 | `HANDOFF.md` | Este documento. |
-| `PROMPT_CLAUDE_CODE.md` | Prompt e passo a passo para implementar em Next.js, React, Tailwind e GSAP, mais um `CLAUDE.md` sugerido. |
 | `assets.md` | Materiais usados, origem e pendências de permissão. |
 | `screenshots/` | Capturas de referência da v1: `estados-das-4-linhas.png` (desktop), `mobile-visao-geral.png`, `desktop-visao-geral.png`. |
 
@@ -122,7 +121,7 @@ Não rodei uma auditoria de contraste. Pontos de risco conhecidos: rótulos mono
 | 3 | `#favoritos` | **(F10, 11/12/2026)** Sem pin. Desktop: Faixa com 6 cartões coloridos (tema de cada lata) em trilho com scroll-snap; hover/foco ativam o cartão e trocam a atmosfera; cada cartão é link para a lata. Celular: Vitrine com lata grande, sombra de chão, nome-fantasma em contorno, informações e miniaturas. Setas e contador comuns. | catálogo oficial |
 | 4 | `#linhas` + `#linha-{energy,ultra,juice,dragon}` | Quatro atalhos + um universo em tela cheia por linha, com leque de latas, chips de produtos e botão que filtra o catálogo. | frases provisórias |
 | 5 | `#produtos` | Catálogo: 16 cards, filtros (Todos, 4 linhas, ★ Favoritos), contador, nota de fonte. | catálogo oficial |
-| 6 | Detalhe (`#produto/{id}`) | Painel: nome, nome oficial, linha, descrição, 4 dados, ingredientes, advertências, mais da linha, anterior/próximo, link oficial. | página oficial quando houver |
+| 6 | Detalhe (`#produto/{id}`) | Painel: nome, nome oficial, linha, descrição, 4 dados, mais da linha, anterior/próximo, link oficial. | página oficial quando houver |
 | 7 | `#universo` | Grade editorial com filtro (Surf, Skate·BMX·Moto X, Vídeos, Atletas, Música). Cards com manchetes reais do site e **placeholders** de foto/vídeo. | site oficial, 10/12/2026 |
 | 8 | `#fim` | Duas esteiras de latas, "Encontre seu próximo favorito.", "Abrir catálogo" e "Me surpreenda ✦" (produto aleatório). | provisório |
 | 9 | Rodapé | Navegação, linhas, links oficiais, aviso de conceito, crédito. | briefing |
@@ -149,8 +148,6 @@ interface Product {
   theme: Theme;
   description?: string;  // só texto conferido na página oficial
   facts?: Fact[];        // só dados conferidos
-  factsNote?: string;
-  ingredients?: string;
   warning?: string;      // ex.: Rio Punch, página com erro
   verifiedAt?: string;   // '2026-12-10'
 }
@@ -224,9 +221,9 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - **Atmosfera:** um provedor de tema por seção que aplica as cinco variáveis do universo e anima a troca com GSAP; o cabeçalho lê a seção ativa (IntersectionObserver).
 - **Componentes:** Header (pílula flutuante; a faixa Notice foi removida), MobileDock, MobileMenu, Hero, Manifesto, FavoritesShowcase (F10: contêiner + FavoritesStage e FavoritesStrip), LinesExplorer (F7 desktop com pin; F8 celular sem pin, com abas e trilho com swipe; substituiu LinesIntro e LineBand, removidos), CatalogFilters, ProductCard, ProductGrid, ProductDetail, UniverseCompact, EndMarquee, Footer, CanIllustration (placeholder em SVG, trocável por imagem oficial via `product.image`), CursorDot.
 - **Latas:** `CanIllustration` é o ponto único de troca. Quando houver fotos liberadas, `product.image` passa a ter prioridade e a ilustração sai.
-- **Dados:** `src/data/` (produtos, linhas, universo, textos provisórios), tipados. Pendências marcadas com `TODO` nos dados.
+- **Dados:** `src/data/` (produtos, linhas, universo, textos provisórios), tipados.
 - **Performance:** a abertura deve carregar rápido no 4G. As latas em SVG são leves, mas o protótipo repete muitos SVGs com gradientes; na versão final, usar `<symbol>`/`<use>` ou imagens otimizadas, e carregar o catálogo e o Universo de forma preguiçosa. Metas: Lighthouse mobile 90+ em Performance e 95+ nos demais; LCP < 2,5 s e CLS < 0,1.
-- **Metadados:** `lang="pt-BR"`, título, descrição, Open Graph, `robots: noindex` enquanto for protótipo (com `TODO` para remover).
+- **Metadados:** `lang="pt-BR"`, título, descrição, Open Graph, `robots: noindex` enquanto for protótipo.
 
 ## 13. Textos provisórios usados no protótipo
 
@@ -238,28 +235,7 @@ Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões 
 - Fechamento: "Encontre seu próximo favorito."
 - Descrições de produto: só as conferidas, sempre com a expressão "Segundo a página oficial". Reescrever em palavras próprias, sem copiar o texto oficial.
 
-## 14. Pendências
-
-- [ ] Baixar as fotos oficiais das latas (script na implementação) e conferir quais produtos ficaram sem imagem (por exemplo, páginas com erro como a do Rio Punch).
-- [ ] Verificar o fundo das fotos (transparente ou sólido) e decidir o enquadramento, já que o design depende da lata "flutuando".
-- [ ] Permissão de uso das fotos oficiais, antes de qualquer publicação.
-- [ ] Paletas reais por lata e por linha.
-- [x] Descrições oficiais dos produtos (16 de 16, 15/12/2026).
-- [ ] Dados nutricionais: porção de referência dos valores exibidos, ingredientes e advertências obrigatórias do rótulo.
-- [ ] Validar os 16 links de "Página oficial" (slugs inferidos).
-- [x] Rio Punch: dados da página oficial recebidos em 15/12/2026 (produto ativo).
-- [x] 269ML: removido do catálogo em 11/12/2026 (sem foto oficial; decisão de Matheus). Catálogo com 16 produtos.
-- [ ] Perfil oficial correto no Instagram e conteúdos de referência.
-- [ ] Universo: conteúdo de música (não há no site BR consultado) e mídia de atletas e eventos.
-- [ ] Confirmar os textos provisórios (seção 13).
-- [ ] Decidir o tratamento do logotipo no case.
-- [ ] Auditar contraste dos 16 temas.
-- [ ] Reconferir catálogo, favoritos e disponibilidade na data da publicação.
-
-## 15. Fora do escopo desta fase
-Compra, carrinho, login, backend, busca por localização, formulários, conteúdo de redes sociais ao vivo e vídeo. O link "Oficial ↗" cobre contato e informações.
-
-## 16. Materiais, fontes e direitos
+## 14. Materiais, fontes e direitos
 
 - **Nenhuma imagem de terceiros foi usada na v1.** As latas são ilustrações em SVG feitas para o protótipo, sem logotipo, garra, rótulo real ou arte de embalagem. Os nomes de produto vêm do catálogo oficial.
 - **Decisão de Matheus para a implementação (10/12/2026):** usar as fotos oficiais das latas, baixadas das páginas oficiais dos produtos do site brasileiro, com origem registrada em `public/img/CREDITS.md`. As fotos não podem ser alteradas (só recorte, redimensionamento e compressão). É uso provisório para o protótipo de portfólio: a permissão **ainda precisa ser verificada** antes de publicar, e o site fica `noindex` enquanto isso. Atletas, eventos, vídeos, música e logotipo gráfico continuam fora desta etapa.
