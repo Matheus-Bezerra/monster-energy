@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { DETAIL, NEW_TAB } from "@/data/copy";
 import { EXTERNAL } from "@/data/links";
 import { LINES } from "@/data/lines";
@@ -103,11 +102,6 @@ export function ProductDetail({
             </div>
           ))}
         </dl>
-        <p className="font-mono text-[12px] leading-[1.6] tracking-[0.02em] opacity-75">
-          {p.factsNote ?? DETAIL.factsNotePending}
-        </p>
-        <Block title={DETAIL.ingredientsTitle}>{p.ingredients ?? DETAIL.ingredientsPending}</Block>
-        <Block title={DETAIL.warningsTitle}>{DETAIL.warningsPending}</Block>
         <div>
           <h3 className="mb-1.5 font-mono text-[11px] tracking-label text-accent uppercase">
             {DETAIL.moreTitle(line.name)}
@@ -158,15 +152,6 @@ export function ProductDetail({
           </DetailStepLink>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <h3 className="mb-1.5 font-mono text-[11px] tracking-label text-accent uppercase">{title}</h3>
-      <p className="text-[14.5px] leading-normal opacity-85">{children}</p>
     </div>
   );
 }

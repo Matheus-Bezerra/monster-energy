@@ -162,12 +162,6 @@ export const DETAIL = {
   favoriteSuffix: " · ★ Favorito dos fãs",
   descriptionPending: "Descrição oficial a importar da página do produto.",
   factPending: "a importar da página oficial",
-  factsNotePending:
-    "Sem dados conferidos neste protótipo. Importar somente da página oficial do produto.",
-  ingredientsTitle: "Ingredientes",
-  ingredientsPending: "A importar da página oficial ou do rótulo.",
-  warningsTitle: "Advertências do rótulo",
-  warningsPending: "A importar do rótulo ou da página oficial antes de publicar.",
   moreTitle: (line: string) => `Mais da linha ${line}`,
   prev: "Produto anterior",
   next: "Próximo produto",

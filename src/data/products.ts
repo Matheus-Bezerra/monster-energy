@@ -40,9 +40,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "40 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (consulta em 10/12/2026). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-10",
   },
   {
@@ -60,9 +57,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -80,9 +74,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -100,9 +91,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -121,9 +109,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -141,9 +126,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026; volume informado por Matheus em 11/12/2026). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-10",
   },
   {
@@ -162,9 +144,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -183,9 +162,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -204,9 +180,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "0 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -225,9 +198,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "38 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -246,9 +216,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "57 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto conferido por Matheus em 10/12/2026; volume informado por Matheus em 11/12/2026). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-10",
   },
   {
@@ -267,9 +234,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "33 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -288,9 +252,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "38 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -309,9 +270,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "33 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -330,9 +288,6 @@ const CATALOG: Product[] = [
       { label: "Açúcares totais", value: "6 g" },
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
   {
@@ -352,9 +307,6 @@ const CATALOG: Product[] = [
       // Volume: 473 ml confirmado por Matheus (11/12/2026) e impresso na lata da foto; a página oficial consultada não o exibia.
       { label: "Volume", value: "473 ml" },
     ],
-    factsNote:
-      "Valores exibidos na página oficial (texto colado por Matheus em 15/12/2026; volume padrão de 473 ml informado por Matheus). A página não informa a porção de referência.",
-    ingredients: "Não exibidos na página oficial consultada.",
     verifiedAt: "2026-12-15",
   },
 ];

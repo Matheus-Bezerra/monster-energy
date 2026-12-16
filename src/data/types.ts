@@ -43,8 +43,6 @@ export interface Product {
   description?: string;
   /** Só dados conferidos. */
   facts?: Fact[];
-  factsNote?: string;
-  ingredients?: string;
   warning?: string;
   verifiedAt?: string;
 }
