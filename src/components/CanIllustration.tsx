@@ -52,7 +52,7 @@ export function CanIllustration({
         height={height}
         alt={decorative ? "" : alt}
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         loading={eager && !priority ? "eager" : undefined}
         className={`block h-full w-auto max-w-none object-contain ${className}`}
         draggable={false}

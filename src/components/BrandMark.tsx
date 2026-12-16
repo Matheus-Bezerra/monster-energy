@@ -15,6 +15,7 @@ export function BrandMark() {
           width={BRAND_LOGO.width}
           height={BRAND_LOGO.height}
           alt={BRAND_LOGO.alt}
+          preload
           unoptimized
           className="h-11 w-auto self-center dk:h-14"
         />
