@@ -66,7 +66,7 @@ Não copiar: frutas/ingredientes (Monster não tem ingredientes visuais conferid
 
 ## 3. Diagnóstico do estado atual (main, 92ff5cd)
 
-**Stack:** Next.js 16.5.1 (App Router, `cacheComponents`, `partialPrefetching`), React 19.3, TS estrito, Tailwind 4.3 (`@theme`, variante `dk` ≥ 761 px), GSAP 3.15 + ScrollTrigger + Flip + `@gsap/react`, fontes Anton/Archivo/JetBrains Mono via `next/font`.
+**Stack:** Next.js 16.5.1 (App Router, `cacheComponents`, `partialPrefetching`), React 19.3, TS estrito, Tailwind 4.3 (`@theme`, variante `dk` ≥ 900 px (era 761 até a F15-B)), GSAP 3.15 + ScrollTrigger + Flip + `@gsap/react`, fontes Anton/Archivo/JetBrains Mono via `next/font`.
 
 **Home atual (`src/app/page.tsx`):** Hero → Manifesto (pin, fundo vira verde) → FavoritesShowcase (6 latas, tablist) → LinesIntro → 4× LineBand (leque + motivo + parallax) → ProductGrid (17 cards, Flip) → UniverseGrid → EndMarquee. Detalhe em `/produtos/[linha]/[slug]` + painel `@modal`. `/produtos` já existe.
 
@@ -138,7 +138,7 @@ Legenda: **[pin]** seção fixada; **[scrub]** animação presa à rolagem; **la
 - Termina no explorador de linhas: o stage "entrega" a lata à âncora da linha Energy (troca instantânea, mesma posição) e some; dali em diante cada seção anima a sua lata.
 - Sem JS / movimento reduzido: o stage não monta; cada âncora mostra sua lata, as seções aparecem inteiras, sem pin.
 
-## 6. Mobile (≤ 760 px)
+## 6. Mobile (≤ 899 px)
 
 - **Abertura**: mesma sequência, mais curta (~1,8 s); "Pular" no canto superior respeitando a faixa de aviso.
 - **Hero**: palavra gigante em 2 linhas no topo, lata central a ~55 svh, CTAs no dock (já existe).
