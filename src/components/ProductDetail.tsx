@@ -37,7 +37,7 @@ export function ProductDetail({
   const Title = inModal ? "h2" : "h1";
 
   return (
-    <div className="relative grid min-h-full grid-cols-1 bg-bg text-fg dk:h-full dk:grid-cols-[1.1fr_1fr]">
+    <div className="relative grid min-h-full grid-cols-[minmax(0,1fr)] bg-bg text-fg dk:h-full dk:grid-cols-[1.1fr_1fr]">
       <DetailSwipe
         prevHref={productHref(prev)}
         nextHref={productHref(next)}
@@ -66,7 +66,7 @@ export function ProductDetail({
         )}
       </DetailSwipe>
 
-      <div className="det-info relative grid content-start gap-[18px] px-5 pt-6 pb-0 dk:overflow-y-auto dk:px-(--gutter) dk:pt-[92px] dk:pb-10">
+      <div className="det-info relative grid grid-cols-[minmax(0,1fr)] content-start gap-[18px] px-5 pt-6 pb-0 dk:overflow-y-auto dk:px-(--gutter) dk:pt-[92px] dk:pb-10">
         <Tag swatch={p.theme.accent}>
           {line.name}
           {isFavorite(p) ? DETAIL.favoriteSuffix : ""}
