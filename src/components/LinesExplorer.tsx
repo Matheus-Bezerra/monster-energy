@@ -379,12 +379,24 @@ export function LinesExplorer({
           <CatalogFilterLink
             filter={id}
             href={`/produtos?linha=${id}`}
-            className={buttonClass("primary")}
+            className={buttonClass(
+              "primary",
+              "md",
+              "dk:compact:h-11! dk:compact:px-5! dk:compact:text-xs!",
+            )}
           >
             {LINES_COPY.cta(byLine[id].length)}
           </CatalogFilterLink>
           {feat && (
-            <Link href={productHref(feat)} scroll={false} className={buttonClass("ghost")}>
+            <Link
+              href={productHref(feat)}
+              scroll={false}
+              className={buttonClass(
+                "ghost",
+                "md",
+                "dk:compact:h-11! dk:compact:px-5! dk:compact:text-xs!",
+              )}
+            >
               {LINES_COPY.seeCan(feat.short)}
             </Link>
           )}
@@ -458,7 +470,7 @@ export function LinesExplorer({
             ref={tabsRef}
             role="tablist"
             aria-label={LINES_COPY.tabsLabel}
-            className="relative -mx-(--gutter) flex [scrollbar-width:none] gap-2.5 overflow-x-auto px-(--gutter) dk:mx-0 dk:flex-wrap dk:justify-end dk:overflow-visible dk:px-0 [&::-webkit-scrollbar]:hidden"
+            className="relative -mx-(--gutter) flex [scrollbar-width:none] gap-2.5 overflow-x-auto px-(--gutter) dk:mx-0 dk:flex-wrap dk:justify-end dk:overflow-visible dk:px-0 dk:max-[1179px]:gap-1.5 [&::-webkit-scrollbar]:hidden"
           >
             {order.map((id, i) => (
               <a
@@ -475,7 +487,7 @@ export function LinesExplorer({
                   select(id);
                 }}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-pill border border-fg/30 px-[18px] text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-300 aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-pill border border-fg/30 px-[18px] text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-300 aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg dk:max-[1179px]:gap-1.5 dk:max-[1179px]:px-2.5 dk:max-[1179px]:text-xs dk:max-[1179px]:tracking-[0.03em]"
               >
                 <i
                   aria-hidden="true"
@@ -494,7 +506,7 @@ export function LinesExplorer({
             id="lx-panel"
             role="tabpanel"
             aria-labelledby={`lx-tab-${lineId}`}
-            className="lx-txt grid content-center gap-5 self-center"
+            className="lx-txt grid content-center gap-5 self-center compact:gap-3"
           >
             {panelBody(lineId, false)}
           </div>
@@ -511,7 +523,7 @@ export function LinesExplorer({
                   <div
                     key={id}
                     data-pos={posOf(id)}
-                    className="invisible absolute inset-0 flex -rotate-6 justify-center opacity-0 transition-[translate,rotate,opacity,visibility] duration-400 ease-out motion-reduce:transition-none data-[pos=active]:visible data-[pos=active]:translate-x-0 data-[pos=active]:rotate-[-6deg] data-[pos=active]:opacity-100 data-[pos=active]:delay-100 data-[pos=active]:duration-800 data-[pos=active]:ease-out-expo data-[pos=after]:translate-x-[26%] data-[pos=after]:-rotate-3 data-[pos=before]:-translate-x-[26%] data-[pos=before]:-rotate-12"
+                    className="invisible absolute inset-0 flex -rotate-6 justify-center opacity-0 transition-[translate,rotate,opacity,visibility] duration-400 ease-out data-[pos=active]:visible data-[pos=active]:translate-x-0 data-[pos=active]:rotate-[-6deg] data-[pos=active]:opacity-100 data-[pos=active]:delay-100 data-[pos=active]:duration-800 data-[pos=active]:ease-out-expo data-[pos=after]:translate-x-[26%] data-[pos=after]:-rotate-3 data-[pos=before]:-translate-x-[26%] data-[pos=before]:-rotate-12 motion-reduce:transition-none"
                   >
                     {p && (
                       <CanIllustration
@@ -533,7 +545,7 @@ export function LinesExplorer({
         {/* Celular: trilho horizontal com snap; o próximo painel espia à direita. */}
         <div
           ref={trackRef}
-          className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-3 scroll-px-(--gutter) overflow-x-auto overscroll-x-contain px-(--gutter) dk:hidden [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory scroll-px-(--gutter) [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain px-(--gutter) dk:hidden [&::-webkit-scrollbar]:hidden"
         >
           {order.map((id, i) => {
             const p = featuredOf(id);

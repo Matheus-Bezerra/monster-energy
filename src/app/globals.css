@@ -7,6 +7,8 @@
  */
 
 @custom-variant dk (@media (width >= 900px));
+/* Tela baixa e estreita (tablet em paisagem): painéis com pin precisam de menos altura. */
+@custom-variant compact (@media (height < 820px) and (width < 1180px));
 @custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
