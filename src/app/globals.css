@@ -6,7 +6,11 @@
  * cinco variáveis --bg, --bg2, --fg, --accent e --on (ver src/lib/theme.ts).
  */
 
-@custom-variant dk (@media (width >= 761px));
+@custom-variant dk (@media (width >= 900px));
+/* Tela baixa e estreita (tablet em paisagem): painéis com pin precisam de menos altura. */
+@custom-variant compact (@media (height < 820px) and (width < 1180px));
+/* Telas largas: o catálogo passa para 8 colunas (2×8). */
+@custom-variant wide (@media (width >= 1880px));
 @custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
@@ -31,8 +35,8 @@
   --color-footer-line: #1d1f1c;
   --color-footer-stroke: #2b2e29;
 
-  /* Breakpoint do protótipo: muda em 760 px */
-  --breakpoint-dk: 47.5625rem;
+  /* Breakpoint do protótipo: muda em 900 px (tablet em retrato usa o layout de celular) */
+  --breakpoint-dk: 56.25rem;
 
   /* Escala tipográfica */
   --text-hero: 21vw;
@@ -74,6 +78,17 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-reverse: marquee 46s linear infinite reverse;
+  /* Fechamento: 16 latas × 4 cópias; mesma velocidade das esteiras de 8 latas × 2. */
+  --animate-marquee-long: marquee 160s linear infinite;
+  --animate-marquee-long-reverse: marquee 184s linear infinite reverse;
+  --animate-tick: tick 0.55s var(--ease-out-expo) both;
+
+  @keyframes tick {
+    from {
+      opacity: 0;
+      translate: 0 0.6em;
+    }
+  }
 
   @keyframes marquee {
     to {
@@ -97,7 +112,7 @@
   color-scheme: dark;
 }
 
-@media (width >= 761px) {
+@media (width >= 900px) {
   :root {
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);
@@ -208,29 +223,63 @@
   }
 }
 
-/* Abertura (F3): só aparece com <html data-intro="1"> (definido por script inline). */
-html {
-  scrollbar-gutter: stable;
+/* Entrada da hero: oculta os itens até a timeline posicioná-los (ver HERO_ENTRY em story.ts).
+   Rede de segurança: se o JS não rodar, tudo reaparece sozinho em 5 s. */
+html[data-hero-pending]
+  :is(
+    .hero-ln > span,
+    .hero-can-in,
+    .hero-ghost,
+    .hero-glow,
+    .hero-layer,
+    .hero-chip,
+    .hero-pick-info > *,
+    .hero-hint,
+    .hero-meta-eyebrow,
+    .hero-meta-lead,
+    .hero-cta > *,
+    .hero-side > span
+  ) {
+  visibility: hidden;
+  animation: hero-entry-failsafe 0s linear 5s forwards;
 }
-.intro-ui {
-  display: none;
+@keyframes hero-entry-failsafe {
+  to {
+    visibility: visible;
+  }
 }
-html[data-intro="1"] .intro-ui {
-  display: block;
-  /* Rede de segurança: se o JS falhar, a camada some sozinha. */
-  animation: intro-failsafe 0.01s linear 7s forwards;
+
+/* Abertura da hero: garras começam ocultas (a timeline as risca de cima para baixo). */
+.hero-m-claw {
+  clip-path: inset(0 0 100% 0);
 }
-@keyframes intro-failsafe {
+/* Antes do JS: o fundo da abertura já cobre a hero (sem o N), para nada aparecer montado. */
+html[data-hero-pending] .hero-intro {
+  visibility: visible;
+  animation: hero-intro-failsafe 0s linear 5s forwards;
+}
+@keyframes hero-intro-failsafe {
   to {
     visibility: hidden;
-    pointer-events: none;
   }
+}
+
+/* Evita salto lateral quando a barra de rolagem aparece/some. */
+html {
+  scrollbar-gutter: stable;
 }
 
 /* CanStage (F5): com o stage ativo, a lata estática do capítulo fica oculta (o stage a conduz). */
 html[data-can-stage] [data-can-anchor="original"] > *,
 html[data-can-stage] [data-can-anchor="raio-x"] > * {
   visibility: hidden;
+}
+/* F7: a lata do explorador só aparece depois que o stage pousou (o explorador liga data-can-landed). */
+html[data-can-stage]:not([data-can-landed]) [data-can-anchor="linhas"] > *,
+html[data-can-stage]:not([data-can-landed]) [data-can-anchor="linhas-m"] > * {
+  visibility: hidden;
+  /* Sem transição ao esconder: o stage reaparece no mesmo quadro (senão as duas latas coexistem por 0,9 s). */
+  transition: none !important;
 }
 
 /* Barra de progresso do pin: só existe com movimento ligado (sem pin não há o que medir). */

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
 import { AtmosphereProvider } from "@/components/AtmosphereProvider";
@@ -9,7 +9,7 @@ import { Header } from "@/components/Header";
 import { MobileDock } from "@/components/MobileDock";
 import { MenuProvider, MobileMenu } from "@/components/MobileMenu";
 import { NAV, SITE } from "@/data/copy";
-import { INTRO_BOOT_SCRIPT } from "@/data/story";
+import { HERO_ENTRY_SCRIPT } from "@/data/story";
 import "./globals.css";
 
 const anton = Anton({
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.shortName}` },
   description: SITE.description,
   authors: [{ name: SITE.author }],
-  // TODO(publicação): remover noindex depois de verificar a permissão de uso das fotos oficiais.
+  // noindex enquanto a permissão de uso das fotos oficiais não for verificada.
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     type: "website",
@@ -67,7 +67,7 @@ export default function RootLayout({
       className={`${anton.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HERO_ENTRY_SCRIPT }} />
       </head>
       <body>
         <CanDefs />
@@ -80,9 +80,14 @@ export default function RootLayout({
         <AtmosphereProvider>
           <MenuProvider>
             <div className="fixed inset-x-0 top-0 z-40">
-              <Header />
+              {/* usePathname() precisa de Suspense em rota que não é pré-renderizada (linha inexistente). */}
+              <Suspense fallback={null}>
+                <Header />
+              </Suspense>
             </div>
-            <MobileDock />
+            <Suspense fallback={null}>
+              <MobileDock />
+            </Suspense>
             <MobileMenu />
           </MenuProvider>
           <CursorDot label={NAV.cursor} />

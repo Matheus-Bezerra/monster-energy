@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { DETAIL, NEW_TAB } from "@/data/copy";
 import { EXTERNAL } from "@/data/links";
 import { LINES } from "@/data/lines";
@@ -56,12 +55,12 @@ export function ProductDetail({
             product={p}
             priority
             decorative
-            sizes="(min-width: 761px) 30vh, 22vh"
+            sizes="(min-width: 900px) 30vh, 22vh"
             className="drop-shadow-[0_40px_50px_rgba(0,0,0,.5)]"
           />
         </div>
         {!p.image && (
-          <span className="absolute bottom-[18px] left-[18px] rounded-pill border border-dashed border-fg/40 px-2.5 py-[7px] font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-80">
+          <span className="absolute bottom-[18px] left-[18px] rounded-pill border border-dashed border-fg/40 px-2.5 py-[7px] font-mono text-[11px] tracking-[0.12em] uppercase opacity-80">
             {DETAIL.provisional}
           </span>
         )}
@@ -90,7 +89,7 @@ export function ProductDetail({
         <dl className="grid grid-cols-2 gap-2.5">
           {facts.map((f) => (
             <div key={f.label} className="rounded-panel bg-fg/7 px-4 py-3.5">
-              <dt className="font-mono text-[10.5px] tracking-[0.12em] uppercase opacity-75">
+              <dt className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-75">
                 {f.label}
               </dt>
               {f.value ? (
@@ -103,11 +102,6 @@ export function ProductDetail({
             </div>
           ))}
         </dl>
-        <p className="font-mono text-[10.5px] leading-[1.6] tracking-[0.04em] opacity-70">
-          {p.factsNote ?? DETAIL.factsNotePending}
-        </p>
-        <Block title={DETAIL.ingredientsTitle}>{p.ingredients ?? DETAIL.ingredientsPending}</Block>
-        <Block title={DETAIL.warningsTitle}>{DETAIL.warningsPending}</Block>
         <div>
           <h3 className="mb-1.5 font-mono text-[11px] tracking-label text-accent uppercase">
             {DETAIL.moreTitle(line.name)}
@@ -158,15 +152,6 @@ export function ProductDetail({
           </DetailStepLink>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <h3 className="mb-1.5 font-mono text-[11px] tracking-label text-accent uppercase">{title}</h3>
-      <p className="text-[14.5px] leading-normal opacity-85">{children}</p>
     </div>
   );
 }

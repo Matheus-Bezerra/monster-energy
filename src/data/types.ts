@@ -43,8 +43,6 @@ export interface Product {
   description?: string;
   /** Só dados conferidos. */
   facts?: Fact[];
-  factsNote?: string;
-  ingredients?: string;
   warning?: string;
   verifiedAt?: string;
 }
@@ -74,6 +72,8 @@ export interface UniverseItem {
   kicker: string;
   title: string;
   href: string;
+  /** Foto oficial da manchete (origem em public/img/CREDITS.md). */
+  image?: { src: string; width: number; height: number };
 }
 
 /** Saída de scripts/download-images.mjs. */

@@ -27,6 +27,30 @@ O arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 | Monster Energy Juice Rio Punch | https://www.drogariaspacheco.com.br/energetico-monster-energy-rio-punch-473ml/p | packshot da loja www.drogariaspacheco.com.br (“Energético Monster Energy Rio Punch 473ml”) · https://drogariaspacheco.vteximg.com.br/arquivos/ids/1709231/901946.jpg?v=639002023803500000 | 2026-12-10 | 1200×1200 (recorte 426×1071) · fundo sólido · recorte + fundo branco removido |
 | Monster Energy Dragon Ice Tea Limão | https://www.drogariaspacheco.com.br/energetico-monster-dragon-ice-tea-lemon-473ml/p | packshot da loja www.drogariaspacheco.com.br (“Energético Monster Dragon Ice Tea Lemon 473ml”) · https://drogariaspacheco.vteximg.com.br/arquivos/ids/630281/Energetico-Monster-Dragon-Ice-Tea-Lemon-473ml-Pacheco-714143.jpg?v=637293312515130000 | 2026-12-10 | 1000×1000 (recorte 400×934) · fundo sólido · recorte + fundo branco removido |
 
+## Imagens enviadas por Matheus
+
+| Produto | Origem | Data | Dimensões / status |
+|---|---|---|---|
+| Monster Energy Dragon Ice Tea Pêssego | Arquivo enviado por Matheus no chat em 11/12/2026, descrito por ele como a imagem oficial do produto (URL de origem não informada). | 2026-12-11 | 1024×1536, PNG com fundo transparente · original intacto em `ice-tea-pessego-hd.png`; servidas versões recortadas 574×1484, 431×1113 e 287×742 px (`ice-tea-pessego-hd-{287,431,574}.{webp,avif}`), via `scripts/import-hd.mjs`. Só recorte da margem transparente e compressão. Também é a foto dos cards (fallback em `PRODUCTS`). |
+
+## Universo Monster (fotos das notícias do site oficial)
+
+Baixadas em 14/12/2026 a pedido de Matheus, 1 pedido por vez, com as URLs lidas da página https://www.monsterenergy.com/pt-br/news/ (sem adivinhar URL). Original intacto em `public/img/universe/{id}.png`; `{id}.webp` é só compressão (qualidade 82, mesmas dimensões). **Permissão de uso a verificar**; site em `noindex`.
+
+| Manchete | Matéria | Imagem de origem | Arquivo | Dimensões |
+|---|---|---|---|---|
+| Gabriel Medina termina em segundo lugar no Fiji Pro | https://www.monsterenergy.com/news/surf/gabriel-medina-termina-em-segundo-lugar-no-fiji-pro | https://web-assests.monsterenergy.com/mnst/930c7e05-d5ff-4459-9c0e-e6cc7e5a7bfa.png | fiji-pro | 768×512 |
+| Atletas da Monster Energy nos X Games New Orleans 2026 | https://www.monsterenergy.com/news/skateboard/atletas-da-monster-energy-conquistam-medalhas-de-ouro-e-fazem-historia-nos-esportes-de-acao-nos-x-games-new-orleans-2026 | https://web-assests.monsterenergy.com/mnst/348351d0-8429-4ef1-a9a5-87f85f5f8dca.png | x-games | 768×512 |
+| Yago Dora vence o Vivo Rio Pro 2026 | https://www.monsterenergy.com/news/surf/yago-dora-vence-o-vivo-rio-pro-2026 | https://web-assests.monsterenergy.com/mnst/9d875aa0-baec-48c0-9aac-e3bf2d5397e3.png | vivo-rio-pro | 768×512 |
+
+Seção Atletas (14/12/2026): imagem de destaque (1ª do carrossel) da página https://www.monsterenergy.com/pt-br/roster/ (link lido do menu do site) · https://web-assests.monsterenergy.com/mnst/8b4127f8-b1fe-448d-98f3-4daaf3675993.webp · original 1540×866 intacto em `public/img/universe/atletas-original.webp`; `atletas.webp` = redução para 960×540 (qualidade 82). Permissão de uso a verificar. **Música:** o site brasileiro não tem conteúdo de música; segue como espaço reservado.
+
+Capa do vídeo (14/12/2026): miniatura oficial do vídeo no YouTube, URL lida da página do canal (https://i.ytimg.com/vi/tTSuZx7s-q8/hq720.jpg), 1280×720; original intacto em `public/img/universe/world-drift-day-original.jpg`, `world-drift-day.webp` é só compressão (qualidade 80). Permissão de uso a verificar.
+
+**Gerada por IA (aprovada por Matheus em 14/12/2026):** `public/img/universe/musica.svg` é uma ilustração original desenhada em código por Claude (barras de equalizador, ondas sonoras e riscos diagonais em verde `#8bea1f` sobre fundo escuro), na identidade visual da Monster, **sem logo, sem rótulo real e sem conteúdo oficial**. Ocupa o espaço de Música, que o site brasileiro não tem.
+
+Vídeo do Universo: embed (sem download) de https://www.youtube.com/watch?v=tTSuZx7s-q8 ("WORLD DRIFT DAY | Lost Traction. Found Purpose."), canal youtube.com/@MonsterEnergy.
+
 ## Imagens geradas por IA (aprovadas por Matheus)
 
 | Produto | Origem | Data | Dimensões / status |
@@ -35,9 +59,13 @@ O arquivo original de cada foto fica intacto em public/img/products/{id}.{ext}.
 
 ## Pendências de imagem
 
-- Dragon Ice Tea Limão e Pêssego em alta e 1 lata em alta por linha (Ultra, Juice): a enviar por Matheus.
-- Dragon Ice Tea Pêssego e 269ML: sem foto (ilustração provisória em SVG).
+- Dragon Ice Tea Limão em alta e 1 lata em alta por linha (Ultra, Juice): a enviar por Matheus.
+- 269ML: removido do catálogo em 11/12/2026 (sem foto oficial).
 
 ## Outros materiais
 
 (nenhum)
+
+## Logotipo (15/12/2026)
+
+`public/img/brand/logo-monster.png` · logo oficial da Monster Energy (garra + "MONSTER ENERGY"), 802×363, fundo transparente, enviado manualmente por Matheus (copiado do site oficial; o download automático é bloqueado). Arquivo intacto. Usado no cabeçalho via `BRAND_LOGO` em `src/data/brand.ts`. Permissão de uso a verificar.

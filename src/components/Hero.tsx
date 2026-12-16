@@ -7,7 +7,8 @@ import { HD_IMAGES } from "@/data/hd-images.generated";
 import { LINES } from "@/data/lines";
 import type { Product } from "@/data/types";
 import { applyTheme, gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { INTRO } from "@/data/story";
+import { CLAW_M } from "@/data/brand";
+import { HERO_ENTRY } from "@/data/story";
 import { productHref } from "@/lib/products";
 import { selectProduct, useSelectedId } from "@/lib/selection";
 import { sceneMedia, sceneTrigger } from "@/lib/scene";
@@ -65,7 +66,11 @@ export function Hero({ products }: { products: Product[] }) {
   if (view.id !== selectedId) {
     const from = products.findIndex((p) => p.id === view.id);
     const to = products.findIndex((p) => p.id === selectedId);
-    setView({ id: selectedId, prev: prefersReducedMotion() ? null : view.id, dir: to >= from ? 1 : -1 });
+    setView({
+      id: selectedId,
+      prev: prefersReducedMotion() ? null : view.id,
+      dir: to >= from ? 1 : -1,
+    });
   }
   const index = Math.max(
     0,
@@ -128,7 +133,7 @@ export function Hero({ products }: { products: Product[] }) {
       }
       busy.current = true;
       const dir = view.dir;
-      const radius = window.innerWidth * (window.innerWidth > 760 ? 0.24 : 0.46);
+      const radius = window.innerWidth * (window.innerWidth > 899 ? 0.24 : 0.46);
       const clamp = (v: number) => Math.min(1, Math.max(0, v));
       const place = (node: HTMLElement, theta: number, alpha: number) => {
         const depth = Math.cos(theta);
@@ -217,36 +222,192 @@ export function Hero({ products }: { products: Product[] }) {
           const el = root.current;
           if (!el) return;
 
-          // Entrada (a lata sobe só com transform: nunca fica em opacity 0, por causa do LCP)
-          const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-          tl.from(".hero-ln > span", { yPercent: 115, duration: 1.2, stagger: 0.09 })
-            .from(".hero-can-in", { yPercent: -130, rotate: -30, duration: 1.3, ease: "back.out(1.3)" }, 0.2)
-            .from(".hero-ghost > span", { yPercent: 30, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.1)
+          // Entrada (~2,3 s, toda vez que a hero monta). 1) O M de garra é riscado em três
+          // golpes sobre o fundo escuro e dá um tranco; 2) as garras se esticam e somem enquanto
+          // o fundo se abre ao meio e a lata cai pela abertura; 3) "MONSTER" nasce letra por
+          // letra e o resto monta em cascata. A lata só se move com transform (nunca opacity 0,
+          // por causa do LCP). Tudo usa `from`: sem JS ou com movimento reduzido, o HTML já é o fim.
+          const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+          const R = 1; // instante em que o fundo abre e a hero começa a montar
+          gsap.set(".hero-intro", { autoAlpha: 1 });
+          tl.fromTo(
+            ".hero-m-claw",
+            { clipPath: "inset(0% 0% 100% 0%)", y: -14 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              duration: 0.32,
+              stagger: 0.14,
+              ease: "power2.in",
+            },
+            0.05,
+          )
+            // Tranco: o M cresce e treme ao terminar o último risco
+            .fromTo(
+              ".hero-m",
+              { scale: 1 },
+              { scale: 1.06, duration: 0.3, ease: "back.out(3)" },
+              0.66,
+            )
+            .to(
+              ".hero-m",
+              {
+                keyframes: [
+                  { x: -6, duration: 0.04 },
+                  { x: 6, duration: 0.05 },
+                  { x: -3, duration: 0.04 },
+                  { x: 0, duration: 0.05 },
+                ],
+              },
+              0.66,
+            )
+            // Abertura: garras se esticam e somem; o fundo se parte ao meio
+            .to(
+              ".hero-m-claw",
+              { scaleY: 1.5, opacity: 0, duration: 0.45, stagger: 0.05, ease: "power3.in" },
+              R - 0.1,
+            )
+            .to(
+              ".hero-intro-half[data-half='a']",
+              { xPercent: -101, duration: 0.8, ease: "power3.inOut" },
+              R,
+            )
+            .to(
+              ".hero-intro-half[data-half='b']",
+              { xPercent: 101, duration: 0.8, ease: "power3.inOut" },
+              R,
+            )
+            .set(".hero-intro", { autoAlpha: 0 })
+            .from(
+              ".hero-can-in",
+              { yPercent: -120, rotate: -24, duration: 1, ease: "back.out(1.4)" },
+              R + 0.08,
+            )
+            // "MONSTER" nasce letra por letra, do centro para as pontas
+            .from(
+              ".hero-ghost-ch",
+              {
+                yPercent: 110,
+                opacity: 0,
+                rotate: (i: number) => (i % 2 ? 9 : -9),
+                duration: 0.9,
+                stagger: { each: 0.06, from: "center" },
+                ease: "back.out(1.6)",
+              },
+              R - 0.05,
+            )
+            // Título: cada linha entra por um corte inclinado
+            .from(
+              ".hero-ln > span",
+              {
+                x: -40,
+                clipPath: "polygon(0% 0%, 0% 0%, -25% 100%, -25% 100%)",
+                duration: 0.8,
+                stagger: 0.09,
+                ease: "power3.out",
+                clearProps: "clipPath",
+              },
+              R + 0.15,
+            )
             .fromTo(
               ".hero-shock",
               { scale: 0.2, opacity: 1 },
-              { scale: 1.5, opacity: 0, duration: 1.1, ease: "power2.out" },
-              "-=.7",
+              { scale: 1.5, opacity: 0, duration: 0.9, ease: "power2.out" },
+              R + 0.5,
             )
-            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.6 }, "<")
-            .from(".hero-layer", { opacity: 0, duration: 1.4, stagger: 0.15 }, "<")
+            .from(".hero-glow", { opacity: 0, scale: 0.6, duration: 1.1 }, R + 0.3)
+            .from(".hero-layer", { opacity: 0, duration: 0.9, stagger: 0.1 }, R + 0.35)
+            // Seletor: bolinhas entram da direita, uma por uma, com giro e leve salto
             .from(
-              ".hero-meta > *, .hero-pick, .hero-side, .hero-hint",
-              { y: 26, opacity: 0, stagger: 0.07, duration: 0.9 },
-              "-=1",
+              ".hero-chip",
+              {
+                x: 70,
+                scale: 0.4,
+                rotate: 90,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.06,
+                ease: "back.out(1.7)",
+              },
+              R + 0.2,
+            )
+            .from(
+              ".hero-pick-info > *",
+              { x: 40, opacity: 0, duration: 0.5, stagger: 0.05, ease: "power3.out" },
+              R + 0.35,
+            )
+            .from(".hero-hint", { x: -30, opacity: 0, duration: 0.6, ease: "power3.out" }, R + 0.6)
+            // Textos e botões da esquerda: selo, texto (revelado por máscara) e cada botão
+            .from(
+              ".hero-meta-eyebrow",
+              { x: -30, opacity: 0, duration: 0.5, ease: "power3.out" },
+              R + 0.4,
+            )
+            .from(
+              ".hero-meta-lead",
+              {
+                y: 18,
+                opacity: 0,
+                clipPath: "inset(0 0 100% 0)",
+                duration: 0.7,
+                ease: "power3.out",
+                clearProps: "clipPath",
+              },
+              R + 0.48,
+            )
+            .from(
+              ".hero-cta > *",
+              {
+                y: 22,
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                ease: "back.out(1.8)",
+              },
+              R + 0.6,
+            )
+            // Brilho que atravessa o botão principal quando ele assenta
+            .fromTo(
+              ".hero-cta-shine",
+              { xPercent: -130, opacity: 1 },
+              { xPercent: 420, duration: 0.7, ease: "power2.inOut" },
+              R + 1.05,
+            )
+            .set(".hero-cta-shine", { opacity: 0 })
+            .from(
+              ".hero-side > span",
+              { x: 24, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power3.out" },
+              R + 0.7,
             );
-
-          // Com a abertura ativa, a entrada espera o overlay se abrir (ou ser pulado)
-          if (document.documentElement.hasAttribute(INTRO.attr)) {
-            tl.pause(0);
-            const go = () => {
-              window.removeEventListener(INTRO.revealEvent, go);
-              window.removeEventListener(INTRO.endEvent, go);
-              tl.play();
-            };
-            window.addEventListener(INTRO.revealEvent, go);
-            window.addEventListener(INTRO.endEvent, go);
+          // Tudo já está no estado inicial da entrada: libera a ocultação do primeiro paint
+          document.documentElement.removeAttribute(HERO_ENTRY.attr);
+          // Só dispara quando a hidratação do resto da página terminar: as tarefas longas do
+          // primeiro carregamento (outras cenas, ScrollTriggers) faziam a entrada engasgar.
+          let skipped = false;
+          const start = () => {
+            if (!skipped) tl.play();
+          };
+          // Saída da abertura: botão "Pular" (só visível durante a entrada) e Esc.
+          const skipBtn = el.querySelector<HTMLElement>(".hero-skip");
+          const hideSkip = () => {
+            if (skipBtn) gsap.set(skipBtn, { autoAlpha: 0 });
+            window.removeEventListener("keydown", onSkipKey);
+          };
+          const skipIntro = () => {
+            skipped = true;
+            tl.progress(1);
+            hideSkip();
+          };
+          function onSkipKey(e: globalThis.KeyboardEvent) {
+            if (e.key === "Escape") skipIntro();
           }
+          tl.eventCallback("onComplete", hideSkip);
+          skipBtn?.addEventListener("click", skipIntro);
+          window.addEventListener("keydown", onSkipKey);
+          if (skipBtn) gsap.set(skipBtn, { autoAlpha: 1 });
+          const idle = window.requestIdleCallback?.(start, { timeout: 350 });
+          const fallback = idle === undefined ? window.setTimeout(start, 120) : 0;
 
           // Brilho: ativa a máscara depois da entrada (evita pedido extra durante o LCP)
           const shine = el.querySelector<HTMLElement>(".hero-shine");
@@ -256,15 +417,30 @@ export function Hero({ products }: { products: Product[] }) {
             gsap.set(shine, { opacity: 1 });
           }
           const sweep = gsap.timeline({ repeat: -1, repeatDelay: 4.5, delay: 1.6, paused: true });
-          sweep.fromTo(bar, { xPercent: -160 }, { xPercent: 260, duration: 1.4, ease: "power2.inOut" });
+          sweep.fromTo(
+            bar,
+            { xPercent: -160 },
+            { xPercent: 260, duration: 1.4, ease: "power2.inOut" },
+          );
 
           // Movimento contínuo (pausa fora da tela)
           const ambient = gsap.timeline({ paused: true });
-          ambient.to(".hero-can-float", { y: -14, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" }, 0);
+          ambient.to(
+            ".hero-can-float",
+            { y: -14, duration: 2.6, yoyo: true, repeat: -1, ease: "sine.inOut" },
+            0,
+          );
           gsap.utils.toArray<HTMLElement>(".hero-spark").forEach((sp, i) => {
             ambient.to(
               sp,
-              { y: i % 2 ? -18 : 18, opacity: 0.35, duration: 2 + (i % 4) * 0.5, yoyo: true, repeat: -1, ease: "sine.inOut" },
+              {
+                y: i % 2 ? -18 : 18,
+                opacity: 0.35,
+                duration: 2 + (i % 4) * 0.5,
+                yoyo: true,
+                repeat: -1,
+                ease: "sine.inOut",
+              },
               0,
             );
           });
@@ -288,8 +464,14 @@ export function Hero({ products }: { products: Product[] }) {
           const tr = gsap.quickTo(tiltRef.current, "rotationY", { duration: 0.8, ease: "power3" });
           const layerMoves = LAYERS.map(({ name, depth }) => ({
             depth,
-            x: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "x", { duration: 1.1, ease: "power3" }),
-            y: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "y", { duration: 1.1, ease: "power3" }),
+            x: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "x", {
+              duration: 1.1,
+              ease: "power3",
+            }),
+            y: gsap.quickTo(`.hero-layer[data-layer="${name}"]`, "y", {
+              duration: 1.1,
+              ease: "power3",
+            }),
           }));
           const ghostX = gsap.quickTo(".hero-ghost", "x", { duration: 1.4, ease: "power3" });
           const onMove = (e: PointerEvent) => {
@@ -320,11 +502,30 @@ export function Hero({ products }: { products: Product[] }) {
             .to(".hero-ln:nth-child(2)", { xPercent: 12 }, 0)
             .to(".hero-ln:nth-child(3)", { xPercent: -7 }, 0)
             .to(".hero-ghost", { yPercent: 14, scale: 1.06 }, 0)
-            .to(".hero-glow", { scale: 1.5, opacity: 0.85 }, 0)
-            .to(".hero-meta, .hero-pick, .hero-side, .hero-hint", { autoAlpha: 0, y: -40 }, 0);
+            // A entrada anima os itens (`.hero-pick` etc.) e o brilho (`.hero-glow`); o fade da rolagem
+            // anima elementos próprios (`.hero-ui`, `.hero-glow-in`). Dois tweens no mesmo elemento
+            // faziam o ScrollTrigger reverter para o estado inicial da entrada (opacity 0).
+            .fromTo(
+              ".hero-glow-in",
+              { scale: 1, opacity: 0.5 },
+              { scale: 1.5, opacity: 0.85, immediateRender: false },
+              0,
+            )
+            .fromTo(
+              ".hero-ui",
+              { autoAlpha: 1, y: 0 },
+              { autoAlpha: 0, y: -40, immediateRender: false },
+              0,
+            );
 
           return () => {
             motionOn.current = false;
+            if (idle !== undefined) window.cancelIdleCallback(idle);
+            window.clearTimeout(fallback);
+            skipBtn?.removeEventListener("click", skipIntro);
+            window.removeEventListener("keydown", onSkipKey);
+            if (skipBtn) gsap.set(skipBtn, { autoAlpha: 0 });
+            tl.kill();
             gate.kill();
             window.removeEventListener("pointermove", onMove);
             shine?.style.removeProperty("--can-mask");
@@ -353,10 +554,13 @@ export function Hero({ products }: { products: Product[] }) {
       style={themeStyle(products[0]!.theme)}
       className="relative h-svh min-h-[600px] overflow-clip bg-bg text-fg dk:min-h-[540px]"
     >
+      {/* Brilho: `.hero-glow` recebe a entrada; `.hero-glow-in` recebe o fade da rolagem (um elemento por animação). */}
       <div
         aria-hidden="true"
-        className="hero-glow absolute top-[52%] left-1/2 aspect-square w-[78vw] -translate-1/2 bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_50%,transparent)_0%,transparent_60%)] opacity-50 blur-[10px]"
-      />
+        className="hero-glow absolute top-[52%] left-1/2 aspect-square w-[78vw] -translate-1/2"
+      >
+        <div className="hero-glow-in size-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_50%,transparent)_0%,transparent_60%)] opacity-50 blur-[10px]" />
+      </div>
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[repeating-linear-gradient(115deg,transparent_0_46px,color-mix(in_srgb,var(--accent)_13%,transparent)_46px_48px)] [mask-image:radial-gradient(ellipse_at_50%_60%,#000_0,transparent_62%)]"
@@ -366,13 +570,20 @@ export function Hero({ products }: { products: Product[] }) {
       {/* Palavra gigante (decorativa) */}
       <div
         aria-hidden="true"
-        className="hero-ghost pointer-events-none absolute inset-x-0 top-[calc(var(--top-h)+52px)] text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:top-1/2 dk:-translate-y-[52%] dk:text-[25vw] dk:leading-none"
+        className="pointer-events-none absolute inset-x-0 top-[calc(215px+(100svh-433px)/2)] -translate-y-1/2 dk:top-1/2 dk:-translate-y-[52%]"
       >
-        {HERO.ghost.map((part) => (
-          <span key={part} className="block dk:inline">
-            {part}
-          </span>
-        ))}
+        {/* Invólucro posiciona (translate do CSS); `.hero-ghost` recebe só as transformações do GSAP. */}
+        <div className="hero-ghost text-center font-display text-[34vw] leading-[0.8] uppercase select-none dk:text-[25vw] dk:leading-none">
+          {HERO.ghost.map((part) => (
+            <span key={part} className="block dk:inline">
+              {Array.from(part).map((ch, i) => (
+                <span key={`${ch}-${i}`} className="hero-ghost-ch inline-block">
+                  {ch}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Camadas de parallax: faíscas e gotas (decorativas) */}
@@ -448,7 +659,7 @@ export function Hero({ products }: { products: Product[] }) {
             burst();
           }
         }}
-        className="absolute top-[calc(215px+(100svh-469px-var(--hero-can-h))/2)] left-1/2 z-2 h-(--hero-can-h) -translate-x-1/2 cursor-pointer touch-pan-y [--hero-can-h:min(40svh,calc(100svh-469px))] dk:top-[51%] dk:h-[76svh] dk:-translate-y-1/2"
+        className="absolute top-[calc(215px+(100svh-433px-var(--hero-can-h))/2)] left-1/2 z-2 h-(--hero-can-h) -translate-x-1/2 cursor-pointer touch-pan-y [--hero-can-h:min(46svh,calc(100svh-433px))] dk:top-[51%] dk:h-[76svh] dk:-translate-y-1/2"
       >
         <div className="hero-can-in h-full">
           <div className="hero-can-float h-full">
@@ -461,7 +672,7 @@ export function Hero({ products }: { products: Product[] }) {
                     decorative
                     priority={product.id === products[0]?.id}
                     hd
-                    sizes="(min-width: 761px) 32vh, 22vh"
+                    sizes="(min-width: 900px) 32vh, 22vh"
                     className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
                   />
                 </CanAnchor>
@@ -476,7 +687,7 @@ export function Hero({ products }: { products: Product[] }) {
                     stamp
                     decorative
                     hd
-                    sizes="(min-width: 761px) 32vh, 22vh"
+                    sizes="(min-width: 900px) 32vh, 22vh"
                     className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
                   />
                 </div>
@@ -492,107 +703,160 @@ export function Hero({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="hero-hint absolute top-[40%] right-5 z-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)]"
+      {/* Camada de interface: a entrada anima cada item; o fade da rolagem anima só este invólucro. */}
+      <div className="hero-ui pointer-events-none absolute inset-0 z-3">
+        <p
+          aria-hidden="true"
+          className="hero-hint absolute top-[calc(215px+(100svh-433px)/2)] right-3 z-3 flex max-w-[8ch] items-center gap-2 text-right font-mono text-[11px] tracking-[0.12em] text-accent uppercase before:hidden before:h-px before:w-9 before:bg-current dk:top-[24%] dk:right-auto dk:left-[calc(50%+11vw)] dk:max-w-none dk:text-left dk:before:block"
+        >
+          <span className="dk:hidden">{HERO.hint.touch}</span>
+          <span className="hidden dk:inline">{HERO.hint.pointer}</span>
+        </p>
+
+        <div className="hero-meta pointer-events-auto absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
+          <div className="hero-meta-eyebrow">
+            <Eyebrow>{HERO.eyebrow}</Eyebrow>
+          </div>
+          <p className="hero-meta-lead max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
+            {HERO.lead}
+          </p>
+          <div className="hero-cta flex flex-wrap gap-2.5">
+            <ButtonLink href={HERO.ctaPrimary.href}>
+              <span
+                aria-hidden="true"
+                className="hero-cta-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)] opacity-0"
+              />
+              {HERO.ctaPrimary.label}
+            </ButtonLink>
+            <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
+              {HERO.ctaSecondary.label}
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="hero-pick pointer-events-auto absolute inset-x-5 bottom-[calc(104px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:top-[36%] dk:right-(--gutter) dk:bottom-auto dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
+          <nav aria-label={HERO.picker.group}>
+            <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
+              {products.map((p, i) => {
+                const active = i === index;
+                return (
+                  <li key={p.id} className="hero-chip">
+                    <Link
+                      href={productHref(p)}
+                      aria-current={active ? "true" : undefined}
+                      aria-label={HERO.picker.chip(p.full)}
+                      data-cursor
+                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                          return;
+                        e.preventDefault();
+                        window.clearTimeout(hoverTimer.current);
+                        requestSelect(p.id);
+                      }}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return;
+                        window.clearTimeout(hoverTimer.current);
+                        hoverTimer.current = window.setTimeout(() => requestSelect(p.id), 70);
+                      }}
+                      onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+                      className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                        active
+                          ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
+                          : "opacity-70 hover:opacity-100"
+                      }`}
+                      style={{ background: p.theme.bg2 }}
+                    >
+                      <span className="absolute top-[4%] left-1/2 block h-[118px] -translate-x-1/2 rotate-[22deg]">
+                        <CanIllustration product={p} decorative sizes="40px" />
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
+            <p className="hidden font-mono text-[11px] tracking-label text-fg/70 uppercase dk:block">
+              {HERO.picker.label} · {HERO.picker.index(index, products.length)}
+            </p>
+            <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
+              {product.short}
+            </p>
+            <p className="hidden font-mono text-[11px] tracking-label text-accent uppercase dk:block">
+              {line.name}
+            </p>
+            {facts.length > 0 && (
+              <div className="hidden gap-1 dk:grid">
+                <dl className="grid gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase">
+                  {facts.map((f) => (
+                    <div key={f.label} className="flex gap-2">
+                      <dt className="text-fg/60">{f.label}</dt>
+                      <dd>{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="font-mono text-[12px] leading-[1.5] tracking-[0.02em] text-fg/60">{HERO.picker.factsSource}</p>
+              </div>
+            )}
+            <Link
+              href={productHref(product)}
+              className="hidden min-h-11 items-center gap-2 font-mono text-[12px] tracking-label text-accent uppercase underline-offset-4 hover:underline focus-visible:underline dk:inline-flex"
+            >
+              {HERO.picker.detail} →
+            </Link>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            {HERO.picker.live(product.full)}
+          </p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="hero-side absolute right-(--gutter) bottom-[42px] z-3 hidden gap-2 text-right font-mono text-[11px] leading-normal tracking-label uppercase opacity-70 dk:grid"
+        >
+          {HERO.side.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* Saída da abertura: discreta, invisível (e fora do Tab) até a entrada começar. */}
+      <button
+        type="button"
+        className="hero-skip invisible fixed right-(--gutter) bottom-[calc(100px+env(safe-area-inset-bottom))] z-80 font-mono text-[11px] text-fg/60 underline-offset-4 hover:text-fg hover:underline focus-visible:text-fg focus-visible:underline dk:bottom-5"
       >
-        {HERO.hint}
-      </p>
+        {HERO.skipIntro}
+      </button>
 
-      <div className="hero-meta absolute inset-x-5 bottom-24 z-3 hidden gap-3 dk:right-auto dk:bottom-10 dk:left-(--gutter) dk:grid dk:max-w-[min(560px,40vw)] dk:gap-3.5">
-        <Eyebrow>{HERO.eyebrow}</Eyebrow>
-        <p className="max-w-[44ch] text-(length:--text-lead) leading-normal text-fg/85">
-          {HERO.lead}
-        </p>
-        <div className="flex flex-wrap gap-2.5">
-          <ButtonLink href={HERO.ctaPrimary.href}>{HERO.ctaPrimary.label}</ButtonLink>
-          <ButtonLink href={HERO.ctaSecondary.href} variant="ghost">
-            {HERO.ctaSecondary.label}
-          </ButtonLink>
-        </div>
-      </div>
-
-      <div className="hero-pick absolute inset-x-5 bottom-[calc(96px+env(safe-area-inset-bottom))] z-3 grid justify-items-center gap-3 text-center dk:inset-x-auto dk:right-(--gutter) dk:bottom-auto dk:top-[36%] dk:w-[min(300px,24vw)] dk:justify-items-start dk:gap-5 dk:text-left">
-        <nav aria-label={HERO.picker.group}>
-          <ul className="flex gap-2.5" onKeyDown={onPickKeys}>
-            {products.map((p, i) => {
-              const active = i === index;
-              return (
-                <li key={p.id}>
-                  <Link
-                    href={productHref(p)}
-                    aria-current={active ? "true" : undefined}
-                    aria-label={HERO.picker.chip(p.full)}
-                    data-cursor
-                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                      e.preventDefault();
-                      window.clearTimeout(hoverTimer.current);
-                      requestSelect(p.id);
-                    }}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "mouse") return;
-                      window.clearTimeout(hoverTimer.current);
-                      hoverTimer.current = window.setTimeout(() => requestSelect(p.id), 70);
-                    }}
-                    onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
-                    className={`relative block size-14 overflow-hidden rounded-full border border-fg/25 transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                      active
-                        ? "shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--accent)]"
-                        : "opacity-70 hover:opacity-100"
-                    }`}
-                    style={{ background: p.theme.bg2 }}
-                  >
-                    <span className="absolute top-[4%] left-1/2 block h-[118px] -translate-x-1/2 rotate-[22deg]">
-                      <CanIllustration product={p} decorative sizes="40px" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hero-pick-info grid justify-items-center gap-1.5 dk:justify-items-start dk:gap-2.5">
-          <p className="font-mono text-[11px] tracking-label text-fg/70 uppercase">
-            {HERO.picker.label} · {HERO.picker.index(index, products.length)}
-          </p>
-          <p className="font-display text-[length:clamp(30px,3.4vw,50px)] leading-[0.95] uppercase">
-            {product.short}
-          </p>
-          <p className="font-mono text-[11px] tracking-label text-accent uppercase">{line.name}</p>
-          {facts.length > 0 && (
-            <div className="hidden gap-1 dk:grid">
-              <dl className="grid gap-0.5 font-mono text-[11px] tracking-label text-fg/80 uppercase">
-                {facts.map((f) => (
-                  <div key={f.label} className="flex gap-2">
-                    <dt className="text-fg/60">{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="font-mono text-[10px] text-fg/50">{HERO.picker.factsSource}</p>
-            </div>
-          )}
-          <Link
-            href={productHref(product)}
-            className="hidden min-h-11 items-center gap-2 font-mono text-[12px] tracking-label text-accent uppercase underline-offset-4 hover:underline focus-visible:underline dk:inline-flex"
-          >
-            {HERO.picker.detail} →
-          </Link>
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {HERO.picker.live(product.full)}
-        </p>
-      </div>
-
+      {/* Abertura da hero: fundo em duas metades e o M de garra (provisório, ver CLAW_M).
+          Invisível por padrão; só a timeline de entrada a mostra. */}
       <div
         aria-hidden="true"
-        className="hero-side absolute right-(--gutter) bottom-[42px] z-3 hidden gap-2 text-right font-mono text-[11px] leading-normal tracking-label uppercase opacity-70 dk:grid"
+        className="hero-intro pointer-events-none invisible absolute inset-0 z-4 overflow-hidden"
       >
-        {HERO.side.map((s) => (
-          <span key={s}>{s}</span>
-        ))}
+        <div
+          data-half="a"
+          className="hero-intro-half absolute inset-y-0 left-0 w-[calc(50%+1px)] bg-bg"
+        />
+        <div
+          data-half="b"
+          className="hero-intro-half absolute inset-y-0 right-0 w-[calc(50%+1px)] bg-bg"
+        />
+        {/* Invólucro centraliza (translate do CSS); `.hero-m` recebe só as transformações do GSAP. */}
+        <div className="absolute top-1/2 left-1/2 aspect-[300/360] w-[min(78vw,38svh)] -translate-1/2 dk:h-[46svh] dk:w-auto">
+          <div className="hero-m relative size-full">
+            {CLAW_M.strokes.map((d) => (
+              <svg
+                key={d}
+                viewBox={CLAW_M.viewBox}
+                className="hero-m-claw absolute inset-0 size-full origin-top fill-accent"
+              >
+                <path d={d} />
+              </svg>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div ref={fxRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-70" />

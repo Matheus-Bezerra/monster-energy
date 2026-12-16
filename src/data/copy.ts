@@ -18,7 +18,6 @@ export const NOTICE =
 
 export const BRAND = {
   wordmark: "Monster",
-  tag: "BR · conceito",
 } as const;
 
 export const NAV = {
@@ -26,22 +25,24 @@ export const NAV = {
   label: "Principal",
   items: [
     { id: "inicio", label: "Início", href: "/#inicio" },
-    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "linhas", label: "Linhas", href: "/#linhas" },
+    { id: "produtos", label: "Produtos", href: "/produtos" },
     { id: "universo", label: "Universo", href: "/#universo" },
   ],
   official: "Oficial ↗",
   cursor: "Ver",
   cta: "Explorar latas",
   ctaHref: "/produtos",
-  dock: { label: "Navegação rápida", openMenu: "Abrir menu", favorites: "Favoritos dos fãs" },
+  /** CTA no lugar de "Explorar latas" quando já estamos em /produtos. */
+  homeCta: { label: "Voltar ao início", href: "/#inicio" },
+  dock: { label: "Navegação rápida", openMenu: "Abrir menu" },
   menu: {
     label: "Menu",
     close: "Fechar",
     items: [
       { label: "Início", href: "/#inicio" },
-      { label: "Favoritos", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas", lines: true },
+      { label: "Favoritos", href: "/#favoritos" },
       { label: "Produtos", href: "/produtos" },
       { label: "Universo", href: "/#universo" },
     ],
@@ -55,9 +56,12 @@ export const HERO = {
   titleLabel: "Entre no universo Monster.",
   eyebrow: "Catálogo Brasil",
   lead: "Quatro linhas, todas as latas do catálogo brasileiro. Escolha a sua e entre no universo dela.",
-  ctaPrimary: { label: "Explorar produtos", href: "/produtos" },
+  ctaPrimary: { label: "Abrir catálogo", href: "/produtos" },
   ctaSecondary: { label: "Ver as linhas", href: "#linhas" },
-  hint: "Toque na lata",
+  /** Botão discreto da abertura (some quando a abertura termina). */
+  skipIntro: "Esc para pular",
+  /** Dica ao lado da lata: celular (toque) e desktop (ponteiro). */
+  hint: { touch: "Toque na lata", pointer: "Clique na lata" },
   side: ["Role ↓"],
   canLabel: "Ative para uma surpresa.",
   pops: ["Pssst!", "Crack!", "Bora!"],
@@ -72,10 +76,6 @@ export const HERO = {
     chip: (name: string) => `Escolher ${name}`,
     factsSource: "Segundo a página oficial",
   },
-} as const;
-
-export const INTRO_COPY = {
-  skip: "Pular abertura",
 } as const;
 
 export const MANIFESTO = {
@@ -103,16 +103,19 @@ export const FAVORITES = {
   detail: "Ver detalhes",
   line: "Ver a linha",
   roledescription: "vitrine",
+  stripLabel: "Favoritos em faixa",
 } as const;
 
 export const LINES_COPY = {
   eyebrow: "4 linhas · catálogo Brasil",
   title: ["Explore", "as linhas"],
-  count: (n: number) => `${n} produtos →`,
   index: (i: number, total: number) =>
     `${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")} · Linha`,
   cta: (n: number) => `Ver as ${n} latas`,
-  fanItem: (full: string) => `Ver ${full}`,
+  /** Explorador (F7). */
+  tabsLabel: "Linhas",
+  chipsLabel: (name: string) => `Latas da linha ${name}`,
+  seeCan: (full: string) => `Ver ${full}`,
 } as const;
 
 export const CATALOG = {
@@ -120,6 +123,9 @@ export const CATALOG = {
   title: ["Todas", "as latas"],
   lead: "Nomes conforme o catálogo oficial brasileiro.",
   leadPending: "Latas sem foto aparecem com ilustração provisória.",
+  back: "← Voltar ao início",
+  /** Palavra gigante decorativa atrás do título. */
+  ghost: "Catálogo",
   filtersLabel: "Filtrar por linha",
   all: "Todos",
   favorites: "★ Favoritos dos fãs",
@@ -128,6 +134,22 @@ export const CATALOG = {
   countFav: "seleção “Os preferidos dos nossos fãs”",
   cardLabel: (full: string, line: string) => `${full}, ${line}. Ver detalhes`,
   note: "Disponibilidade pode variar por região. Fonte: monsterenergy.com/pt-br/products, consultado em 10/12/2026.",
+} as const;
+
+/** Parede de latas (F11): ponte da home para o catálogo em /produtos. */
+export const WALL = {
+  eyebrow: (n: number) => `Catálogo Brasil · ${n} latas`,
+  title: ["Todas", "as latas"],
+  /** Texto por dispositivo: celular (toque) e desktop (mouse ou foco). */
+  lead: {
+    touch: "Uma faixa por linha. Toque numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+    pointer:
+      "Uma faixa por linha. Passe o mouse ou o foco numa lata para destacá-la. Para filtrar e comparar, abra o catálogo.",
+  },
+  stripsLabel: (line: string) => `Latas da linha ${line}`,
+  /** Dica de deslize no celular. */
+  swipe: "Deslize",
+  cta: { label: "Abrir catálogo", href: "/produtos" },
 } as const;
 
 /** Sufixo lido por leitores de tela em links externos. */
@@ -140,12 +162,6 @@ export const DETAIL = {
   favoriteSuffix: " · ★ Favorito dos fãs",
   descriptionPending: "Descrição oficial a importar da página do produto.",
   factPending: "a importar da página oficial",
-  factsNotePending:
-    "Sem dados conferidos neste protótipo. Importar somente da página oficial do produto.",
-  ingredientsTitle: "Ingredientes",
-  ingredientsPending: "A importar da página oficial ou do rótulo.",
-  warningsTitle: "Advertências do rótulo",
-  warningsPending: "A importar do rótulo ou da página oficial antes de publicar.",
   moreTitle: (line: string) => `Mais da linha ${line}`,
   prev: "Produto anterior",
   next: "Próximo produto",
@@ -161,8 +177,24 @@ export const UNIVERSE = {
   tabsLabel: "Filtrar universo",
   placeholder: ["Foto / vídeo oficial", "direitos de imagem a verificar"],
   readHeadline: "Ler no site oficial ↗",
-  readPlaceholder: "Fonte: site oficial ↗",
   count: (n: number) => `${n} ${n === 1 ? "item" : "itens"}`,
+} as const;
+
+/** Universo compacto (F12): faixa inclinada, categorias, manchetes, vídeo e espaços reservados. */
+export const UNIVERSE_COMPACT = {
+  marqueeLabel: "Categorias do Universo Monster",
+  lead: "Manchetes e fotos do site oficial, mais um vídeo do canal oficial. Atletas e música seguem como espaço reservado.",
+  headlinesLabel: "Manchetes do site oficial",
+  reservedLabel: "Espaços reservados",
+  reservedTag: "Espaço reservado · direitos a verificar",
+  photoTag: "Foto do site oficial · seção Atletas",
+  video: {
+    title: "Vídeo do canal oficial",
+    play: "Reproduzir vídeo",
+    pending: "Espaço reservado · vídeo do canal oficial",
+    note: "Incorporado do YouTube, só carrega ao clicar.",
+    frameTitle: "Vídeo do canal oficial da Monster Energy",
+  },
 } as const;
 
 export const END = {
@@ -171,13 +203,23 @@ export const END = {
   surprise: "Me surpreenda ✦",
 } as const;
 
+/** Página de estado: rota inexistente. */
+export const STATES = {
+  notFound: {
+    title: "Essa lata não está aqui.",
+    lead: "O endereço não existe ou mudou de lugar. O catálogo tem todas as latas.",
+    cta: { label: "Abrir catálogo", href: "/produtos" },
+    home: { label: "Voltar ao início", href: "/#inicio" },
+  },
+} as const;
+
 export const FOOTER = {
   explore: {
     title: "Explorar",
     items: [
       { label: "Início", href: "/#inicio" },
-      { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Linhas", href: "/#linhas" },
+      { label: "Favoritos dos fãs", href: "/#favoritos" },
       { label: "Produtos", href: "/produtos" },
       { label: "Universo Monster", href: "/#universo" },
     ],
@@ -186,9 +228,9 @@ export const FOOTER = {
   official: {
     title: "Oficial",
     items: [
-      { label: "Site oficial ↗", key: "home" },
-      { label: "Catálogo oficial ↗", key: "products" },
-      { label: "Contato (site oficial) ↗", key: "contact" },
+      { label: "Site oficial ↗", key: "home" },
+      { label: "Catálogo oficial ↗", key: "products" },
+      { label: "Contato (site oficial) ↗", key: "contact" },
     ],
   },
   noticeTitle: "Aviso",

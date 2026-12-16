@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
 import { CATALOG } from "@/data/copy";
 import { BASE_THEME, LINES } from "@/data/lines";
@@ -23,7 +24,7 @@ const themeFor = (f: CatalogFilter): Theme =>
   f === "all" || f === "fav" ? BASE_THEME : LINES[f].theme;
 
 /**
- * 05 · Catálogo: 17 cards, filtro por linha ou "Favoritos" (seleção) com Flip,
+ * 05 · Catálogo: 16 cards, filtro por linha ou "Favoritos" (seleção) com Flip,
  * contador ao vivo e inclinação 3D com o mouse. Filtro refletido em `?linha=`.
  */
 export function ProductGrid({
@@ -78,20 +79,46 @@ export function ProductGrid({
     { scope: root, dependencies: [filter] },
   );
 
-  // Entrada em lote ao rolar.
+  // Abertura da página: voltar, título em máscara, texto e filtros em cascata.
+  // Depois, os cards entram em lote ao rolar (de baixo, com leve giro).
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        gsap
+          .timeline({ defaults: { ease: "expo.out" } })
+          .from(".cat-back", { x: -24, opacity: 0, duration: 0.7 }, 0)
+          .from(".cat-eyebrow", { y: 16, opacity: 0, duration: 0.7 }, 0.05)
+          .from(".cat-line", { yPercent: 115, duration: 1, stagger: 0.12 }, 0.1)
+          .from(".cat-lead", { y: 24, opacity: 0, duration: 0.9 }, 0.35)
+          .from(".cat-chip", { y: 20, opacity: 0, scale: 0.9, duration: 0.7, stagger: 0.06 }, 0.45)
+          .from(".cat-count", { opacity: 0, duration: 0.6 }, 0.8);
+        // Palavra gigante ao fundo: desliza com a rolagem.
+        gsap.fromTo(
+          ".cat-ghost",
+          { xPercent: 8 },
+          {
+            xPercent: -12,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
         ScrollTrigger.batch(".card-item", {
-          start: "top 92%",
+          start: "top 94%",
           once: true,
           onEnter: (els) =>
             gsap.from(els, {
-              y: 50,
+              y: 70,
+              rotation: 2.5,
+              scale: 0.93,
               opacity: 0,
-              stagger: 0.05,
-              duration: 0.8,
+              stagger: { each: 0.05, from: "start" },
+              duration: 0.9,
               ease: "expo.out",
               clearProps: "transform,opacity",
             }),
@@ -134,20 +161,41 @@ export function ProductGrid({
       data-atmo={encodeTheme(theme)}
       data-nav="produtos"
       style={themeStyle(BASE_THEME)}
-      className="relative bg-bg px-4 pt-24 pb-[110px] text-fg dk:px-(--gutter) dk:pt-[120px] dk:pb-[100px]"
+      className="relative overflow-clip bg-bg px-4 pt-7 pb-[110px] text-fg dk:px-(--gutter) dk:pt-[76px] dk:pb-[100px]"
     >
-      <div className="flex flex-wrap items-end justify-between gap-6">
+      <span
+        aria-hidden="true"
+        className="cat-ghost pointer-events-none absolute top-[70px] right-0 font-display text-[clamp(120px,24vw,400px)] leading-none whitespace-nowrap text-fg/[.05] uppercase select-none"
+      >
+        {CATALOG.ghost}
+      </span>
+      {headingLevel === 1 && (
+        <Link
+          href="/#inicio"
+          className="cat-back group relative mb-2 inline-flex min-h-11 items-center gap-2 font-mono text-[12px] tracking-[0.12em] uppercase dk:mb-5"
+        >
+          <span className="transition-transform duration-300 group-hover:-translate-x-1.5">←</span>
+          <span className="border-b border-transparent transition-colors duration-300 group-hover:border-current">
+            {CATALOG.back.replace("← ", "")}
+          </span>
+        </Link>
+      )}
+      <div className="relative flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Eyebrow className="mb-3.5">{CATALOG.eyebrow}</Eyebrow>
+          <Eyebrow className="cat-eyebrow mb-3.5">{CATALOG.eyebrow}</Eyebrow>
           <Heading
             id="produtos-title"
-            className="font-display text-(length:--text-section) leading-[.9] font-normal uppercase"
+            className="flex flex-wrap gap-x-[.22em] font-display text-[clamp(40px,13.5vw,64px)] leading-[.9] font-normal uppercase dk:text-(length:--text-section)"
           >
-            {CATALOG.title[0]} <br />
-            {CATALOG.title[1]}
+            <span className="block overflow-hidden pb-[.06em]">
+              <span className="cat-line block">{CATALOG.title[0]}</span>
+            </span>
+            <span className="block overflow-hidden pb-[.06em]">
+              <span className="cat-line block">{CATALOG.title[1]}</span>
+            </span>
           </Heading>
         </div>
-        <p className="max-w-[38ch] text-[17px] leading-normal opacity-85">
+        <p className="cat-lead max-w-[38ch] text-[17px] leading-normal opacity-85">
           {CATALOG.lead}
           {anyProvisional && ` ${CATALOG.leadPending}`}
         </p>
@@ -157,23 +205,29 @@ export function ProductGrid({
 
       <p
         aria-live="polite"
-        className="mb-5 font-mono text-[12px] tracking-[0.12em] uppercase opacity-75"
+        className="cat-count relative mb-5 font-mono text-[12px] tracking-[0.12em] uppercase opacity-75"
       >
-        {CATALOG.count(count)}
-        {suffix}
+        <span
+          key={`${filter}-${count}`}
+          className="inline-block animate-tick motion-reduce:animate-none"
+        >
+          {CATALOG.count(count)}
+          {suffix}
+        </span>
       </p>
 
       <ul
         onPointerMove={onMove}
         onPointerOut={onOut}
-        className="grid grid-cols-2 gap-2.5 dk:grid-cols-[repeat(auto-fill,minmax(210px,1fr))] dk:gap-3.5"
+        // 16 latas: 2 colunas no celular, 4 (4×4) a partir de 640 px, 8 (2×8) em telas largas; sem lata sozinha na última linha.
+        className="relative grid grid-cols-2 gap-2.5 min-[640px]:grid-cols-4 dk:gap-3.5 wide:grid-cols-8"
       >
         {products.map((p) => (
           <ProductCard key={p.id} product={p} favorite={isFav(p)} hidden={!match(p)} />
         ))}
       </ul>
 
-      <p className="mt-[22px] max-w-[80ch] font-mono text-[11px] leading-[1.6] tracking-[0.08em] opacity-70">
+      <p className="mt-[22px] max-w-[80ch] font-mono text-[12px] leading-[1.6] tracking-[0.02em] opacity-75">
         {CATALOG.note}
       </p>
     </section>

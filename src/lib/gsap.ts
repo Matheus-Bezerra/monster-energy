@@ -14,8 +14,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, Flip);
 export const MQ = {
   motion: "(prefers-reduced-motion: no-preference)",
   reduced: "(prefers-reduced-motion: reduce)",
-  desktop: "(min-width: 761px)",
-  mobile: "(max-width: 760px)",
+  desktop: "(min-width: 900px)",
+  mobile: "(max-width: 899px)",
 } as const;
 
 export function prefersReducedMotion(): boolean {

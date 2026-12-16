@@ -8,7 +8,6 @@ export type SceneId =
   | "original"
   | "raio-x"
   | "linhas"
-  | "dragon-tea"
   | "favoritos"
   | "todas"
   | "universo"
@@ -29,28 +28,23 @@ export const SCENES: readonly Scene[] = [
   { id: "original", label: "Capítulo Original", nav: "inicio", built: true, slice: "F5" },
   { id: "raio-x", label: "Raio-X", nav: "inicio", built: true, slice: "F6" },
   { id: "linhas", label: "Linhas", nav: "linhas", built: true, slice: "F7" },
-  { id: "dragon-tea", label: "Dragon Tea", nav: "linhas", built: false, slice: "F9" },
-  { id: "favoritos", label: "Favoritos", nav: null, built: true, slice: "F10" },
-  // Até a F11 o catálogo na home segue no id `produtos` (ProductGrid).
-  { id: "todas", label: "Todas as latas", nav: "produtos", built: false, slice: "F11" },
+  { id: "favoritos", label: "Favoritos", nav: "linhas", built: true, slice: "F10" },
+  { id: "todas", label: "Todas as latas", nav: "produtos", built: true, slice: "F11" },
   { id: "universo", label: "Universo", nav: "universo", built: true, slice: "F12" },
   { id: "fim", label: "Fechamento", nav: null, built: true, slice: "F13" },
 ] as const;
 
 export const SCENE_IDS = SCENES.map((s) => s.id);
 
-/** Abertura (F3): roda 1× por sessão; `?intro` força. Eventos sincronizam a hero. */
-export const INTRO = {
-  storageKey: "monster:intro",
-  forceParam: "intro",
-  /** Atributo em <html> enquanto a abertura está ativa. */
-  attr: "data-intro",
-  revealEvent: "monster:intro-reveal",
-  endEvent: "monster:intro-end",
-} as const;
+/**
+ * Entrada da hero: enquanto <html data-hero-pending> existir, os itens da hero ficam ocultos
+ * (CSS), para não aparecerem montados antes da animação. A própria entrada remove o atributo
+ * depois de posicionar tudo no estado inicial. Sem movimento reduzido apenas.
+ */
+export const HERO_ENTRY = { attr: "data-hero-pending" } as const;
 
-/** Script inline (antes do primeiro paint): liga a abertura só 1× por sessão e sem movimento reduzido. */
-export const INTRO_BOOT_SCRIPT = `try{var d=document.documentElement,k=${JSON.stringify(INTRO.storageKey)},f=new URLSearchParams(location.search).has(${JSON.stringify(INTRO.forceParam)});if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(f||!sessionStorage.getItem(k))){d.setAttribute(${JSON.stringify(INTRO.attr)},"1");sessionStorage.setItem(k,"1")}}catch(e){}`;
+/** Script inline (antes do primeiro paint) que liga `HERO_ENTRY.attr`. */
+export const HERO_ENTRY_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute(${JSON.stringify(HERO_ENTRY.attr)},"")}catch(e){}`;
 
 /** Capítulo Original (F5): extensão do pin, em % da altura da tela. Compartilhada pelo capítulo e pelo CanStage. */
 export const CHAPTER = {
@@ -64,4 +58,22 @@ export const CHAPTER = {
 export const XRAY = {
   pinDesktop: 130,
   pinMobile: 110,
+} as const;
+
+/** Explorador de linhas (F7, desktop): extensão do pin (% da altura) e duração da troca (s). */
+export const LINES_EXPLORER = {
+  /** Rolagem do pin (% da altura): ~60 % por linha, com snap. */
+  pinDesktop: 180,
+  swap: 0.9,
+  /** Rotação final da lata ao pousar (graus). Compartilhada com o CanStage. */
+  tilt: -6,
+} as const;
+
+/**
+ * Borda rasgada (F14, P8): pontos do `clip-path: polygon()` do separador `tear`, em % da caixa.
+ * Dentes irregulares na borda de cima; o resto da caixa fica preenchido.
+ */
+export const TEAR = {
+  polygon:
+    "0% 100%, 0% 55%, 4% 20%, 9% 62%, 14% 8%, 20% 48%, 26% 15%, 31% 70%, 37% 25%, 43% 58%, 49% 5%, 55% 52%, 61% 22%, 67% 66%, 73% 12%, 79% 50%, 85% 18%, 91% 60%, 96% 28%, 100% 45%, 100% 100%",
 } as const;

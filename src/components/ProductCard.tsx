@@ -41,17 +41,21 @@ export function ProductCard({
         />
         <span
           aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-18deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-900 ease-out-expo group-hover:translate-x-[320%]"
+        />
+        <span
+          aria-hidden="true"
           className="absolute inset-x-0 top-[7%] flex h-[62%] justify-center transition-transform duration-600 ease-out-expo group-hover:-translate-y-2 group-hover:scale-105 group-hover:-rotate-6"
         >
           <CanIllustration
             product={p}
             decorative
-            sizes="(min-width: 761px) 12vw, 24vw"
+            sizes="(min-width: 1880px) 12vw, (min-width: 640px) 22vw, 46vw"
             className="drop-shadow-[0_18px_20px_rgba(0,0,0,.35)]"
           />
         </span>
         {favorite && (
-          <span className="absolute top-3.5 left-3.5 rounded-pill bg-fg px-[9px] py-1.5 font-mono text-[10px] tracking-[0.12em] text-bg uppercase">
+          <span className="absolute top-3.5 left-3.5 rounded-pill bg-fg px-[9px] py-1.5 font-mono text-[11px] tracking-[0.12em] text-bg uppercase">
             {CATALOG.favoriteBadge}
           </span>
         )}

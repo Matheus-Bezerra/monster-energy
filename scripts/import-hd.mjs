@@ -68,7 +68,8 @@ const prev = {};
 if (existsSync(GENERATED)) {
   const text = await readFile(GENERATED, "utf8");
   const json = text.match(/HD_IMAGES: Record<string, GeneratedImage> = (\{[\s\S]*\});/);
-  if (json) Object.assign(prev, JSON.parse(json[1]));
+  // O arquivo pode ter sido reformatado (chaves sem aspas): avalia o literal em vez de JSON.parse.
+  if (json) Object.assign(prev, new Function(`return (${json[1]})`)());
 }
 const all = { ...prev, [id]: entry };
 await writeFile(

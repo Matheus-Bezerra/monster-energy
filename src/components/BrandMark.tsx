@@ -16,16 +16,13 @@ export function BrandMark() {
           height={BRAND_LOGO.height}
           alt={BRAND_LOGO.alt}
           unoptimized
-          className="h-7 w-auto self-center"
+          className="h-11 w-auto self-center dk:h-14"
         />
       ) : (
         <b className="font-display text-[28px] leading-none font-normal tracking-[0.04em] uppercase">
           {BRAND.wordmark}
         </b>
       )}
-      <span className="font-mono text-[10px] tracking-label whitespace-nowrap text-accent uppercase">
-        {BRAND.tag}
-      </span>
     </span>
   );
 }
