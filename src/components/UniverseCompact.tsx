@@ -178,7 +178,7 @@ export function UniverseCompact() {
                     src={it.image.src}
                     alt=""
                     fill
-                    sizes="(min-width: 761px) 40vw, 84vw"
+                    sizes="(min-width: 900px) 40vw, 84vw"
                     className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
                   />
                 </div>
@@ -237,7 +237,7 @@ export function UniverseCompact() {
                       alt=""
                       fill
                       unoptimized={it.image.src.endsWith(".svg")}
-                      sizes="(min-width: 761px) 34vw, 100vw"
+                      sizes="(min-width: 900px) 34vw, 100vw"
                       className="object-cover"
                     />
                     <span
@@ -292,7 +292,7 @@ function VideoBlock({ wide }: { wide: boolean }) {
             src={UNIVERSE_VIDEO.poster.src}
             alt=""
             fill
-            sizes="(min-width: 761px) 66vw, 100vw"
+            sizes="(min-width: 900px) 66vw, 100vw"
             className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
           />
           <span

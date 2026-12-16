@@ -6,9 +6,9 @@ import { gsap, MQ } from "./gsap";
 export type SceneHandlers = {
   /** Movimento permitido (qualquer largura). */
   motion?: () => void | (() => void);
-  /** Movimento permitido e tela ≥ 761 px. */
+  /** Movimento permitido e tela ≥ 900 px. */
   desktop?: () => void | (() => void);
-  /** Movimento permitido e tela ≤ 760 px. */
+  /** Movimento permitido e tela ≤ 899 px. */
   mobile?: () => void | (() => void);
   /** prefers-reduced-motion: reduce (estado final estático, sem pin). */
   reduced?: () => void | (() => void);

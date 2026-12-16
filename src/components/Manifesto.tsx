@@ -114,7 +114,7 @@ export function Manifesto({ products }: { products: readonly Product[] }) {
               product={product}
               stamp
               hd
-              sizes="(min-width: 761px) 24vh, 14vh"
+              sizes="(min-width: 900px) 24vh, 14vh"
               className="drop-shadow-[0_40px_50px_rgba(0,0,0,.6)]"
             />
           )}

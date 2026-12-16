@@ -38,7 +38,7 @@ export function CanIllustration({
   priority = false,
   hd = false,
   eager = false,
-  sizes = "(min-width: 761px) 20vw, 40vw",
+  sizes = "(min-width: 900px) 20vw, 40vw",
   className = "",
 }: Props) {
   const image = (hd && HD_IMAGES[product.id]) || product.image;

@@ -6,7 +6,7 @@ import { NAV } from "@/data/copy";
 import { Icon, ICONS } from "./Button";
 import { useMenu } from "./MobileMenu";
 
-/** Dock flutuante no alcance do polegar (≤ 760 px): menu · Explorar latas (em /produtos vira "Voltar ao início"). */
+/** Dock flutuante no alcance do polegar (≤ 899 px): menu · Explorar latas (em /produtos vira "Voltar ao início"). */
 export function MobileDock() {
   const { open, setOpen, toggleId } = useMenu();
   const cta = usePathname() === "/produtos" ? NAV.homeCta : { label: NAV.cta, href: NAV.ctaHref };

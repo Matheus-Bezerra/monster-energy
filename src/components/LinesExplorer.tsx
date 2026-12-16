@@ -38,7 +38,7 @@ function PanelCan({ product }: { product: Product }) {
       product={product}
       stamp
       hd
-      sizes="(min-width: 761px) 32vh, 22vh"
+      sizes="(min-width: 900px) 32vh, 22vh"
       eager
       className="-rotate-6 drop-shadow-[0_35px_42px_rgba(0,0,0,.65)]"
     />
@@ -91,7 +91,7 @@ export function LinesExplorer({
   }, [startLine, n]);
 
   // O painel que a aba controla muda com o layout: um só no desktop, um por linha no celular.
-  const isDesktop = useMatchMedia("(min-width: 47.5625rem)", true);
+  const isDesktop = useMatchMedia("(min-width: 56.25rem)", true);
   const [index, setIndex] = useState(0);
   const [override, setOverride] = useState<Partial<Record<LineId, string>>>({});
   const line = LINES[order[index] ?? order[0]!];
@@ -518,7 +518,7 @@ export function LinesExplorer({
                         product={p}
                         stamp
                         hd
-                        sizes="(min-width: 761px) 32vh, 22vh"
+                        sizes="(min-width: 900px) 32vh, 22vh"
                         eager
                         className="drop-shadow-[0_35px_43px_rgba(0,0,0,.65)]"
                       />

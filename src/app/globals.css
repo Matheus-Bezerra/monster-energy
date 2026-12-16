@@ -6,7 +6,7 @@
  * cinco variáveis --bg, --bg2, --fg, --accent e --on (ver src/lib/theme.ts).
  */
 
-@custom-variant dk (@media (width >= 761px));
+@custom-variant dk (@media (width >= 900px));
 @custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
@@ -31,8 +31,8 @@
   --color-footer-line: #1d1f1c;
   --color-footer-stroke: #2b2e29;
 
-  /* Breakpoint do protótipo: muda em 760 px */
-  --breakpoint-dk: 47.5625rem;
+  /* Breakpoint do protótipo: muda em 900 px (tablet em retrato usa o layout de celular) */
+  --breakpoint-dk: 56.25rem;
 
   /* Escala tipográfica */
   --text-hero: 21vw;
@@ -108,7 +108,7 @@
   color-scheme: dark;
 }
 
-@media (width >= 761px) {
+@media (width >= 900px) {
   :root {
     --gutter: var(--spacing-gutter-dk);
     --section-y: var(--spacing-section-dk);

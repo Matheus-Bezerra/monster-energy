@@ -235,7 +235,7 @@ export function CanStage({ products }: { products: readonly Product[] }) {
             stamp
             decorative
             hd
-            sizes="(min-width: 761px) 32vh, 22vh"
+            sizes="(min-width: 900px) 32vh, 22vh"
             className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
           />
         )}

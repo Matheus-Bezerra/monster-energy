@@ -56,7 +56,7 @@ export function ProductDetail({
             product={p}
             priority
             decorative
-            sizes="(min-width: 761px) 30vh, 22vh"
+            sizes="(min-width: 900px) 30vh, 22vh"
             className="drop-shadow-[0_40px_50px_rgba(0,0,0,.5)]"
           />
         </div>

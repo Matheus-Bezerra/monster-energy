@@ -133,7 +133,7 @@ export function Hero({ products }: { products: Product[] }) {
       }
       busy.current = true;
       const dir = view.dir;
-      const radius = window.innerWidth * (window.innerWidth > 760 ? 0.24 : 0.46);
+      const radius = window.innerWidth * (window.innerWidth > 899 ? 0.24 : 0.46);
       const clamp = (v: number) => Math.min(1, Math.max(0, v));
       const place = (node: HTMLElement, theta: number, alpha: number) => {
         const depth = Math.cos(theta);
@@ -672,7 +672,7 @@ export function Hero({ products }: { products: Product[] }) {
                     decorative
                     priority={product.id === products[0]?.id}
                     hd
-                    sizes="(min-width: 761px) 32vh, 22vh"
+                    sizes="(min-width: 900px) 32vh, 22vh"
                     className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
                   />
                 </CanAnchor>
@@ -687,7 +687,7 @@ export function Hero({ products }: { products: Product[] }) {
                     stamp
                     decorative
                     hd
-                    sizes="(min-width: 761px) 32vh, 22vh"
+                    sizes="(min-width: 900px) 32vh, 22vh"
                     className="drop-shadow-[0_50px_60px_rgba(0,0,0,.65)]"
                   />
                 </div>

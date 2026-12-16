@@ -274,7 +274,7 @@ function Strip({ line, items }: { line: LineId; items: readonly Product[] }) {
                 <CanIllustration
                   product={p}
                   decorative
-                  sizes="(min-width: 761px) 12vw, 30vw"
+                  sizes="(min-width: 900px) 12vw, 30vw"
                   className="drop-shadow-[0_10px_8px_rgba(0,0,0,.35)]"
                 />
               </span>
