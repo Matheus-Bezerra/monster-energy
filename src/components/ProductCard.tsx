@@ -50,7 +50,7 @@ export function ProductCard({
           <CanIllustration
             product={p}
             decorative
-            sizes="(min-width: 900px) 12vw, 24vw"
+            sizes="(min-width: 1880px) 12vw, (min-width: 640px) 22vw, 46vw"
             className="drop-shadow-[0_18px_20px_rgba(0,0,0,.35)]"
           />
         </span>

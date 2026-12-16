@@ -9,6 +9,8 @@
 @custom-variant dk (@media (width >= 900px));
 /* Tela baixa e estreita (tablet em paisagem): painéis com pin precisam de menos altura. */
 @custom-variant compact (@media (height < 820px) and (width < 1180px));
+/* Telas largas: o catálogo passa para 8 colunas (2×8). */
+@custom-variant wide (@media (width >= 1880px));
 @custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {

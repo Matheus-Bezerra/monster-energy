@@ -100,7 +100,12 @@ export function ProductGrid({
           {
             xPercent: -12,
             ease: "none",
-            scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
           },
         );
         ScrollTrigger.batch(".card-item", {
@@ -156,7 +161,7 @@ export function ProductGrid({
       data-atmo={encodeTheme(theme)}
       data-nav="produtos"
       style={themeStyle(BASE_THEME)}
-      className="relative overflow-clip bg-bg px-4 pt-24 pb-[110px] text-fg dk:px-(--gutter) dk:pt-[120px] dk:pb-[100px]"
+      className="relative overflow-clip bg-bg px-4 pt-7 pb-[110px] text-fg dk:px-(--gutter) dk:pt-[76px] dk:pb-[100px]"
     >
       <span
         aria-hidden="true"
@@ -167,7 +172,7 @@ export function ProductGrid({
       {headingLevel === 1 && (
         <Link
           href="/#inicio"
-          className="cat-back group relative mb-8 inline-flex min-h-11 items-center gap-2 font-mono text-[12px] tracking-[0.12em] uppercase"
+          className="cat-back group relative mb-2 inline-flex min-h-11 items-center gap-2 font-mono text-[12px] tracking-[0.12em] uppercase dk:mb-5"
         >
           <span className="transition-transform duration-300 group-hover:-translate-x-1.5">←</span>
           <span className="border-b border-transparent transition-colors duration-300 group-hover:border-current">
@@ -180,7 +185,7 @@ export function ProductGrid({
           <Eyebrow className="cat-eyebrow mb-3.5">{CATALOG.eyebrow}</Eyebrow>
           <Heading
             id="produtos-title"
-            className="font-display text-(length:--text-section) leading-[.9] font-normal uppercase"
+            className="flex flex-wrap gap-x-[.22em] font-display text-[clamp(40px,13.5vw,64px)] leading-[.9] font-normal uppercase dk:text-(length:--text-section)"
           >
             <span className="block overflow-hidden pb-[.06em]">
               <span className="cat-line block">{CATALOG.title[0]}</span>
@@ -202,7 +207,10 @@ export function ProductGrid({
         aria-live="polite"
         className="cat-count relative mb-5 font-mono text-[12px] tracking-[0.12em] uppercase opacity-75"
       >
-        <span key={`${filter}-${count}`} className="inline-block animate-tick motion-reduce:animate-none">
+        <span
+          key={`${filter}-${count}`}
+          className="inline-block animate-tick motion-reduce:animate-none"
+        >
           {CATALOG.count(count)}
           {suffix}
         </span>
@@ -211,7 +219,8 @@ export function ProductGrid({
       <ul
         onPointerMove={onMove}
         onPointerOut={onOut}
-        className="relative grid grid-cols-2 gap-2.5 dk:grid-cols-[repeat(auto-fill,minmax(210px,1fr))] dk:gap-3.5"
+        // 16 latas: 2 colunas no celular, 4 (4×4) a partir de 640 px, 8 (2×8) em telas largas; sem lata sozinha na última linha.
+        className="relative grid grid-cols-2 gap-2.5 min-[640px]:grid-cols-4 dk:gap-3.5 wide:grid-cols-8"
       >
         {products.map((p) => (
           <ProductCard key={p.id} product={p} favorite={isFav(p)} hidden={!match(p)} />
