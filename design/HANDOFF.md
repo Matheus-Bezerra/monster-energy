@@ -200,8 +200,8 @@ O protótipo muda de layout em **900 px** (F15-B, 15/12/2026: antes 760 px; tabl
 
 | Faixa | Mudanças |
 |---|---|
-| ≥ 900 px | Menu horizontal com botão de ação. Favoritos em faixa de cartões (F10). Catálogo em grade `auto-fill` (mín. 210 px). Linhas em 2 colunas (texto e leque). Universo em grade de 12 colunas (card grande ocupa 8). |
-| ≤ 899 px | Dock inferior flutuante e menu em tela cheia. Abertura com título no topo e lata central. Favoritos em vitrine: 1 coluna com lata, informações centralizadas e miniaturas roláveis (F10). Linhas em 1 coluna com o leque acima do texto. Filtros em linha rolável. Catálogo em 2 colunas. Detalhe em tela cheia com barra de ações fixa na base. Universo em carrossel. Rodapé em 2 colunas. |
+| ≥ 900 px | Menu horizontal com botão de ação. Favoritos em faixa de cartões (F10). Catálogo em grade de 4 colunas (4×4; 8 colunas a partir de 1880 px), sem lata sozinha na última linha (F15-B). Linhas em 2 colunas (texto e leque). Universo em grade de 12 colunas (card grande ocupa 8). |
+| ≤ 899 px | Dock inferior flutuante e menu em tela cheia. Abertura com título no topo e lata central. Favoritos em vitrine: 1 coluna com lata, informações centralizadas e miniaturas roláveis (F10). Linhas em 1 coluna com o leque acima do texto. Filtros em linha rolável. Catálogo em 2 colunas (4 a partir de 640 px). Detalhe em tela cheia com barra de ações fixa na base. Universo em carrossel. Rodapé em 2 colunas. |
 
 Testar em 1440, 1024, 768 e 390 px. Alvos de toque de pelo menos 44 px (botões principais com 54–56 px). Usar `100svh`, `safe-area-inset-bottom` no dock e na barra do detalhe.
 
